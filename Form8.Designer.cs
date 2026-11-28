@@ -121,6 +121,7 @@
             pointshop3.Size = new Size(39, 39);
             pointshop3.TabIndex = 42;
             pointshop3.UseVisualStyleBackColor = false;
+            pointshop3.Click += pointshop3_Click;
             // 
             // citizenquest3
             // 
@@ -134,6 +135,7 @@
             citizenquest3.Size = new Size(39, 39);
             citizenquest3.TabIndex = 41;
             citizenquest3.UseVisualStyleBackColor = false;
+            citizenquest3.Click += citizenquest3_Click;
             // 
             // questmap3
             // 
@@ -147,6 +149,7 @@
             questmap3.Size = new Size(39, 39);
             questmap3.TabIndex = 40;
             questmap3.UseVisualStyleBackColor = false;
+            questmap3.Click += questmap3_Click;
             // 
             // citizendashboard3
             // 
@@ -160,6 +163,7 @@
             citizendashboard3.Size = new Size(39, 39);
             citizendashboard3.TabIndex = 39;
             citizendashboard3.UseVisualStyleBackColor = false;
+            citizendashboard3.Click += citizendashboard3_Click;
             // 
             // pictureBox3
             // 
@@ -472,6 +476,7 @@
             pictureBox6.Size = new Size(174, 116);
             pictureBox6.TabIndex = 70;
             pictureBox6.TabStop = false;
+            pictureBox6.Click += pictureBox6_Click;
             // 
             // label4
             // 
@@ -496,6 +501,7 @@
             lblTotalPoints.Size = new Size(155, 25);
             lblTotalPoints.TabIndex = 72;
             lblTotalPoints.Text = "REWARD POINTS";
+            lblTotalPoints.Click += lblTotalPoints_Click;
             // 
             // btnRedeem
             // 

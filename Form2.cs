@@ -37,5 +37,10 @@ namespace BarangayQuest
             Form16.Show();
             this.Hide();
         }
+
+        private void Form2_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

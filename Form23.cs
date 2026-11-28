@@ -13,7 +13,7 @@ namespace BarangayQuest
 {
     public partial class Form23 : Form
     {
-        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
+        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
         private const double SearchRadiusMeters = 2500; // SET SEARCH RADIUS
 
         // Map & Overlay Layers
@@ -530,5 +530,37 @@ namespace BarangayQuest
                 Stroke = new Pen(Color.DodgerBlue, 2)
             });
         }
+
+        private void citizendashboard3_Click(object sender, EventArgs e)
+        {
+            Form5 form5 = new Form5();
+            form5.FormClosed += (s, args) => this.Close();
+            form5.Show();
+            this.Hide();
+        }
+
+        private void unnamed_Click(object sender, EventArgs e)
+        {
+            Form6 form6 = new Form6();
+            form6.FormClosed += (s, args) => this.Close();
+            form6.Show();
+            this.Hide();
+        }
+
+        private void citizenquest3_Click(object sender, EventArgs e)
+        {
+            Form8 form8 = new Form8();
+            form8.FormClosed += (s, args) => this.Close();
+            form8.Show();
+            this.Hide();
+        }
+
+        private void pointshop3_Click(object sender, EventArgs e)
+        {
+			Form28 form28 = new Form28();
+			form28.FormClosed += (s, args) => this.Close();
+			form28.Show();
+			this.Hide();
+		}
     }
 }   

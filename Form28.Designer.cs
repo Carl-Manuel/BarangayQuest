@@ -162,6 +162,7 @@
             pointshop3.Size = new Size(39, 39);
             pointshop3.TabIndex = 277;
             pointshop3.UseVisualStyleBackColor = false;
+            pointshop3.Click += pointshop3_Click;
             // 
             // unnamed
             // 
@@ -203,6 +204,7 @@
             citizendashboard3.Size = new Size(39, 39);
             citizendashboard3.TabIndex = 274;
             citizendashboard3.UseVisualStyleBackColor = false;
+            citizendashboard3.Click += citizendashboard3_Click;
             // 
             // pictureBox2
             // 
@@ -720,9 +722,9 @@
             pictureBox4.BackColor = Color.Transparent;
             pictureBox4.BackgroundImage = (Image)resources.GetObject("pictureBox4.BackgroundImage");
             pictureBox4.BackgroundImageLayout = ImageLayout.Stretch;
-            pictureBox4.Location = new Point(719, 77);
+            pictureBox4.Location = new Point(719, 81);
             pictureBox4.Name = "pictureBox4";
-            pictureBox4.Size = new Size(237, 56);
+            pictureBox4.Size = new Size(237, 52);
             pictureBox4.TabIndex = 320;
             pictureBox4.TabStop = false;
             // 
@@ -770,11 +772,11 @@
             // 
             lblTotalPoints.AutoSize = true;
             lblTotalPoints.BackColor = Color.FromArgb(60, 40, 0);
-            lblTotalPoints.Font = new Font("Nirmala Text", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblTotalPoints.Font = new Font("Nirmala Text", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblTotalPoints.ForeColor = Color.Moccasin;
-            lblTotalPoints.Location = new Point(758, 99);
+            lblTotalPoints.Location = new Point(773, 104);
             lblTotalPoints.Name = "lblTotalPoints";
-            lblTotalPoints.Size = new Size(155, 25);
+            lblTotalPoints.Size = new Size(131, 21);
             lblTotalPoints.TabIndex = 326;
             lblTotalPoints.Text = "REWARD POINTS";
             // 
@@ -782,11 +784,11 @@
             // 
             label4.AutoSize = true;
             label4.BackColor = Color.FromArgb(60, 40, 0);
-            label4.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label4.Font = new Font("Times New Roman", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label4.ForeColor = Color.YellowGreen;
-            label4.Location = new Point(726, 84);
+            label4.Location = new Point(726, 89);
             label4.Name = "label4";
-            label4.Size = new Size(98, 19);
+            label4.Size = new Size(78, 15);
             label4.TabIndex = 325;
             label4.Text = "Reward Points";
             // 

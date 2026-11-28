@@ -30,16 +30,11 @@
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form7));
-            pointshop2 = new Button();
-            citizenquest2 = new Button();
-            questmap2 = new Button();
-            citizendashboard2 = new Button();
             lblUserId = new Label();
             lblWorkerRank = new Label();
             lblTasksFinished = new Label();
             lblFullName = new Label();
             picAvatar = new PictureBox();
-            pictureBox3 = new PictureBox();
             pictureBox1 = new PictureBox();
             pictureBox2 = new PictureBox();
             pictureBox6 = new PictureBox();
@@ -54,66 +49,19 @@
             txtNewPassword = new TextBox();
             txtVerifyPassword = new TextBox();
             btnSavePassword = new Button();
+            pointshop2 = new Button();
+            citizenquest2 = new Button();
+            questmap2 = new Button();
+            citizendashboard2 = new Button();
+            pictureBox3 = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)picAvatar).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             SuspendLayout();
-            // 
-            // pointshop2
-            // 
-            pointshop2.BackColor = Color.FromArgb(236, 180, 120);
-            pointshop2.BackgroundImage = (Image)resources.GetObject("pointshop2.BackgroundImage");
-            pointshop2.BackgroundImageLayout = ImageLayout.Stretch;
-            pointshop2.FlatStyle = FlatStyle.Flat;
-            pointshop2.ForeColor = Color.FromArgb(236, 180, 120);
-            pointshop2.Location = new Point(73, 338);
-            pointshop2.Name = "pointshop2";
-            pointshop2.Size = new Size(39, 39);
-            pointshop2.TabIndex = 37;
-            pointshop2.UseVisualStyleBackColor = false;
-            // 
-            // citizenquest2
-            // 
-            citizenquest2.BackColor = Color.FromArgb(236, 180, 120);
-            citizenquest2.BackgroundImage = (Image)resources.GetObject("citizenquest2.BackgroundImage");
-            citizenquest2.BackgroundImageLayout = ImageLayout.Stretch;
-            citizenquest2.FlatStyle = FlatStyle.Flat;
-            citizenquest2.ForeColor = Color.FromArgb(236, 180, 120);
-            citizenquest2.Location = new Point(73, 293);
-            citizenquest2.Name = "citizenquest2";
-            citizenquest2.Size = new Size(39, 39);
-            citizenquest2.TabIndex = 36;
-            citizenquest2.UseVisualStyleBackColor = false;
-            // 
-            // questmap2
-            // 
-            questmap2.BackColor = Color.FromArgb(236, 180, 120);
-            questmap2.BackgroundImage = (Image)resources.GetObject("questmap2.BackgroundImage");
-            questmap2.BackgroundImageLayout = ImageLayout.Stretch;
-            questmap2.FlatStyle = FlatStyle.Flat;
-            questmap2.ForeColor = Color.FromArgb(236, 180, 120);
-            questmap2.Location = new Point(73, 248);
-            questmap2.Name = "questmap2";
-            questmap2.Size = new Size(39, 39);
-            questmap2.TabIndex = 35;
-            questmap2.UseVisualStyleBackColor = false;
-            // 
-            // citizendashboard2
-            // 
-            citizendashboard2.BackColor = Color.FromArgb(236, 180, 120);
-            citizendashboard2.BackgroundImage = (Image)resources.GetObject("citizendashboard2.BackgroundImage");
-            citizendashboard2.BackgroundImageLayout = ImageLayout.Stretch;
-            citizendashboard2.FlatStyle = FlatStyle.Flat;
-            citizendashboard2.ForeColor = Color.FromArgb(236, 180, 120);
-            citizendashboard2.Location = new Point(73, 203);
-            citizendashboard2.Name = "citizendashboard2";
-            citizendashboard2.Size = new Size(39, 39);
-            citizendashboard2.TabIndex = 34;
-            citizendashboard2.UseVisualStyleBackColor = false;
             // 
             // lblUserId
             // 
@@ -173,17 +121,6 @@
             picAvatar.Size = new Size(160, 118);
             picAvatar.TabIndex = 22;
             picAvatar.TabStop = false;
-            // 
-            // pictureBox3
-            // 
-            pictureBox3.BackColor = Color.Transparent;
-            pictureBox3.BackgroundImage = (Image)resources.GetObject("pictureBox3.BackgroundImage");
-            pictureBox3.BackgroundImageLayout = ImageLayout.Stretch;
-            pictureBox3.Location = new Point(54, 167);
-            pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(84, 251);
-            pictureBox3.TabIndex = 21;
-            pictureBox3.TabStop = false;
             // 
             // pictureBox1
             // 
@@ -342,6 +279,73 @@
             btnSavePassword.TabIndex = 203;
             btnSavePassword.UseVisualStyleBackColor = false;
             // 
+            // pointshop2
+            // 
+            pointshop2.BackColor = Color.FromArgb(236, 180, 120);
+            pointshop2.BackgroundImage = (Image)resources.GetObject("pointshop2.BackgroundImage");
+            pointshop2.BackgroundImageLayout = ImageLayout.Stretch;
+            pointshop2.FlatStyle = FlatStyle.Flat;
+            pointshop2.ForeColor = Color.FromArgb(236, 180, 120);
+            pointshop2.Location = new Point(83, 322);
+            pointshop2.Name = "pointshop2";
+            pointshop2.Size = new Size(39, 39);
+            pointshop2.TabIndex = 208;
+            pointshop2.UseVisualStyleBackColor = false;
+            pointshop2.Click += pointshop2_Click;
+            // 
+            // citizenquest2
+            // 
+            citizenquest2.BackColor = Color.FromArgb(236, 180, 120);
+            citizenquest2.BackgroundImage = (Image)resources.GetObject("citizenquest2.BackgroundImage");
+            citizenquest2.BackgroundImageLayout = ImageLayout.Stretch;
+            citizenquest2.FlatStyle = FlatStyle.Flat;
+            citizenquest2.ForeColor = Color.FromArgb(236, 180, 120);
+            citizenquest2.Location = new Point(83, 277);
+            citizenquest2.Name = "citizenquest2";
+            citizenquest2.Size = new Size(39, 39);
+            citizenquest2.TabIndex = 207;
+            citizenquest2.UseVisualStyleBackColor = false;
+            citizenquest2.Click += citizenquest2_Click;
+            // 
+            // questmap2
+            // 
+            questmap2.BackColor = Color.FromArgb(236, 180, 120);
+            questmap2.BackgroundImage = (Image)resources.GetObject("questmap2.BackgroundImage");
+            questmap2.BackgroundImageLayout = ImageLayout.Stretch;
+            questmap2.FlatStyle = FlatStyle.Flat;
+            questmap2.ForeColor = Color.FromArgb(236, 180, 120);
+            questmap2.Location = new Point(83, 232);
+            questmap2.Name = "questmap2";
+            questmap2.Size = new Size(39, 39);
+            questmap2.TabIndex = 206;
+            questmap2.UseVisualStyleBackColor = false;
+            questmap2.Click += questmap2_Click;
+            // 
+            // citizendashboard2
+            // 
+            citizendashboard2.BackColor = Color.FromArgb(236, 180, 120);
+            citizendashboard2.BackgroundImage = (Image)resources.GetObject("citizendashboard2.BackgroundImage");
+            citizendashboard2.BackgroundImageLayout = ImageLayout.Stretch;
+            citizendashboard2.FlatStyle = FlatStyle.Flat;
+            citizendashboard2.ForeColor = Color.FromArgb(236, 180, 120);
+            citizendashboard2.Location = new Point(83, 187);
+            citizendashboard2.Name = "citizendashboard2";
+            citizendashboard2.Size = new Size(39, 39);
+            citizendashboard2.TabIndex = 205;
+            citizendashboard2.UseVisualStyleBackColor = false;
+            citizendashboard2.Click += citizendashboard2_Click;
+            // 
+            // pictureBox3
+            // 
+            pictureBox3.BackColor = Color.Transparent;
+            pictureBox3.BackgroundImage = (Image)resources.GetObject("pictureBox3.BackgroundImage");
+            pictureBox3.BackgroundImageLayout = ImageLayout.Stretch;
+            pictureBox3.Location = new Point(64, 151);
+            pictureBox3.Name = "pictureBox3";
+            pictureBox3.Size = new Size(84, 251);
+            pictureBox3.TabIndex = 204;
+            pictureBox3.TabStop = false;
+            // 
             // Form7
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -349,6 +353,11 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1009, 581);
+            Controls.Add(pointshop2);
+            Controls.Add(citizenquest2);
+            Controls.Add(questmap2);
+            Controls.Add(citizendashboard2);
+            Controls.Add(pictureBox3);
             Controls.Add(btnSavePassword);
             Controls.Add(txtVerifyPassword);
             Controls.Add(txtNewPassword);
@@ -360,44 +369,33 @@
             Controls.Add(pictureBox4);
             Controls.Add(btnBack);
             Controls.Add(pictureBox6);
-            Controls.Add(pointshop2);
-            Controls.Add(citizenquest2);
-            Controls.Add(questmap2);
-            Controls.Add(citizendashboard2);
             Controls.Add(lblUserId);
             Controls.Add(lblWorkerRank);
             Controls.Add(lblTasksFinished);
             Controls.Add(lblFullName);
             Controls.Add(picAvatar);
-            Controls.Add(pictureBox3);
             Controls.Add(pictureBox1);
             Controls.Add(pictureBox2);
             DoubleBuffered = true;
             Name = "Form7";
             Text = "Form7";
             ((System.ComponentModel.ISupportInitialize)picAvatar).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox7).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-
-        private Button pointshop2;
-        private Button citizenquest2;
-        private Button questmap2;
-        private Button citizendashboard2;
         private Label lblUserId;
         private Label lblWorkerRank;
         private Label lblTasksFinished;
         private Label lblFullName;
         private PictureBox picAvatar;
-        private PictureBox pictureBox3;
         private PictureBox pictureBox1;
         private PictureBox pictureBox2;
         private PictureBox pictureBox6;
@@ -412,5 +410,10 @@
         private TextBox txtNewPassword;
         private TextBox txtVerifyPassword;
         private Button btnSavePassword;
+        private Button pointshop2;
+        private Button citizenquest2;
+        private Button questmap2;
+        private Button citizendashboard2;
+        private PictureBox pictureBox3;
     }
 }

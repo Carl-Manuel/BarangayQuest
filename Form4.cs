@@ -12,7 +12,7 @@ namespace BarangayQuest
 {
     public partial class Form4 : Form
     {
-        private readonly string connectionString = "server=localhost;user=root;password=091916;database=barangayquest_db";
+        private readonly string connectionString = "server=localhost;user=root;password=Chickensalad123_;database=barangayquest_db";
         public Form4()
         {
             InitializeComponent();
@@ -40,11 +40,11 @@ namespace BarangayQuest
 
         private async Task LoginCitizenWorkerAsync()
         {
-            
+
             string identifier = txtLoginId.Text.Trim();
             string rawPassword = txtPassword.Text.Trim();
 
-            if (string.IsNullOrWhiteSpace(identifier) || string.IsNullOrWhiteSpace (rawPassword))
+            if (string.IsNullOrWhiteSpace(identifier) || string.IsNullOrWhiteSpace(rawPassword))
             {
                 MessageBox.Show("Please enter your Username / Worker ID and Password.", "Missing Credentials", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -120,7 +120,7 @@ namespace BarangayQuest
 
             finally
             {
-                btnAccessDashboard.Enabled = true;        
+                btnAccessDashboard.Enabled = true;
             }
 
         }
@@ -131,6 +131,10 @@ namespace BarangayQuest
             return Convert.ToHexString(bytes);
         }
 
-    }   
+        private void Form4_Load(object sender, EventArgs e)
+        {
+
+        }
+    }
 
 }

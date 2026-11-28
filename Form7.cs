@@ -16,7 +16,7 @@ namespace BarangayQuest
 {
     public partial class Form7 : Form
     {
-        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
+        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
 
         public Form7()
         {
@@ -352,5 +352,37 @@ namespace BarangayQuest
         private void pictureBox7_Click(object sender, EventArgs e) { }
         private void label3_Click(object sender, EventArgs e) { }
         private void citizenusernametxt_TextChanged(object sender, EventArgs e) { }
+
+        private void pointshop2_Click(object sender, EventArgs e)
+        {
+            Form28 form28 = new Form28();
+            form28.FormClosed += (s, args) => this.Close();
+            form28.Show();
+            this.Hide();
+        }
+
+        private void citizendashboard2_Click(object sender, EventArgs e)
+        {
+            Form5 form5 = new Form5();
+            form5.FormClosed += (s, args) => this.Close();
+            form5.Show();
+            this.Hide();
+        }
+
+        private void citizenquest2_Click(object sender, EventArgs e)
+        {
+            Form8 form8 = new Form8();
+            form8.FormClosed += (s, args) => this.Close();
+            form8.Show();
+            this.Hide();
+        }
+
+        private void questmap2_Click(object sender, EventArgs e)
+        {
+			Form23 form23 = new Form23();
+			form23.FormClosed += (s, args) => this.Close();
+			form23.Show();
+			this.Hide();
+		}
     }
 }

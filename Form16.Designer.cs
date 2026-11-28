@@ -233,7 +233,7 @@
             Controls.Add(pictureBox1);
             Controls.Add(pictureBox8);
             Name = "Form16";
-            Text = "Form16";
+            Text = "1";
             ((System.ComponentModel.ISupportInitialize)pictureBox8).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();

@@ -244,6 +244,7 @@
             citizendashboard.Size = new Size(39, 39);
             citizendashboard.TabIndex = 15;
             citizendashboard.UseVisualStyleBackColor = false;
+            citizendashboard.Click += citizendashboard_Click;
             // 
             // questmap
             // 
@@ -257,6 +258,7 @@
             questmap.Size = new Size(39, 39);
             questmap.TabIndex = 16;
             questmap.UseVisualStyleBackColor = false;
+            questmap.Click += questmap_Click;
             // 
             // citizenquest
             // 
@@ -270,6 +272,7 @@
             citizenquest.Size = new Size(39, 39);
             citizenquest.TabIndex = 17;
             citizenquest.UseVisualStyleBackColor = false;
+            citizenquest.Click += citizenquest_Click;
             // 
             // pointshop
             // 
@@ -283,6 +286,7 @@
             pointshop.Size = new Size(39, 39);
             pointshop.TabIndex = 18;
             pointshop.UseVisualStyleBackColor = false;
+            pointshop.Click += pointshop_Click;
             // 
             // btLogout_Click
             // 
@@ -342,6 +346,7 @@
             DoubleBuffered = true;
             Name = "Form6";
             Text = "Form6";
+            Load += Form6_Load_1;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
