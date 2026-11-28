@@ -45,6 +45,7 @@
             button44 = new Button();
             button45 = new Button();
             pictureBox11 = new PictureBox();
+            adminprofile = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox10).BeginInit();
@@ -196,6 +197,7 @@
             button42.Size = new Size(39, 39);
             button42.TabIndex = 349;
             button42.UseVisualStyleBackColor = false;
+            button42.Click += button42_Click;
             // 
             // button43
             // 
@@ -209,6 +211,7 @@
             button43.Size = new Size(39, 39);
             button43.TabIndex = 348;
             button43.UseVisualStyleBackColor = false;
+            button43.Click += button43_Click;
             // 
             // button44
             // 
@@ -222,6 +225,7 @@
             button44.Size = new Size(39, 39);
             button44.TabIndex = 347;
             button44.UseVisualStyleBackColor = false;
+            button44.Click += button44_Click;
             // 
             // button45
             // 
@@ -235,6 +239,7 @@
             button45.Size = new Size(39, 39);
             button45.TabIndex = 346;
             button45.UseVisualStyleBackColor = false;
+            button45.Click += button45_Click;
             // 
             // pictureBox11
             // 
@@ -243,9 +248,23 @@
             pictureBox11.BackgroundImageLayout = ImageLayout.Stretch;
             pictureBox11.Location = new Point(12, 158);
             pictureBox11.Name = "pictureBox11";
-            pictureBox11.Size = new Size(84, 251);
+            pictureBox11.Size = new Size(84, 280);
             pictureBox11.TabIndex = 345;
             pictureBox11.TabStop = false;
+            // 
+            // adminprofile
+            // 
+            adminprofile.BackColor = Color.FromArgb(236, 180, 120);
+            adminprofile.BackgroundImage = (Image)resources.GetObject("adminprofile.BackgroundImage");
+            adminprofile.BackgroundImageLayout = ImageLayout.Stretch;
+            adminprofile.FlatStyle = FlatStyle.Flat;
+            adminprofile.ForeColor = Color.FromArgb(236, 180, 120);
+            adminprofile.Location = new Point(30, 377);
+            adminprofile.Name = "adminprofile";
+            adminprofile.Size = new Size(39, 39);
+            adminprofile.TabIndex = 350;
+            adminprofile.UseVisualStyleBackColor = false;
+            adminprofile.Click += adminprofile_Click;
             // 
             // Form29
             // 
@@ -253,6 +272,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = Properties.Resources.Copy_of_ADMIN_DASHBOARD__2_;
             ClientSize = new Size(1009, 581);
+            Controls.Add(adminprofile);
             Controls.Add(button42);
             Controls.Add(button43);
             Controls.Add(button44);
@@ -301,5 +321,6 @@
         private Button button44;
         private Button button45;
         private PictureBox pictureBox11;
+        private Button adminprofile;
     }
 }

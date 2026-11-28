@@ -40,13 +40,13 @@
             inventorymanagement4 = new Button();
             admindashboard4 = new Button();
             dataGridView1 = new DataGridView();
-            users = new DataGridViewTextBoxColumn();
-            activequest = new DataGridViewTextBoxColumn();
-            role = new DataGridViewTextBoxColumn();
             back = new Button();
             next = new Button();
             update = new Button();
             pictureBox10 = new PictureBox();
+            users = new DataGridViewTextBoxColumn();
+            activequest = new DataGridViewTextBoxColumn();
+            role = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -190,24 +190,6 @@
             dataGridView1.Size = new Size(814, 294);
             dataGridView1.TabIndex = 160;
             // 
-            // users
-            // 
-            users.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            users.HeaderText = "USER";
-            users.Name = "users";
-            // 
-            // activequest
-            // 
-            activequest.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            activequest.HeaderText = "ACTIVE QUESTS";
-            activequest.Name = "activequest";
-            // 
-            // role
-            // 
-            role.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            role.HeaderText = "ROLE";
-            role.Name = "role";
-            // 
             // back
             // 
             back.BackColor = Color.FromArgb(60, 40, 0);
@@ -261,6 +243,25 @@
             pictureBox10.TabIndex = 208;
             pictureBox10.TabStop = false;
             // 
+            // users
+            // 
+            users.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            users.HeaderText = "USER";
+            users.Name = "users";
+            users.Width = 59;
+            // 
+            // activequest
+            // 
+            activequest.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            activequest.HeaderText = "ACTIVE QUESTS";
+            activequest.Name = "activequest";
+            // 
+            // role
+            // 
+            role.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            role.HeaderText = "ROLE";
+            role.Name = "role";
+            // 
             // Form18
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -307,12 +308,12 @@
         private Button inventorymanagement4;
         private Button admindashboard4;
         private DataGridView dataGridView1;
-        private DataGridViewTextBoxColumn users;
-        private DataGridViewTextBoxColumn activequest;
-        private DataGridViewTextBoxColumn role;
         private Button back;
         private Button next;
         private Button update;
         private PictureBox pictureBox10;
+        private DataGridViewTextBoxColumn users;
+        private DataGridViewTextBoxColumn activequest;
+        private DataGridViewTextBoxColumn role;
     }
 }

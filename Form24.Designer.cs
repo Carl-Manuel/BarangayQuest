@@ -40,6 +40,7 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(823, 455);
             panel1.TabIndex = 199;
+            panel1.Paint += panel1_Paint;
             // 
             // pictureBox1
             // 

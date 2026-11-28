@@ -125,6 +125,7 @@
             backbutton3.Size = new Size(133, 57);
             backbutton3.TabIndex = 90;
             backbutton3.UseVisualStyleBackColor = false;
+            backbutton3.Click += backbutton3_Click;
             // 
             // Form25
             // 

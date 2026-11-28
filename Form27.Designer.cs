@@ -137,6 +137,7 @@
             button27 = new Button();
             button28 = new Button();
             goodsinventory = new Button();
+            codeverifier = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
@@ -559,6 +560,7 @@
             button42.Size = new Size(39, 39);
             button42.TabIndex = 265;
             button42.UseVisualStyleBackColor = false;
+            button42.Click += button42_Click;
             // 
             // button43
             // 
@@ -572,6 +574,7 @@
             button43.Size = new Size(39, 39);
             button43.TabIndex = 264;
             button43.UseVisualStyleBackColor = false;
+            button43.Click += button43_Click;
             // 
             // button44
             // 
@@ -585,6 +588,7 @@
             button44.Size = new Size(39, 39);
             button44.TabIndex = 263;
             button44.UseVisualStyleBackColor = false;
+            button44.Click += button44_Click;
             // 
             // button45
             // 
@@ -598,6 +602,7 @@
             button45.Size = new Size(39, 39);
             button45.TabIndex = 262;
             button45.UseVisualStyleBackColor = false;
+            button45.Click += button45_Click;
             // 
             // pictureBox9
             // 
@@ -606,7 +611,7 @@
             pictureBox9.BackgroundImageLayout = ImageLayout.Stretch;
             pictureBox9.Location = new Point(24, 134);
             pictureBox9.Name = "pictureBox9";
-            pictureBox9.Size = new Size(84, 251);
+            pictureBox9.Size = new Size(84, 274);
             pictureBox9.TabIndex = 261;
             pictureBox9.TabStop = false;
             // 
@@ -1497,6 +1502,20 @@
             goodsinventory.UseVisualStyleBackColor = false;
             goodsinventory.Click += goodsinventory_Click;
             // 
+            // codeverifier
+            // 
+            codeverifier.BackColor = Color.FromArgb(236, 180, 120);
+            codeverifier.BackgroundImage = (Image)resources.GetObject("codeverifier.BackgroundImage");
+            codeverifier.BackgroundImageLayout = ImageLayout.Stretch;
+            codeverifier.FlatStyle = FlatStyle.Flat;
+            codeverifier.ForeColor = Color.FromArgb(236, 180, 120);
+            codeverifier.Location = new Point(46, 348);
+            codeverifier.Name = "codeverifier";
+            codeverifier.Size = new Size(36, 35);
+            codeverifier.TabIndex = 335;
+            codeverifier.UseVisualStyleBackColor = false;
+            codeverifier.Click += codeverifier_Click;
+            // 
             // Form27
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -1504,6 +1523,7 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1009, 581);
+            Controls.Add(codeverifier);
             Controls.Add(goodsinventory);
             Controls.Add(button28);
             Controls.Add(button27);
@@ -1740,5 +1760,6 @@
         private Button button27;
         private Button button28;
         private Button goodsinventory;
+        private Button codeverifier;
     }
 }

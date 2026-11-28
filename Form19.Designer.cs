@@ -41,12 +41,13 @@
             pictureBox4 = new PictureBox();
             pictureBox2 = new PictureBox();
             statusofusers = new Button();
-            dispatcherprofile = new Button();
             dispatcherdashboard = new Button();
             pictureBox9 = new PictureBox();
             usermanagement4 = new Button();
             inventorymanagement4 = new Button();
             admindashboard4 = new Button();
+            worksubmissions = new Button();
+            btLogout_Click = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
@@ -195,19 +196,7 @@
             statusofusers.Size = new Size(39, 39);
             statusofusers.TabIndex = 170;
             statusofusers.UseVisualStyleBackColor = false;
-            // 
-            // dispatcherprofile
-            // 
-            dispatcherprofile.BackColor = Color.FromArgb(236, 180, 120);
-            dispatcherprofile.BackgroundImage = (Image)resources.GetObject("dispatcherprofile.BackgroundImage");
-            dispatcherprofile.BackgroundImageLayout = ImageLayout.Stretch;
-            dispatcherprofile.FlatStyle = FlatStyle.Flat;
-            dispatcherprofile.ForeColor = Color.FromArgb(236, 180, 120);
-            dispatcherprofile.Location = new Point(73, 222);
-            dispatcherprofile.Name = "dispatcherprofile";
-            dispatcherprofile.Size = new Size(39, 39);
-            dispatcherprofile.TabIndex = 169;
-            dispatcherprofile.UseVisualStyleBackColor = false;
+            statusofusers.Click += statusofusers_Click;
             // 
             // dispatcherdashboard
             // 
@@ -221,6 +210,7 @@
             dispatcherdashboard.Size = new Size(39, 39);
             dispatcherdashboard.TabIndex = 168;
             dispatcherdashboard.UseVisualStyleBackColor = false;
+            dispatcherdashboard.Click += dispatcherdashboard_Click;
             // 
             // pictureBox9
             // 
@@ -272,6 +262,33 @@
             admindashboard4.TabIndex = 164;
             admindashboard4.UseVisualStyleBackColor = false;
             // 
+            // worksubmissions
+            // 
+            worksubmissions.BackColor = Color.FromArgb(236, 180, 120);
+            worksubmissions.BackgroundImage = (Image)resources.GetObject("worksubmissions.BackgroundImage");
+            worksubmissions.BackgroundImageLayout = ImageLayout.Stretch;
+            worksubmissions.FlatStyle = FlatStyle.Flat;
+            worksubmissions.ForeColor = Color.FromArgb(236, 180, 120);
+            worksubmissions.Location = new Point(75, 223);
+            worksubmissions.Name = "worksubmissions";
+            worksubmissions.Size = new Size(39, 39);
+            worksubmissions.TabIndex = 171;
+            worksubmissions.UseVisualStyleBackColor = false;
+            worksubmissions.Click += worksubmissions_Click;
+            // 
+            // btLogout_Click
+            // 
+            btLogout_Click.BackColor = Color.FromArgb(60, 40, 0);
+            btLogout_Click.BackgroundImage = (Image)resources.GetObject("btLogout_Click.BackgroundImage");
+            btLogout_Click.BackgroundImageLayout = ImageLayout.Stretch;
+            btLogout_Click.FlatStyle = FlatStyle.Popup;
+            btLogout_Click.Location = new Point(842, 502);
+            btLogout_Click.Name = "btLogout_Click";
+            btLogout_Click.Size = new Size(155, 24);
+            btLogout_Click.TabIndex = 172;
+            btLogout_Click.UseVisualStyleBackColor = false;
+            btLogout_Click.Click += btLogout_Click_Click;
+            // 
             // Form19
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -279,8 +296,9 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1009, 581);
+            Controls.Add(btLogout_Click);
+            Controls.Add(worksubmissions);
             Controls.Add(statusofusers);
-            Controls.Add(dispatcherprofile);
             Controls.Add(dispatcherdashboard);
             Controls.Add(pictureBox9);
             Controls.Add(usermanagement4);
@@ -324,11 +342,12 @@
         private PictureBox pictureBox4;
         private PictureBox pictureBox2;
         private Button statusofusers;
-        private Button dispatcherprofile;
         private Button dispatcherdashboard;
         private PictureBox pictureBox9;
         private Button usermanagement4;
         private Button inventorymanagement4;
         private Button admindashboard4;
+        private Button worksubmissions;
+        private Button btLogout_Click;
     }
 }

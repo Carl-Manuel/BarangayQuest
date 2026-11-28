@@ -505,5 +505,45 @@ namespace BarangayQuest
             nextForm.Show();
             this.Hide();
         }
+
+        private void button45_Click(object sender, EventArgs e)
+        {
+            X X = new X();
+            X.FormClosed += (s, args) => this.Close();
+            X.Show();
+            this.Hide();
+        }
+
+        private void button44_Click(object sender, EventArgs e)
+        {
+            Form11 form11 = new Form11();
+            form11.FormClosed += (s, args) => this.Close();
+            form11.Show();
+            this.Hide();
+        }
+
+        private void button43_Click(object sender, EventArgs e)
+        {
+            Form14 form14 = new Form14();
+            form14.FormClosed += (s, args) => this.Close();
+            form14.Show();
+            this.Hide();
+        }
+
+        private void button42_Click(object sender, EventArgs e)
+        {
+            Form24 form24 = new Form24();
+            form24.FormClosed += (s, args) => this.Close();
+            form24.Show();
+            this.Hide();
+        }
+
+        private void button21_Click(object sender, EventArgs e)
+        {
+            Form29 form29 = new Form29();
+            form29.FormClosed += (s, args) => this.Close();
+            form29.Show();
+            this.Hide();
+        }
     }
 }

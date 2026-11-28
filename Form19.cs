@@ -303,5 +303,38 @@ namespace BarangayQuest
         {
             NavigateTo(new Form20());
         }
+
+        private void dispatcherdashboard_Click(object sender, EventArgs e)
+        {
+            Form17 form17 = new Form17();
+            form17.FormClosed += (s, args) => this.Close();
+            form17.Show();
+            this.Hide();
+        }
+
+        private void statusofusers_Click(object sender, EventArgs e)
+        {
+            Form18 form18 = new Form18();
+            form18.FormClosed += (s, args) => this.Close();
+            form18.Show();
+            this.Hide();
+        }
+
+        private void worksubmissions_Click(object sender, EventArgs e)
+        {
+            Form22 form22 = new Form22();
+            form22.FormClosed += (s, args) => this.Close();
+            form22.Show();
+            this.Hide();
+        }
+
+        private void btLogout_Click_Click(object sender, EventArgs e)
+        {
+            UserSession.Clear();
+            Form1 Form1 = new Form1();
+            Form1.FormClosed += (s, args) => this.Close();
+            Form1.Show();
+            this.Hide();
+        }
     }
 }

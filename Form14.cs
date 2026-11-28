@@ -664,9 +664,9 @@ namespace BarangayQuest
 
         private async void backbutton3_Click(object sender, EventArgs e)
         {
-            Form25 nextForm = new Form25();
-            nextForm.FormClosed += (s, args) => Application.Exit();
-            nextForm.Show();
+            X X = new X();
+            X.FormClosed += (s, args) => this.Close();
+            X.Show();
             this.Hide();
         }
 
@@ -688,6 +688,46 @@ namespace BarangayQuest
             Form26 nextForm = new Form26();
             nextForm.FormClosed += (s, args) => Application.Exit();
             nextForm.Show();
+            this.Hide();
+        }
+
+        private void admindashboard3_Click(object sender, EventArgs e)
+        {
+            X X = new X();
+            X.FormClosed += (s, args) => this.Close();
+            X.Show();
+            this.Hide();
+        }
+
+        private void adminprofile_Click(object sender, EventArgs e)
+        {
+            Form11 form11 = new Form11();
+            form11.FormClosed += (s, args) => this.Close();
+            form11.Show();
+            this.Hide();
+        }
+
+        private void inventorymanagement3_Click(object sender, EventArgs e)
+        {
+            Form15 form15 = new Form15();
+            form15.FormClosed += (s, args) => this.Close();
+            form15.Show();
+            this.Hide();
+        }
+
+        private void questmapdispatcher3_Click(object sender, EventArgs e)
+        {
+            Form24 form24 = new Form24();
+            form24.FormClosed += (s, args) => this.Close();
+            form24.Show();
+            this.Hide();
+        }
+
+        private void codeverifier_Click(object sender, EventArgs e)
+        {
+            Form29 form29 = new Form29();
+            form29.FormClosed += (s, args) => this.Close();
+            form29.Show();
             this.Hide();
         }
     }

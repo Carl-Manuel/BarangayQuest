@@ -74,6 +74,7 @@
             statusofusers.Size = new Size(39, 39);
             statusofusers.TabIndex = 186;
             statusofusers.UseVisualStyleBackColor = false;
+            statusofusers.Click += statusofusers_Click;
             // 
             // dispatcherprofile
             // 
@@ -87,6 +88,7 @@
             dispatcherprofile.Size = new Size(39, 39);
             dispatcherprofile.TabIndex = 185;
             dispatcherprofile.UseVisualStyleBackColor = false;
+            dispatcherprofile.Click += dispatcherprofile_Click;
             // 
             // dispatcherdashboard
             // 
@@ -100,6 +102,7 @@
             dispatcherdashboard.Size = new Size(39, 39);
             dispatcherdashboard.TabIndex = 184;
             dispatcherdashboard.UseVisualStyleBackColor = false;
+            dispatcherdashboard.Click += dispatcherdashboard_Click;
             // 
             // pictureBox9
             // 

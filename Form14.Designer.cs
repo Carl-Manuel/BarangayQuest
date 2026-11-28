@@ -32,7 +32,6 @@
             pictureBox1 = new PictureBox();
             pictureBox2 = new PictureBox();
             questmapdispatcher3 = new Button();
-            usermanagement3 = new Button();
             inventorymanagement3 = new Button();
             admindashboard3 = new Button();
             pictureBox3 = new PictureBox();
@@ -41,12 +40,7 @@
             pictureBox6 = new PictureBox();
             pictureBox7 = new PictureBox();
             dataGridView1 = new DataGridView();
-            USERS = new DataGridViewTextBoxColumn();
-            activequests = new DataGridViewTextBoxColumn();
-            role = new DataGridViewTextBoxColumn();
             dataGridView2 = new DataGridView();
-            dispatcher = new DataGridViewTextBoxColumn();
-            role2 = new DataGridViewTextBoxColumn();
             numberofusers = new Label();
             numberofdispatchers = new Label();
             backbutton3 = new Button();
@@ -55,6 +49,13 @@
             updatebutt = new Button();
             modifyuserprofile1 = new Button();
             label3 = new Label();
+            codeverifier = new Button();
+            adminprofile = new Button();
+            USERS = new DataGridViewTextBoxColumn();
+            activequests = new DataGridViewTextBoxColumn();
+            role = new DataGridViewTextBoxColumn();
+            dispatcher = new DataGridViewTextBoxColumn();
+            role2 = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
@@ -100,19 +101,7 @@
             questmapdispatcher3.Size = new Size(39, 39);
             questmapdispatcher3.TabIndex = 75;
             questmapdispatcher3.UseVisualStyleBackColor = false;
-            // 
-            // usermanagement3
-            // 
-            usermanagement3.BackColor = Color.FromArgb(236, 180, 120);
-            usermanagement3.BackgroundImage = (Image)resources.GetObject("usermanagement3.BackgroundImage");
-            usermanagement3.BackgroundImageLayout = ImageLayout.Stretch;
-            usermanagement3.FlatStyle = FlatStyle.Flat;
-            usermanagement3.ForeColor = Color.FromArgb(236, 180, 120);
-            usermanagement3.Location = new Point(31, 237);
-            usermanagement3.Name = "usermanagement3";
-            usermanagement3.Size = new Size(39, 39);
-            usermanagement3.TabIndex = 74;
-            usermanagement3.UseVisualStyleBackColor = false;
+            questmapdispatcher3.Click += questmapdispatcher3_Click;
             // 
             // inventorymanagement3
             // 
@@ -126,6 +115,7 @@
             inventorymanagement3.Size = new Size(39, 39);
             inventorymanagement3.TabIndex = 73;
             inventorymanagement3.UseVisualStyleBackColor = false;
+            inventorymanagement3.Click += inventorymanagement3_Click;
             // 
             // admindashboard3
             // 
@@ -139,6 +129,7 @@
             admindashboard3.Size = new Size(39, 39);
             admindashboard3.TabIndex = 72;
             admindashboard3.UseVisualStyleBackColor = false;
+            admindashboard3.Click += admindashboard3_Click;
             // 
             // pictureBox3
             // 
@@ -147,7 +138,7 @@
             pictureBox3.BackgroundImageLayout = ImageLayout.Stretch;
             pictureBox3.Location = new Point(12, 111);
             pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(84, 251);
+            pictureBox3.Size = new Size(84, 278);
             pictureBox3.TabIndex = 71;
             pictureBox3.TabStop = false;
             // 
@@ -205,23 +196,6 @@
             dataGridView1.Size = new Size(470, 273);
             dataGridView1.TabIndex = 80;
             // 
-            // USERS
-            // 
-            USERS.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            USERS.HeaderText = "USERS";
-            USERS.Name = "USERS";
-            // 
-            // activequests
-            // 
-            activequests.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            activequests.HeaderText = "ACTIVE QUESTS";
-            activequests.Name = "activequests";
-            // 
-            // role
-            // 
-            role.HeaderText = "ROLE";
-            role.Name = "role";
-            // 
             // dataGridView2
             // 
             dataGridView2.BackgroundColor = Color.FromArgb(60, 40, 0);
@@ -231,18 +205,6 @@
             dataGridView2.Name = "dataGridView2";
             dataGridView2.Size = new Size(372, 274);
             dataGridView2.TabIndex = 81;
-            // 
-            // dispatcher
-            // 
-            dispatcher.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dispatcher.HeaderText = "DISPATCHERS";
-            dispatcher.Name = "dispatcher";
-            // 
-            // role2
-            // 
-            role2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            role2.HeaderText = "ROLE";
-            role2.Name = "role2";
             // 
             // numberofusers
             // 
@@ -348,6 +310,65 @@
             label3.Text = "MODIFY USER PROFILE";
             label3.Click += label3_Click;
             // 
+            // codeverifier
+            // 
+            codeverifier.BackColor = Color.FromArgb(236, 180, 120);
+            codeverifier.BackgroundImage = (Image)resources.GetObject("codeverifier.BackgroundImage");
+            codeverifier.BackgroundImageLayout = ImageLayout.Stretch;
+            codeverifier.FlatStyle = FlatStyle.Flat;
+            codeverifier.ForeColor = Color.FromArgb(236, 180, 120);
+            codeverifier.Location = new Point(33, 324);
+            codeverifier.Name = "codeverifier";
+            codeverifier.Size = new Size(36, 35);
+            codeverifier.TabIndex = 334;
+            codeverifier.UseVisualStyleBackColor = false;
+            codeverifier.Click += codeverifier_Click;
+            // 
+            // adminprofile
+            // 
+            adminprofile.BackColor = Color.FromArgb(236, 180, 120);
+            adminprofile.BackgroundImage = (Image)resources.GetObject("adminprofile.BackgroundImage");
+            adminprofile.BackgroundImageLayout = ImageLayout.Stretch;
+            adminprofile.FlatStyle = FlatStyle.Flat;
+            adminprofile.ForeColor = Color.FromArgb(236, 180, 120);
+            adminprofile.Location = new Point(31, 237);
+            adminprofile.Name = "adminprofile";
+            adminprofile.Size = new Size(39, 39);
+            adminprofile.TabIndex = 335;
+            adminprofile.UseVisualStyleBackColor = false;
+            adminprofile.Click += adminprofile_Click;
+            // 
+            // USERS
+            // 
+            USERS.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            USERS.HeaderText = "USERS";
+            USERS.Name = "USERS";
+            USERS.Width = 65;
+            // 
+            // activequests
+            // 
+            activequests.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            activequests.HeaderText = "ACTIVE QUESTS";
+            activequests.Name = "activequests";
+            // 
+            // role
+            // 
+            role.HeaderText = "ROLE";
+            role.Name = "role";
+            // 
+            // dispatcher
+            // 
+            dispatcher.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dispatcher.HeaderText = "DISPATCHERS";
+            dispatcher.Name = "dispatcher";
+            dispatcher.Width = 104;
+            // 
+            // role2
+            // 
+            role2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            role2.HeaderText = "ROLE";
+            role2.Name = "role2";
+            // 
             // Form14
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -355,6 +376,8 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1009, 581);
+            Controls.Add(adminprofile);
+            Controls.Add(codeverifier);
             Controls.Add(label3);
             Controls.Add(modifyuserprofile1);
             Controls.Add(updatebutt);
@@ -370,7 +393,6 @@
             Controls.Add(pictureBox5);
             Controls.Add(pictureBox4);
             Controls.Add(questmapdispatcher3);
-            Controls.Add(usermanagement3);
             Controls.Add(inventorymanagement3);
             Controls.Add(admindashboard3);
             Controls.Add(pictureBox3);
@@ -396,7 +418,6 @@
         private PictureBox pictureBox1;
         private PictureBox pictureBox2;
         private Button questmapdispatcher3;
-        private Button usermanagement3;
         private Button inventorymanagement3;
         private Button admindashboard3;
         private PictureBox pictureBox3;
@@ -405,12 +426,7 @@
         private PictureBox pictureBox6;
         private PictureBox pictureBox7;
         private DataGridView dataGridView1;
-        private DataGridViewTextBoxColumn USERS;
-        private DataGridViewTextBoxColumn activequests;
-        private DataGridViewTextBoxColumn role;
         private DataGridView dataGridView2;
-        private DataGridViewTextBoxColumn dispatcher;
-        private DataGridViewTextBoxColumn role2;
         private Label numberofusers;
         private Label numberofdispatchers;
         private Button backbutton3;
@@ -419,5 +435,12 @@
         private Button updatebutt;
         private Button modifyuserprofile1;
         private Label label3;
+        private Button codeverifier;
+        private Button adminprofile;
+        private DataGridViewTextBoxColumn USERS;
+        private DataGridViewTextBoxColumn activequests;
+        private DataGridViewTextBoxColumn role;
+        private DataGridViewTextBoxColumn dispatcher;
+        private DataGridViewTextBoxColumn role2;
     }
 }

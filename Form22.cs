@@ -743,5 +743,29 @@ namespace BarangayQuest
                     yield return child;
             }
         }
+
+        private void dispatcherdashboard_Click(object sender, EventArgs e)
+        {
+            Form17 form17 = new Form17();
+            form17.FormClosed += (s, args) => this.Close();
+            form17.Show();
+            this.Hide();
+        }
+
+        private void dispatcherprofile_Click(object sender, EventArgs e)
+        {
+            Form19 form19 = new Form19();
+            form19.FormClosed += (s, args) => this.Close();
+            form19.Show();
+            this.Hide();
+        }
+
+        private void statusofusers_Click(object sender, EventArgs e)
+        {
+            Form18 form18 = new Form18();
+            form18.FormClosed += (s, args) => this.Close();
+            form18.Show();
+            this.Hide();
+        }
     }
 }

@@ -308,6 +308,7 @@
             backbutton.Size = new Size(133, 58);
             backbutton.TabIndex = 79;
             backbutton.UseVisualStyleBackColor = false;
+            backbutton.Click += backbutton_Click;
             // 
             // pictureBox9
             // 
@@ -332,6 +333,7 @@
             btnSavePassword.Size = new Size(156, 47);
             btnSavePassword.TabIndex = 204;
             btnSavePassword.UseVisualStyleBackColor = false;
+            btnSavePassword.Click += btnSavePassword_Click;
             // 
             // Form12
             // 

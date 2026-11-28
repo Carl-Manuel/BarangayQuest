@@ -151,6 +151,7 @@
             toolinventory = new Button();
             editinventory = new Button();
             update = new Button();
+            button21 = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
@@ -1578,6 +1579,7 @@
             button42.Size = new Size(39, 39);
             button42.TabIndex = 144;
             button42.UseVisualStyleBackColor = false;
+            button42.Click += button42_Click;
             // 
             // button43
             // 
@@ -1591,6 +1593,7 @@
             button43.Size = new Size(39, 39);
             button43.TabIndex = 143;
             button43.UseVisualStyleBackColor = false;
+            button43.Click += button43_Click;
             // 
             // button44
             // 
@@ -1604,6 +1607,7 @@
             button44.Size = new Size(39, 39);
             button44.TabIndex = 142;
             button44.UseVisualStyleBackColor = false;
+            button44.Click += button44_Click;
             // 
             // button45
             // 
@@ -1617,6 +1621,7 @@
             button45.Size = new Size(39, 39);
             button45.TabIndex = 141;
             button45.UseVisualStyleBackColor = false;
+            button45.Click += button45_Click;
             // 
             // pictureBox9
             // 
@@ -1625,7 +1630,7 @@
             pictureBox9.BackgroundImageLayout = ImageLayout.Stretch;
             pictureBox9.Location = new Point(23, 134);
             pictureBox9.Name = "pictureBox9";
-            pictureBox9.Size = new Size(84, 251);
+            pictureBox9.Size = new Size(84, 293);
             pictureBox9.TabIndex = 140;
             pictureBox9.TabStop = false;
             // 
@@ -1680,6 +1685,20 @@
             update.TabIndex = 330;
             update.UseVisualStyleBackColor = false;
             // 
+            // button21
+            // 
+            button21.BackColor = Color.FromArgb(236, 180, 120);
+            button21.BackgroundImage = (Image)resources.GetObject("button21.BackgroundImage");
+            button21.BackgroundImageLayout = ImageLayout.Stretch;
+            button21.FlatStyle = FlatStyle.Flat;
+            button21.ForeColor = Color.FromArgb(236, 180, 120);
+            button21.Location = new Point(44, 350);
+            button21.Name = "button21";
+            button21.Size = new Size(36, 35);
+            button21.TabIndex = 333;
+            button21.UseVisualStyleBackColor = false;
+            button21.Click += button21_Click;
+            // 
             // Form15
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -1687,6 +1706,7 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1009, 581);
+            Controls.Add(button21);
             Controls.Add(toolinventory);
             Controls.Add(editinventory);
             Controls.Add(update);
@@ -1949,5 +1969,6 @@
         private Button toolinventory;
         private Button editinventory;
         private Button update;
+        private Button button21;
     }
 }

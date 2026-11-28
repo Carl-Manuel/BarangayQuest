@@ -31,11 +31,6 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form13));
             pictureBox1 = new PictureBox();
             pictureBox2 = new PictureBox();
-            questmapdispatcher2 = new Button();
-            usermanagement2 = new Button();
-            inventorymanagement2 = new Button();
-            admindashboard2 = new Button();
-            pictureBox3 = new PictureBox();
             pictureBox4 = new PictureBox();
             pictureBox5 = new PictureBox();
             backbutton2 = new Button();
@@ -43,7 +38,6 @@
             announcementtxt = new TextBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox5).BeginInit();
             SuspendLayout();
@@ -69,69 +63,6 @@
             pictureBox2.Size = new Size(275, 50);
             pictureBox2.TabIndex = 26;
             pictureBox2.TabStop = false;
-            // 
-            // questmapdispatcher2
-            // 
-            questmapdispatcher2.BackColor = Color.FromArgb(236, 180, 120);
-            questmapdispatcher2.BackgroundImage = (Image)resources.GetObject("questmapdispatcher2.BackgroundImage");
-            questmapdispatcher2.BackgroundImageLayout = ImageLayout.Stretch;
-            questmapdispatcher2.FlatStyle = FlatStyle.Flat;
-            questmapdispatcher2.ForeColor = Color.FromArgb(236, 180, 120);
-            questmapdispatcher2.Location = new Point(64, 334);
-            questmapdispatcher2.Name = "questmapdispatcher2";
-            questmapdispatcher2.Size = new Size(39, 39);
-            questmapdispatcher2.TabIndex = 70;
-            questmapdispatcher2.UseVisualStyleBackColor = false;
-            // 
-            // usermanagement2
-            // 
-            usermanagement2.BackColor = Color.FromArgb(236, 180, 120);
-            usermanagement2.BackgroundImage = (Image)resources.GetObject("usermanagement2.BackgroundImage");
-            usermanagement2.BackgroundImageLayout = ImageLayout.Stretch;
-            usermanagement2.FlatStyle = FlatStyle.Flat;
-            usermanagement2.ForeColor = Color.FromArgb(236, 180, 120);
-            usermanagement2.Location = new Point(64, 289);
-            usermanagement2.Name = "usermanagement2";
-            usermanagement2.Size = new Size(39, 39);
-            usermanagement2.TabIndex = 69;
-            usermanagement2.UseVisualStyleBackColor = false;
-            // 
-            // inventorymanagement2
-            // 
-            inventorymanagement2.BackColor = Color.FromArgb(236, 180, 120);
-            inventorymanagement2.BackgroundImage = (Image)resources.GetObject("inventorymanagement2.BackgroundImage");
-            inventorymanagement2.BackgroundImageLayout = ImageLayout.Stretch;
-            inventorymanagement2.FlatStyle = FlatStyle.Flat;
-            inventorymanagement2.ForeColor = Color.FromArgb(236, 180, 120);
-            inventorymanagement2.Location = new Point(64, 244);
-            inventorymanagement2.Name = "inventorymanagement2";
-            inventorymanagement2.Size = new Size(39, 39);
-            inventorymanagement2.TabIndex = 68;
-            inventorymanagement2.UseVisualStyleBackColor = false;
-            // 
-            // admindashboard2
-            // 
-            admindashboard2.BackColor = Color.FromArgb(236, 180, 120);
-            admindashboard2.BackgroundImage = (Image)resources.GetObject("admindashboard2.BackgroundImage");
-            admindashboard2.BackgroundImageLayout = ImageLayout.Stretch;
-            admindashboard2.FlatStyle = FlatStyle.Flat;
-            admindashboard2.ForeColor = Color.FromArgb(236, 180, 120);
-            admindashboard2.Location = new Point(64, 199);
-            admindashboard2.Name = "admindashboard2";
-            admindashboard2.Size = new Size(39, 39);
-            admindashboard2.TabIndex = 67;
-            admindashboard2.UseVisualStyleBackColor = false;
-            // 
-            // pictureBox3
-            // 
-            pictureBox3.BackColor = Color.Transparent;
-            pictureBox3.BackgroundImage = (Image)resources.GetObject("pictureBox3.BackgroundImage");
-            pictureBox3.BackgroundImageLayout = ImageLayout.Stretch;
-            pictureBox3.Location = new Point(45, 163);
-            pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(84, 251);
-            pictureBox3.TabIndex = 66;
-            pictureBox3.TabStop = false;
             // 
             // pictureBox4
             // 
@@ -207,18 +138,12 @@
             Controls.Add(backbutton2);
             Controls.Add(pictureBox5);
             Controls.Add(pictureBox4);
-            Controls.Add(questmapdispatcher2);
-            Controls.Add(usermanagement2);
-            Controls.Add(inventorymanagement2);
-            Controls.Add(admindashboard2);
-            Controls.Add(pictureBox3);
             Controls.Add(pictureBox2);
             Controls.Add(pictureBox1);
             Name = "Form13";
             Text = "Form13";
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox5).EndInit();
             ResumeLayout(false);
@@ -229,11 +154,6 @@
 
         private PictureBox pictureBox1;
         private PictureBox pictureBox2;
-        private Button questmapdispatcher2;
-        private Button usermanagement2;
-        private Button inventorymanagement2;
-        private Button admindashboard2;
-        private PictureBox pictureBox3;
         private PictureBox pictureBox4;
         private PictureBox pictureBox5;
         private Button backbutton2;

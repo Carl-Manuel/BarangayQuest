@@ -310,5 +310,18 @@ namespace BarangayQuest
                     yield return child;
             }
         }
+
+        private void backbutton_Click(object sender, EventArgs e)
+        {
+            Form11 form11 = new Form11();
+            form11.FormClosed += (s, args) => this.Close();
+            form11.Show();
+            this.Hide();
+        }
+
+        private void btnSavePassword_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

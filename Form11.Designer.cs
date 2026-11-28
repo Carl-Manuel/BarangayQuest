@@ -48,6 +48,7 @@
             manageaccsecurityadmin = new Button();
             pictureBox6 = new PictureBox();
             logout1 = new Button();
+            codeverifier = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
@@ -90,6 +91,7 @@
             questmapdispatcher.Size = new Size(39, 39);
             questmapdispatcher.TabIndex = 47;
             questmapdispatcher.UseVisualStyleBackColor = false;
+            questmapdispatcher.Click += questmapdispatcher_Click;
             // 
             // usermanagement
             // 
@@ -103,6 +105,7 @@
             usermanagement.Size = new Size(39, 39);
             usermanagement.TabIndex = 46;
             usermanagement.UseVisualStyleBackColor = false;
+            usermanagement.Click += usermanagement_Click;
             // 
             // inventorymanagement
             // 
@@ -116,6 +119,7 @@
             inventorymanagement.Size = new Size(39, 39);
             inventorymanagement.TabIndex = 45;
             inventorymanagement.UseVisualStyleBackColor = false;
+            inventorymanagement.Click += inventorymanagement_Click;
             // 
             // admindashboard
             // 
@@ -129,6 +133,7 @@
             admindashboard.Size = new Size(39, 39);
             admindashboard.TabIndex = 44;
             admindashboard.UseVisualStyleBackColor = false;
+            admindashboard.Click += admindashboard_Click;
             // 
             // pictureBox3
             // 
@@ -137,7 +142,7 @@
             pictureBox3.BackgroundImageLayout = ImageLayout.Stretch;
             pictureBox3.Location = new Point(60, 195);
             pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(84, 251);
+            pictureBox3.Size = new Size(84, 284);
             pictureBox3.TabIndex = 43;
             pictureBox3.TabStop = false;
             // 
@@ -261,6 +266,7 @@
             manageaccsecurityadmin.Size = new Size(203, 33);
             manageaccsecurityadmin.TabIndex = 58;
             manageaccsecurityadmin.UseVisualStyleBackColor = false;
+            manageaccsecurityadmin.Click += manageaccsecurityadmin_Click;
             // 
             // pictureBox6
             // 
@@ -287,6 +293,20 @@
             logout1.UseVisualStyleBackColor = false;
             logout1.Click += logout1_Click;
             // 
+            // codeverifier
+            // 
+            codeverifier.BackColor = Color.FromArgb(236, 180, 120);
+            codeverifier.BackgroundImage = (Image)resources.GetObject("codeverifier.BackgroundImage");
+            codeverifier.BackgroundImageLayout = ImageLayout.Stretch;
+            codeverifier.FlatStyle = FlatStyle.Flat;
+            codeverifier.ForeColor = Color.FromArgb(236, 180, 120);
+            codeverifier.Location = new Point(82, 411);
+            codeverifier.Name = "codeverifier";
+            codeverifier.Size = new Size(36, 35);
+            codeverifier.TabIndex = 334;
+            codeverifier.UseVisualStyleBackColor = false;
+            codeverifier.Click += codeverifier_Click;
+            // 
             // Form11
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -294,6 +314,7 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1009, 581);
+            Controls.Add(codeverifier);
             Controls.Add(logout1);
             Controls.Add(pictureBox6);
             Controls.Add(manageaccsecurityadmin);
@@ -346,5 +367,6 @@
         private Button manageaccsecurityadmin;
         private PictureBox pictureBox6;
         private Button logout1;
+        private Button codeverifier;
     }
 }
