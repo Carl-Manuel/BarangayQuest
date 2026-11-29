@@ -46,6 +46,8 @@
             button45 = new Button();
             pictureBox11 = new PictureBox();
             adminprofile = new Button();
+            textBox1 = new TextBox();
+            textBox2 = new TextBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox10).BeginInit();
@@ -266,12 +268,32 @@
             adminprofile.UseVisualStyleBackColor = false;
             adminprofile.Click += adminprofile_Click;
             // 
+            // textBox1
+            // 
+            textBox1.BackColor = Color.FromArgb(61, 0, 0);
+            textBox1.BorderStyle = BorderStyle.None;
+            textBox1.Location = new Point(153, 268);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(362, 16);
+            textBox1.TabIndex = 351;
+            // 
+            // textBox2
+            // 
+            textBox2.BackColor = Color.FromArgb(64, 0, 0);
+            textBox2.BorderStyle = BorderStyle.None;
+            textBox2.Location = new Point(587, 268);
+            textBox2.Name = "textBox2";
+            textBox2.Size = new Size(362, 16);
+            textBox2.TabIndex = 352;
+            // 
             // Form29
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = Properties.Resources.Copy_of_ADMIN_DASHBOARD__2_;
             ClientSize = new Size(1009, 581);
+            Controls.Add(textBox2);
+            Controls.Add(textBox1);
             Controls.Add(adminprofile);
             Controls.Add(button42);
             Controls.Add(button43);
@@ -302,6 +324,7 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox11).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -322,5 +345,7 @@
         private Button button45;
         private PictureBox pictureBox11;
         private Button adminprofile;
+        private TextBox textBox1;
+        private TextBox textBox2;
     }
 }

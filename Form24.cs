@@ -14,7 +14,7 @@ namespace BarangayQuest
 {
     public partial class Form24 : Form
     {
-        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
+        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
 
         // Map & Overlay Layers (matching Form23)
         private GMapControl gmap = null!;
@@ -251,7 +251,8 @@ namespace BarangayQuest
             };
             btnBackDashboard.Click += (s, e) =>
             {
-                X dashboard = new X();
+                Form16 dashboard = new Form16();
+                dashboard.FormClosed += (snd, args) => Application.Exit();
                 dashboard.Show();
                 this.Hide();
             };
@@ -693,6 +694,45 @@ namespace BarangayQuest
             }
         }
 
+        private async Task<int> ResolveDispatcherIdForAdminAsync(MySqlConnection conn, MySqlTransaction tx)
+        {
+            int activeUserId = UserSession.UserID > 0 ? UserSession.UserID : DispatcherSession.UserID;
+
+            if (activeUserId <= 0)
+            {
+                using var uCmd = new MySqlCommand(
+                    "SELECT UserID FROM Users WHERE Role = 'SuperAdmin' ORDER BY UserID ASC LIMIT 1;", conn, tx);
+                object? uObj = await uCmd.ExecuteScalarAsync();
+                if (uObj != null && uObj != DBNull.Value)
+                    activeUserId = Convert.ToInt32(uObj);
+            }
+
+            if (activeUserId > 0)
+            {
+                using var dCmd = new MySqlCommand(
+                    "SELECT DispatcherID FROM LGU_Dispatcher WHERE UserID = @uid LIMIT 1;", conn, tx);
+                dCmd.Parameters.AddWithValue("@uid", activeUserId);
+                object? dObj = await dCmd.ExecuteScalarAsync();
+                if (dObj != null && dObj != DBNull.Value)
+                    return Convert.ToInt32(dObj);
+
+                using var insDisp = new MySqlCommand(
+                    @"INSERT INTO LGU_Dispatcher (UserID, DepartmentRole, AssignedZone)
+                      VALUES (@uid, 'Super Admin Dispatch', 'All Zones');
+                      SELECT LAST_INSERT_ID();", conn, tx);
+                insDisp.Parameters.AddWithValue("@uid", activeUserId);
+                return Convert.ToInt32(await insDisp.ExecuteScalarAsync());
+            }
+
+            using var fallbackCmd = new MySqlCommand(
+                "SELECT DispatcherID FROM LGU_Dispatcher ORDER BY DispatcherID ASC LIMIT 1;", conn, tx);
+            object? fbObj = await fallbackCmd.ExecuteScalarAsync();
+            if (fbObj != null && fbObj != DBNull.Value)
+                return Convert.ToInt32(fbObj);
+
+            throw new InvalidOperationException("No LGU_Dispatcher record exists to assign as quest creator.");
+        }
+
         private async Task CreateQuestAsync()
         {
             if (!isAuthorizedAdmin)
@@ -746,16 +786,19 @@ namespace BarangayQuest
 
                 try
                 {
+                    int dispatcherId = await ResolveDispatcherIdForAdminAsync(conn, tx);
+
                     string insertSql = @"
                         INSERT INTO Quests
-                            (Title, Category, Difficulty, BasePay, PointsReward, Coordinates_X, Coordinates_Y, MaxCapacity, CurrentJoinedCount, StartDate, EndDate, Status)
+                            (CreatedByDispatcherID, Title, Category, Difficulty, BasePay, PointsReward, Coordinates_X, Coordinates_Y, MaxCapacity, CurrentJoinedCount, StartDate, EndDate, Status)
                         VALUES
-                            (@title, @cat, @diff, @pay, @pts, @lng, @lat, @cap, 0, @start, @end, @status);
+                            (@dispId, @title, @cat, @diff, @pay, @pts, @lng, @lat, @cap, 0, @start, @end, @status);
                         SELECT LAST_INSERT_ID();";
 
                     int newQuestId;
                     using (var cmd = new MySqlCommand(insertSql, conn, tx))
                     {
+                        cmd.Parameters.AddWithValue("@dispId", dispatcherId);
                         cmd.Parameters.AddWithValue("@title", title);
                         cmd.Parameters.AddWithValue("@cat", category);
                         cmd.Parameters.AddWithValue("@diff", difficulty);

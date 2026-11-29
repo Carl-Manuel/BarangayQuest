@@ -10,505 +10,495 @@ namespace BarangayQuest
 {
     public partial class Form27 : Form
     {
-        private readonly string _connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
+        private readonly string _connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
         private readonly FormResizer _resizer;
 
-        private sealed class ToolCardSlot
+        private sealed class ToolCardBinding
         {
             public int SlotIndex { get; set; }
-            public string DefaultTitle { get; set; } = "";
+            public string ItemKey { get; set; } = "";
+            public string DisplayName { get; set; } = "";
+            public string DefaultCategory { get; set; } = "HandTool";
             public int ToolID { get; set; }
-            public string ToolName { get; set; } = "";
-            public string ConditionStatus { get; set; } = "Available";
+            public string AssetTagID { get; set; } = "";
+            public string ConditionStatus { get; set; } = "Good"; // 'Good' = Available, 'Damaged' = Unavailable
             public int? AssignedQuestID { get; set; }
             public string AssignedQuestTitle { get; set; } = "";
 
-            public Control? CardContainer { get; set; }
-            public Label? TitleLabel { get; set; }
+            public Label TitleLabel { get; set; } = null!;
             public Label? AvailabilityLabel { get; set; }
-            public bool IsSelected { get; set; }
+            public Control? CardBackground { get; set; }
+            public Color OriginalTitleColor { get; set; }
+            public Color OriginalTitleBackColor { get; set; }
         }
 
-        private static readonly string[] DefaultToolCatalog =
+        private readonly List<ToolCardBinding> toolCards = new();
+        private ToolCardBinding? selectedTool;
+
+        private Control? btnUpdate;
+        private bool _isSaving = false;
+
+        private static readonly (string Key, string Name, string Category)[] DefaultTools =
         {
-            "BROOMSTICK AND DUSTPAN",
-            "UMBRELLA / RAINCOAT",
-            "HAMMER, PLIERS AND SCREWDRIVERS SET",
-            "SHOVEL / RAKE",
-            "REFLECTORIZED VEST",
-            "BOLO / GRASS CUTTER AND PRUNING SHEARS",
-            "WHEELBARROW",
-            "WHISTLE",
-            "PAINTBRUSH, ROLLER AND BUCKET"
+            ("BROOMSTICK AND DUSTPAN", "BROOMSTICK AND DUSTPAN", "HandTool"),
+            ("UMBRELLA / RAINCOAT", "UMBRELLA / RAINCOAT", "HandTool"),
+            ("HAMMER, PLIERS AND SCREWDRIVERS SET", "HAMMER, PLIERS AND SCREWDRIVERS SET", "HandTool"),
+            ("SHOVEL / RAKE", "SHOVEL / RAKE", "HandTool"),
+            ("REFLECTORIZED VEST", "REFLECTORIZED VEST", "HandTool"),
+            ("BOLO / GRASS CUTTER AND PRUNING SHEARS", "BOLO / GRASS CUTTER AND PRUNING SHEARS", "HandTool"),
+            ("WHEELBARROW", "WHEELBARROW", "HeavyEquipment"),
+            ("WHISTLE", "WHISTLE", "HandTool"),
+            ("PAINTBRUSH, ROLLER AND BUCKET", "PAINTBRUSH, ROLLER AND BUCKET", "HandTool")
         };
-
-        private readonly List<ToolCardSlot> _slots = new();
-        private bool _editMode = false;
-        private bool _isBusy = false;
-
-        private Control? _btnEditInventory;
-        private Control? _btnUpdate;
-        private Label? _lblStatusBanner;
 
         public Form27()
         {
             InitializeComponent();
             BindInventoryControls();
             _resizer = new FormResizer(this);
-
-            this.Load += Form27_Load;
         }
 
-        private async void Form27_Load(object? sender, EventArgs e)
+        private async void Form27_Load(object sender, EventArgs e)
         {
-            await LoadToolInventoryAsync();
+            await InitializeAndLoadInventoryAsync();
         }
 
         private void BindInventoryControls()
         {
             var allControls = GetAllControls(this).ToList();
             var allLabels = allControls.OfType<Label>().ToList();
+            var allPictureBoxes = allControls.OfType<PictureBox>().ToList();
 
-            // Match each of the 9 tool cards by its title label and pair it with its AVAILABILITY label
-            var availLabels = allLabels
-                .Where(l => l.Text.Trim().Equals("AVAILABILITY", StringComparison.OrdinalIgnoreCase))
-                .ToList();
-
-            for (int i = 0; i < DefaultToolCatalog.Length; i++)
+            for (int i = 0; i < DefaultTools.Length; i++)
             {
-                string expectedTitle = DefaultToolCatalog[i];
-                string normalizedExpected = NormalizeKey(expectedTitle);
+                var item = DefaultTools[i];
+                var titleLbl = allLabels.FirstOrDefault(l => NormalizeKey(l.Text) == item.Key);
+                if (titleLbl == null) continue;
 
-                var titleLbl = allLabels.FirstOrDefault(l =>
-                    NormalizeKey(l.Text).Contains(normalizedExpected) ||
-                    normalizedExpected.Contains(NormalizeKey(l.Text)) && NormalizeKey(l.Text).Length >= 6);
+                Point titlePos = titleLbl.PointToScreen(Point.Empty);
 
-                Label? pairedAvail = null;
-                Control? cardContainer = null;
+                var availLbl = allLabels
+                    .Where(l => l != titleLbl && l.Text.Trim().StartsWith("AVAILABILITY", StringComparison.OrdinalIgnoreCase))
+                    .Select(l => new { Label = l, Pos = l.PointToScreen(Point.Empty) })
+                    .Where(x => x.Pos.Y > titlePos.Y && x.Pos.Y - titlePos.Y < 110 && x.Pos.X >= titlePos.X - 60 && x.Pos.X - titlePos.X < 260)
+                    .OrderBy(x => x.Pos.Y - titlePos.Y)
+                    .Select(x => x.Label)
+                    .FirstOrDefault();
 
-                if (titleLbl != null)
+                Control? bgControl = null;
+                if (titleLbl.Parent is Panel pnl && pnl.Width < 380 && pnl.Height < 170)
                 {
-                    Point titleScreen = titleLbl.PointToScreen(Point.Empty);
-
-                    // Find the closest AVAILABILITY label below/right of this title label
-                    pairedAvail = availLabels
-                        .Select(a => new { Lbl = a, Pos = a.PointToScreen(Point.Empty) })
-                        .Where(x => x.Pos.Y >= titleScreen.Y - 10 &&
-                                    x.Pos.Y <= titleScreen.Y + 110 &&
-                                    Math.Abs(x.Pos.X - titleScreen.X) <= 180)
-                        .OrderBy(x => Math.Pow(x.Pos.X - titleScreen.X, 2) + Math.Pow(x.Pos.Y - titleScreen.Y, 2))
-                        .Select(x => x.Lbl)
-                        .FirstOrDefault();
-
-                    if (pairedAvail != null)
-                        availLabels.Remove(pairedAvail);
-
-                    cardContainer = titleLbl.Parent != this ? titleLbl.Parent : titleLbl;
+                    bgControl = pnl;
+                }
+                else
+                {
+                    Rectangle titleRect = new Rectangle(titlePos, titleLbl.Size);
+                    bgControl = allPictureBoxes
+                        .Where(pb => pb.Width >= 140 && pb.Width <= 380 && pb.Height >= 55 && pb.Height <= 160)
+                        .FirstOrDefault(pb =>
+                        {
+                            Rectangle pbRect = new Rectangle(pb.PointToScreen(Point.Empty), pb.Size);
+                            return pbRect.IntersectsWith(titleRect);
+                        });
                 }
 
-                var slot = new ToolCardSlot
+                var binding = new ToolCardBinding
                 {
                     SlotIndex = i,
-                    DefaultTitle = expectedTitle,
-                    ToolName = expectedTitle,
-                    CardContainer = cardContainer,
+                    ItemKey = item.Key,
+                    DisplayName = item.Name,
+                    DefaultCategory = item.Category,
                     TitleLabel = titleLbl,
-                    AvailabilityLabel = pairedAvail
+                    AvailabilityLabel = availLbl,
+                    CardBackground = bgControl,
+                    OriginalTitleColor = titleLbl.ForeColor,
+                    OriginalTitleBackColor = titleLbl.BackColor
                 };
 
-                _slots.Add(slot);
+                toolCards.Add(binding);
 
-                // Make the entire ticket card clickable to select/toggle availability
-                if (cardContainer != null)
-                {
-                    WireCardClick(cardContainer, slot);
-                }
-                else
-                {
-                    if (titleLbl != null) WireCardClick(titleLbl, slot);
-                    if (pairedAvail != null) WireCardClick(pairedAvail, slot);
-                }
+                AttachSelectionHandler(titleLbl, binding);
+                if (availLbl != null) AttachSelectionHandler(availLbl, binding);
+                if (bgControl != null) AttachSelectionHandler(bgControl, binding);
             }
 
-            // Bind EDIT INVENTORY and UPDATE buttons (works for Button, Label, or PictureBox)
-            _btnEditInventory = FindActionControl(allControls, "EDIT INVENTORY");
-            _btnUpdate = FindActionControl(allControls, "UPDATE");
-
-            if (_btnEditInventory != null)
+            var editCtrl = allControls.FirstOrDefault(c =>
+                c.Name.Equals("editinventory", StringComparison.OrdinalIgnoreCase));
+            if (editCtrl != null)
             {
-                _btnEditInventory.Cursor = Cursors.Hand;
-                _btnEditInventory.Click += (s, e) => ToggleEditMode();
+                editCtrl.Cursor = Cursors.Hand;
             }
 
-            if (_btnUpdate != null)
+            btnUpdate = allControls.FirstOrDefault(c =>
+                c.Name.Equals("update", StringComparison.OrdinalIgnoreCase));
+            if (btnUpdate != null)
             {
-                _btnUpdate.Cursor = Cursors.Hand;
-                _btnUpdate.Click += async (s, e) => await SaveInventoryUpdatesAsync();
+                btnUpdate.Cursor = Cursors.Hand;
             }
+        }
 
-            // Wire Left Scrollbar Navigation Icons if present (Shield = SuperAdmin Dash, Wrench = Current, Gear = Users, Map = Quests)
-            WireSidebarIcons(allControls);
-
-            // Status bar at the bottom of the screen
-            _lblStatusBanner = new Label
+        private void AttachSelectionHandler(Control ctrl, ToolCardBinding binding)
+        {
+            ctrl.Cursor = Cursors.Hand;
+            ctrl.Click += (s, e) => SelectToolCard(binding);
+            ctrl.DoubleClick += async (s, e) =>
             {
-                Left = 140,
-                Top = Math.Max(10, this.ClientSize.Height - 32),
-                Width = Math.Max(320, this.ClientSize.Width - 200),
-                Height = 22,
-                TextAlign = ContentAlignment.MiddleCenter,
-                ForeColor = Color.Bisque,
-                Font = new Font("Segoe UI", 8.5f, FontStyle.Bold),
-                BackColor = Color.Transparent,
-                Text = "TOOL INVENTORY • CLICK ANY TOOL CARD TO INSPECT OR CLICK 'EDIT INVENTORY' TO TOGGLE AVAILABILITY"
+                SelectToolCard(binding);
+                await OpenEditToolDialogAsync();
             };
-            this.Controls.Add(_lblStatusBanner);
-            _lblStatusBanner.BringToFront();
         }
 
-        private void WireCardClick(Control root, ToolCardSlot slot)
+        private void SelectToolCard(ToolCardBinding target)
         {
-            root.Cursor = Cursors.Hand;
-            root.Click += (s, e) => OnToolCardClicked(slot);
+            selectedTool = target;
 
-            if (root != this)
+            foreach (var card in toolCards)
             {
-                foreach (Control child in GetAllControls(root))
-                {
-                    child.Cursor = Cursors.Hand;
-                    child.Click += (s, e) => OnToolCardClicked(slot);
-                }
+                bool isSelected = card == target;
+                card.TitleLabel.ForeColor = isSelected ? Color.White : card.OriginalTitleColor;
+                card.TitleLabel.BackColor = isSelected
+                    ? Color.FromArgb(145, 55, 12)
+                    : card.OriginalTitleBackColor;
             }
         }
 
-        private void OnToolCardClicked(ToolCardSlot slot)
+        private static bool IsToolAvailable(string conditionStatus)
         {
-            foreach (var s in _slots)
-                s.IsSelected = (s == slot);
-
-            if (_editMode)
-            {
-                if (slot.AssignedQuestID.HasValue)
-                {
-                    MessageBox.Show(
-                        $"'{slot.ToolName}' is currently assigned to active Quest #{slot.AssignedQuestID} ({slot.AssignedQuestTitle}).\n\n" +
-                        "Complete or cancel that quest in Quest Management before marking this tool Available.",
-                        "Tool In Use",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                }
-                else
-                {
-                    slot.ConditionStatus = slot.ConditionStatus.Equals("Available", StringComparison.OrdinalIgnoreCase)
-                        ? "Unavailable"
-                        : "Available";
-                }
-            }
-
-            RenderAllSlots();
-
-            if (_lblStatusBanner != null)
-            {
-                string usage = slot.AssignedQuestID.HasValue
-                    ? $"ASSIGNED TO QUEST #{slot.AssignedQuestID} ({slot.AssignedQuestTitle})"
-                    : slot.ConditionStatus.ToUpperInvariant();
-
-                _lblStatusBanner.Text = _editMode
-                    ? $"[EDIT MODE] {slot.ToolName} → {usage} • CLICK 'UPDATE' TO SAVE CHANGES"
-                    : $"SELECTED: {slot.ToolName} • STATUS: {usage}";
-            }
+            return conditionStatus.Equals("Good", StringComparison.OrdinalIgnoreCase) ||
+                   conditionStatus.Equals("Available", StringComparison.OrdinalIgnoreCase);
         }
 
-        private void ToggleEditMode()
-        {
-            _editMode = !_editMode;
-
-            if (_btnEditInventory != null)
-            {
-                _btnEditInventory.Text = _editMode ? "DONE EDITING" : "EDIT INVENTORY";
-            }
-
-            if (_lblStatusBanner != null)
-            {
-                _lblStatusBanner.ForeColor = _editMode ? Color.Gold : Color.Bisque;
-                _lblStatusBanner.Text = _editMode
-                    ? "EDIT MODE ACTIVE • CLICK ANY TOOL CARD TO TOGGLE AVAILABLE / UNAVAILABLE, THEN CLICK 'UPDATE'"
-                    : "TOOL INVENTORY • CLICK 'EDIT INVENTORY' TO MODIFY AVAILABILITY";
-            }
-
-            RenderAllSlots();
-        }
-
-        private async Task LoadToolInventoryAsync()
+        private async Task InitializeAndLoadInventoryAsync()
         {
             try
             {
                 using var conn = new MySqlConnection(_connString);
                 await conn.OpenAsync();
-                await EnsureToolSchemaAndSeedAsync(conn);
+
+                using var countCmd = new MySqlCommand("SELECT COUNT(*) FROM Tool_Items;", conn);
+                long existingCount = Convert.ToInt64(await countCmd.ExecuteScalarAsync());
+                if (existingCount == 0)
+                {
+                    for (int i = 0; i < DefaultTools.Length; i++)
+                    {
+                        var item = DefaultTools[i];
+                        string tag = $"BQ-TOOL-{(i + 1):D3}";
+
+                        using var seedCmd = new MySqlCommand(
+                            @"INSERT IGNORE INTO Tool_Items (AssetTagID, ToolName, Category, ConditionStatus, AssignedQuestID)
+                              VALUES (@tag, @name, @cat, 'Good', NULL);", conn);
+                        seedCmd.Parameters.AddWithValue("@tag", tag);
+                        seedCmd.Parameters.AddWithValue("@name", item.Name);
+                        seedCmd.Parameters.AddWithValue("@cat", item.Category);
+                        await seedCmd.ExecuteNonQueryAsync();
+                    }
+                }
+
+                await LoadInventoryFromDatabaseAsync();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to initialize tool inventory: {ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private async Task LoadInventoryFromDatabaseAsync()
+        {
+            try
+            {
+                using var conn = new MySqlConnection(_connString);
+                await conn.OpenAsync();
 
                 string sql = @"
                     SELECT 
                         t.ToolID,
+                        COALESCE(t.AssetTagID, CONCAT('BQ-TOOL-', LPAD(t.ToolID, 3, '0'))) AS AssetTagID,
                         t.ToolName,
-                        COALESCE(t.ConditionStatus, 'Available') AS ConditionStatus,
+                        COALESCE(t.ConditionStatus, 'Good') AS ConditionStatus,
                         t.AssignedQuestID,
                         COALESCE(q.Title, '') AS QuestTitle
                     FROM Tool_Items t
                     LEFT JOIN Quests q ON t.AssignedQuestID = q.QuestID
                     ORDER BY t.ToolID ASC;";
 
-                var dbTools = new List<(int ToolID, string Name, string Status, int? QuestId, string QuestTitle)>();
+                var dbRows = new List<(int ToolID, string Tag, string Name, string Status, int? QuestId, string QuestTitle)>();
 
                 using (var cmd = new MySqlCommand(sql, conn))
                 using (var reader = await cmd.ExecuteReaderAsync())
                 {
                     while (await reader.ReadAsync())
                     {
-                        dbTools.Add((
+                        dbRows.Add((
                             Convert.ToInt32(reader["ToolID"]),
+                            reader["AssetTagID"]?.ToString() ?? "",
                             reader["ToolName"]?.ToString() ?? "",
-                            reader["ConditionStatus"]?.ToString() ?? "Available",
+                            reader["ConditionStatus"]?.ToString() ?? "Good",
                             reader["AssignedQuestID"] == DBNull.Value ? null : Convert.ToInt32(reader["AssignedQuestID"]),
                             reader["QuestTitle"]?.ToString() ?? ""
                         ));
                     }
                 }
 
-                // Pair database rows with the 9 visual cards
-                for (int i = 0; i < _slots.Count; i++)
+                for (int i = 0; i < toolCards.Count; i++)
                 {
-                    var slot = _slots[i];
-                    string normSlot = NormalizeKey(slot.DefaultTitle);
+                    var card = toolCards[i];
 
-                    var match = dbTools.FirstOrDefault(t => NormalizeKey(t.Name) == normSlot);
-                    if (match.ToolID == 0 && i < dbTools.Count)
+                    // Match by already-bound ToolID first (preserves renamed items), then by name, then by slot order
+                    var match = card.ToolID > 0
+                        ? dbRows.FirstOrDefault(r => r.ToolID == card.ToolID)
+                        : dbRows.FirstOrDefault(r => NormalizeKey(r.Name) == card.ItemKey);
+
+                    if (match.ToolID == 0 && i < dbRows.Count)
                     {
-                        match = dbTools[i];
+                        match = dbRows[i];
                     }
 
                     if (match.ToolID > 0)
                     {
-                        slot.ToolID = match.ToolID;
-                        slot.ToolName = match.Name;
-                        slot.ConditionStatus = match.Status;
-                        slot.AssignedQuestID = match.QuestId;
-                        slot.AssignedQuestTitle = match.QuestTitle;
+                        card.ToolID = match.ToolID;
+                        card.AssetTagID = match.Tag;
+                        card.DisplayName = match.Name;
+                        card.ItemKey = NormalizeKey(match.Name);
+                        card.ConditionStatus = match.Status;
+                        card.AssignedQuestID = match.QuestId;
+                        card.AssignedQuestTitle = match.QuestTitle;
                     }
-                }
 
-                RenderAllSlots();
-
-                int availCount = _slots.Count(s =>
-                    !s.AssignedQuestID.HasValue &&
-                    s.ConditionStatus.Equals("Available", StringComparison.OrdinalIgnoreCase));
-
-                if (_lblStatusBanner != null)
-                {
-                    _lblStatusBanner.Text = $"INVENTORY SYNCED • {availCount} OF {_slots.Count} TOOLS AVAILABLE FOR DISPATCH";
+                    RefreshCardLabels(card);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Failed to load tool inventory:\n{ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Error loading tool inventory: {ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private static async Task EnsureToolSchemaAndSeedAsync(MySqlConnection conn)
+        private static void RefreshCardLabels(ToolCardBinding card)
         {
-            string createSql = @"
-                CREATE TABLE IF NOT EXISTS Tool_Items (
-                    ToolID INT AUTO_INCREMENT PRIMARY KEY,
-                    ToolName VARCHAR(120) NOT NULL,
-                    ConditionStatus VARCHAR(30) NOT NULL DEFAULT 'Available',
-                    AssignedQuestID INT NULL
-                );";
-            using (var createCmd = new MySqlCommand(createSql, conn))
+            if (card.TitleLabel != null)
             {
-                await createCmd.ExecuteNonQueryAsync();
+                card.TitleLabel.Text = WrapTicketTitle(card.DisplayName.ToUpperInvariant());
             }
 
-            // Ensure ConditionStatus column exists if Tool_Items was created earlier without it
-            string colCheckSql = @"
-                SELECT COUNT(*)
-                FROM INFORMATION_SCHEMA.COLUMNS
-                WHERE TABLE_SCHEMA = DATABASE()
-                  AND TABLE_NAME = 'Tool_Items'
-                  AND COLUMN_NAME = 'ConditionStatus';";
-            using (var colCmd = new MySqlCommand(colCheckSql, conn))
-            {
-                long hasCol = Convert.ToInt64(await colCmd.ExecuteScalarAsync());
-                if (hasCol == 0)
-                {
-                    using var alterCmd = new MySqlCommand(
-                        "ALTER TABLE Tool_Items ADD COLUMN ConditionStatus VARCHAR(30) NOT NULL DEFAULT 'Available';", conn);
-                    await alterCmd.ExecuteNonQueryAsync();
-                }
-            }
+            if (card.AvailabilityLabel == null) return;
 
-            // Seed the 9 barangay tools if Tool_Items is currently empty
-            using var countCmd = new MySqlCommand("SELECT COUNT(*) FROM Tool_Items;", conn);
-            long existingCount = Convert.ToInt64(await countCmd.ExecuteScalarAsync());
-            if (existingCount == 0)
+            if (card.AssignedQuestID.HasValue)
             {
-                foreach (string toolName in DefaultToolCatalog)
-                {
-                    using var insCmd = new MySqlCommand(
-                        "INSERT INTO Tool_Items (ToolName, ConditionStatus, AssignedQuestID) VALUES (@name, 'Available', NULL);", conn);
-                    insCmd.Parameters.AddWithValue("@name", toolName);
-                    await insCmd.ExecuteNonQueryAsync();
-                }
+                card.AvailabilityLabel.Text = $"IN USE (Q#{card.AssignedQuestID})";
+                card.AvailabilityLabel.ForeColor = Color.DarkGoldenrod;
+            }
+            else if (IsToolAvailable(card.ConditionStatus))
+            {
+                card.AvailabilityLabel.Text = "AVAILABLE";
+                card.AvailabilityLabel.ForeColor = Color.DarkGreen;
+            }
+            else
+            {
+                card.AvailabilityLabel.Text = "UNAVAILABLE";
+                card.AvailabilityLabel.ForeColor = Color.Firebrick;
             }
         }
 
-        private void RenderAllSlots()
+        private static string WrapTicketTitle(string title)
         {
-            foreach (var slot in _slots)
+            if (title.Length <= 22 || !title.Contains(' '))
+                return title;
+
+            int mid = title.Length / 2;
+            int splitIndex = -1;
+            int bestDist = int.MaxValue;
+
+            for (int i = 0; i < title.Length; i++)
             {
-                bool inUse = slot.AssignedQuestID.HasValue;
-                bool isAvailable = !inUse && slot.ConditionStatus.Equals("Available", StringComparison.OrdinalIgnoreCase);
-
-                if (slot.AvailabilityLabel != null)
+                if (title[i] == ' ')
                 {
-                    slot.AvailabilityLabel.AutoSize = false;
-                    slot.AvailabilityLabel.TextAlign = ContentAlignment.MiddleCenter;
-                    slot.AvailabilityLabel.Font = new Font("Segoe UI", 7.8f, FontStyle.Bold);
-
-                    if (inUse)
+                    int dist = Math.Abs(i - mid);
+                    if (dist < bestDist)
                     {
-                        slot.AvailabilityLabel.Text = $"IN USE (Q#{slot.AssignedQuestID})";
-                        slot.AvailabilityLabel.BackColor = Color.DarkGoldenrod;
-                        slot.AvailabilityLabel.ForeColor = Color.White;
+                        bestDist = dist;
+                        splitIndex = i;
                     }
-                    else if (isAvailable)
-                    {
-                        slot.AvailabilityLabel.Text = "AVAILABLE";
-                        slot.AvailabilityLabel.BackColor = Color.SeaGreen;
-                        slot.AvailabilityLabel.ForeColor = Color.White;
-                    }
-                    else
-                    {
-                        slot.AvailabilityLabel.Text = "UNAVAILABLE";
-                        slot.AvailabilityLabel.BackColor = Color.Firebrick;
-                        slot.AvailabilityLabel.ForeColor = Color.White;
-                    }
-                }
-
-                if (slot.CardContainer != null && slot.CardContainer is Panel pnl)
-                {
-                    pnl.BorderStyle = slot.IsSelected ? BorderStyle.FixedSingle : BorderStyle.None;
                 }
             }
+
+            return splitIndex > 0
+                ? title.Substring(0, splitIndex) + Environment.NewLine + title.Substring(splitIndex + 1)
+                : title;
         }
 
-        private async Task SaveInventoryUpdatesAsync()
+        private async Task OpenEditToolDialogAsync()
         {
-            if (_isBusy) return;
-            _isBusy = true;
-
-            try
+            if (selectedTool == null)
             {
-                using var conn = new MySqlConnection(_connString);
-                await conn.OpenAsync();
-                await EnsureToolSchemaAndSeedAsync(conn);
+                MessageBox.Show("Click on a tool ticket first before clicking EDIT INVENTORY.", "No Tool Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
-                using var tx = await conn.BeginTransactionAsync();
-
-                foreach (var slot in _slots)
-                {
-                    if (slot.ToolID > 0)
-                    {
-                        using var updCmd = new MySqlCommand(
-                            "UPDATE Tool_Items SET ConditionStatus = @status WHERE ToolID = @tid;", conn, tx);
-                        updCmd.Parameters.AddWithValue("@status", slot.ConditionStatus);
-                        updCmd.Parameters.AddWithValue("@tid", slot.ToolID);
-                        await updCmd.ExecuteNonQueryAsync();
-                    }
-                    else
-                    {
-                        using var insCmd = new MySqlCommand(
-                            "INSERT INTO Tool_Items (ToolName, ConditionStatus, AssignedQuestID) VALUES (@name, @status, NULL);", conn, tx);
-                        insCmd.Parameters.AddWithValue("@name", slot.DefaultTitle);
-                        insCmd.Parameters.AddWithValue("@status", slot.ConditionStatus);
-                        await insCmd.ExecuteNonQueryAsync();
-                    }
-                }
-
-                await tx.CommitAsync();
-
-                _editMode = false;
-                if (_btnEditInventory != null)
-                {
-                    _btnEditInventory.Text = "EDIT INVENTORY";
-                }
-
-                await LoadToolInventoryAsync();
-
+            if (selectedTool.AssignedQuestID.HasValue)
+            {
                 MessageBox.Show(
-                    "Tool inventory availability has been updated in the database!",
-                    "Inventory Updated",
+                    $"'{selectedTool.DisplayName}' is currently assigned to active Quest #{selectedTool.AssignedQuestID} ({selectedTool.AssignedQuestTitle}).\n\nComplete or cancel that quest before editing this tool.",
+                    "Tool In Use",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
+                return;
             }
-            catch (Exception ex)
+
+            using var dlg = new Form
             {
-                MessageBox.Show($"Failed to update tool inventory:\n{ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            finally
+                Text = $"Edit Tool — {selectedTool.DisplayName}",
+                Size = new Size(430, 230),
+                StartPosition = FormStartPosition.CenterParent,
+                FormBorderStyle = FormBorderStyle.FixedDialog,
+                MaximizeBox = false,
+                MinimizeBox = false,
+                BackColor = Color.FromArgb(45, 25, 12),
+                ForeColor = Color.White
+            };
+
+            var lblToolTitle = new Label
             {
-                _isBusy = false;
-            }
-        }
+                Text = "Tool Item:",
+                Left = 20,
+                Top = 26,
+                Width = 110,
+                ForeColor = Color.Gold
+            };
 
-        private void WireSidebarIcons(List<Control> allControls)
-        {
-            // Find the 4 icon PictureBoxes on the left scroll panel sorted top-to-bottom
-            var leftIcons = allControls
-                .OfType<PictureBox>()
-                .Select(p => new { Box = p, Pos = p.PointToScreen(Point.Empty) })
-                .Where(x => x.Pos.X - this.PointToScreen(Point.Empty).X < 140 &&
-                            x.Box.Width >= 28 && x.Box.Width <= 80 &&
-                            x.Box.Height >= 28 && x.Box.Height <= 80)
-                .OrderBy(x => x.Pos.Y)
-                .Select(x => x.Box)
-                .ToList();
-
-            if (leftIcons.Count >= 4)
+            var txtToolName = new TextBox
             {
-                // Icon 0 (Shield): Super Admin Dashboard (Form16)
-                leftIcons[0].Cursor = Cursors.Hand;
-                leftIcons[0].Click += (s, e) => NavigateTo(new Form16());
+                Text = selectedTool.DisplayName,
+                Left = 135,
+                Top = 22,
+                Width = 255,
+                MaxLength = 100,
+                BackColor = Color.FromArgb(30, 16, 8),
+                ForeColor = Color.White,
+                BorderStyle = BorderStyle.FixedSingle,
+                Font = new Font(this.Font, FontStyle.Bold)
+            };
 
-                // Icon 2 (Gear): User Management (Form14)
-                leftIcons[2].Cursor = Cursors.Hand;
-                leftIcons[2].Click += (s, e) => NavigateTo(new Form14());
+            var lblStatusTitle = new Label
+            {
+                Text = "Availability:",
+                Left = 20,
+                Top = 74,
+                Width = 110,
+                ForeColor = Color.Gold
+            };
 
-                // Icon 3 (Map): Super Admin Quest Creator (Form24)
-                leftIcons[3].Cursor = Cursors.Hand;
-                leftIcons[3].Click += (s, e) => NavigateTo(new Form24());
-            }
+            var cmbStatus = new ComboBox
+            {
+                Left = 135,
+                Top = 70,
+                Width = 255,
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                BackColor = Color.FromArgb(30, 16, 8),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font(this.Font, FontStyle.Bold)
+            };
+            cmbStatus.Items.AddRange(new object[] { "AVAILABLE", "UNAVAILABLE" });
+            cmbStatus.SelectedIndex = IsToolAvailable(selectedTool.ConditionStatus) ? 0 : 1;
+
+            var btnSave = new Button
+            {
+                Text = "SAVE TOOL",
+                Left = 135,
+                Top = 125,
+                Width = 150,
+                Height = 36,
+                BackColor = Color.ForestGreen,
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Cursor = Cursors.Hand
+            };
+
+            var btnCancel = new Button
+            {
+                Text = "CANCEL",
+                Left = 295,
+                Top = 125,
+                Width = 95,
+                Height = 36,
+                BackColor = Color.Firebrick,
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Cursor = Cursors.Hand
+            };
+
+            btnCancel.Click += (s, e) => dlg.DialogResult = DialogResult.Cancel;
+            btnSave.Click += async (s, e) =>
+            {
+                string updatedName = txtToolName.Text.Trim().ToUpperInvariant();
+                if (string.IsNullOrWhiteSpace(updatedName))
+                {
+                    MessageBox.Show("Please enter a tool item name.", "Invalid Tool Name", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtToolName.Focus();
+                    return;
+                }
+
+                string dbCondition = cmbStatus.SelectedIndex == 0 ? "Good" : "Damaged";
+
+                try
+                {
+                    using var conn = new MySqlConnection(_connString);
+                    await conn.OpenAsync();
+
+                    if (selectedTool.ToolID > 0)
+                    {
+                        using var cmd = new MySqlCommand(
+                            "UPDATE Tool_Items SET ToolName = @name, ConditionStatus = @status WHERE ToolID = @tid;", conn);
+                        cmd.Parameters.AddWithValue("@name", updatedName);
+                        cmd.Parameters.AddWithValue("@status", dbCondition);
+                        cmd.Parameters.AddWithValue("@tid", selectedTool.ToolID);
+                        await cmd.ExecuteNonQueryAsync();
+                    }
+                    else
+                    {
+                        string uniqueTag = $"BQ-TOOL-{(selectedTool.SlotIndex + 1):D3}-{Guid.NewGuid().ToString("N")[..4].ToUpperInvariant()}";
+                        using var insCmd = new MySqlCommand(
+                            @"INSERT IGNORE INTO Tool_Items (AssetTagID, ToolName, Category, ConditionStatus, AssignedQuestID)
+                              VALUES (@tag, @name, @cat, @status, NULL);
+                              SELECT LAST_INSERT_ID();", conn);
+                        insCmd.Parameters.AddWithValue("@tag", uniqueTag);
+                        insCmd.Parameters.AddWithValue("@name", updatedName);
+                        insCmd.Parameters.AddWithValue("@cat", selectedTool.DefaultCategory);
+                        insCmd.Parameters.AddWithValue("@status", dbCondition);
+                        selectedTool.ToolID = Convert.ToInt32(await insCmd.ExecuteScalarAsync());
+                    }
+
+                    selectedTool.DisplayName = updatedName;
+                    selectedTool.ItemKey = NormalizeKey(updatedName);
+                    selectedTool.ConditionStatus = dbCondition;
+                    RefreshCardLabels(selectedTool);
+
+                    dlg.DialogResult = DialogResult.OK;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error updating tool: {ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            };
+
+            dlg.Controls.AddRange(new Control[] { lblToolTitle, txtToolName, lblStatusTitle, cmbStatus, btnSave, btnCancel });
+            dlg.ShowDialog(this);
         }
 
-        private static Control? FindActionControl(List<Control> allControls, string text)
+        private void NavigateTo(Form targetForm)
         {
-            return allControls.FirstOrDefault(c =>
-                !(c is Form) &&
-                c.Text.Trim().Equals(text, StringComparison.OrdinalIgnoreCase));
-        }
-
-        private static string NormalizeKey(string input)
-        {
-            return new string(input
-                .ToUpperInvariant()
-                .Where(char.IsLetterOrDigit)
-                .ToArray());
-        }
-
-        private void NavigateTo(Form nextForm)
-        {
-            nextForm.FormClosed += (s, args) => Application.Exit();
-            nextForm.Show();
+            targetForm.FormClosed += (s, e) => this.Close();
+            targetForm.Show();
             this.Hide();
+        }
+
+        private static string NormalizeKey(string text)
+        {
+            return string.Join(" ", text
+                .Replace("\r", " ")
+                .Replace("\n", " ")
+                .Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries))
+                .ToUpperInvariant();
         }
 
         private static IEnumerable<Control> GetAllControls(Control parent)
@@ -521,6 +511,33 @@ namespace BarangayQuest
             }
         }
 
+        // =========================================================================
+        // DESIGNER EVENT HANDLERS
+        // =========================================================================
+
+        private async void editinventory_Click(object sender, EventArgs e)
+        {
+            await OpenEditToolDialogAsync();
+        }
+
+        private async void update_Click(object sender, EventArgs e)
+        {
+            if (_isSaving) return;
+            _isSaving = true;
+            if (btnUpdate != null) btnUpdate.Enabled = false;
+
+            try
+            {
+                await LoadInventoryFromDatabaseAsync();
+                MessageBox.Show("Tool inventory has been updated and synced.", "Inventory Synced", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            finally
+            {
+                if (btnUpdate != null) btnUpdate.Enabled = true;
+                _isSaving = false;
+            }
+        }
+
         private void goodsinventory_Click(object sender, EventArgs e)
         {
             NavigateTo(new Form15());
@@ -528,42 +545,27 @@ namespace BarangayQuest
 
         private void button45_Click(object sender, EventArgs e)
         {
-            X X = new X();
-            X.FormClosed += (s, args) => this.Close();
-            X.Show();
-            this.Hide();
+            NavigateTo(new Form16());
         }
 
         private void button44_Click(object sender, EventArgs e)
         {
-            Form15 form15 = new Form15();
-            form15.FormClosed += (s, args) => this.Close();
-            form15.Show();
-            this.Hide();
+            NavigateTo(new Form15());
         }
 
         private void button43_Click(object sender, EventArgs e)
         {
-            Form14 form14 = new Form14();
-            form14.FormClosed += (s, args) => this.Close();
-            form14.Show();
-            this.Hide();
+            NavigateTo(new Form14());
         }
 
         private void button42_Click(object sender, EventArgs e)
         {
-            Form24 form24 = new Form24();
-            form24.FormClosed += (s, args) => this.Close();
-            form24.Show();
-            this.Hide();
+            NavigateTo(new Form24());
         }
 
         private void codeverifier_Click(object sender, EventArgs e)
         {
-            Form29 form29 = new Form29();
-            form29.FormClosed += (s, args) => this.Close();
-            form29.Show();
-            this.Hide();
+            NavigateTo(new Form29());
         }
     }
 }

@@ -52,6 +52,7 @@
             pictureBox3 = new PictureBox();
             pictureBox6 = new PictureBox();
             back = new Button();
+            btnSavePassword = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox9).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
@@ -337,6 +338,20 @@
             back.TabIndex = 201;
             back.UseVisualStyleBackColor = false;
             // 
+            // btnSavePassword
+            // 
+            btnSavePassword.BackColor = Color.FromArgb(60, 40, 0);
+            btnSavePassword.BackgroundImage = (Image)resources.GetObject("btnSavePassword.BackgroundImage");
+            btnSavePassword.BackgroundImageLayout = ImageLayout.Stretch;
+            btnSavePassword.FlatStyle = FlatStyle.Popup;
+            btnSavePassword.ForeColor = Color.Transparent;
+            btnSavePassword.Location = new Point(331, 395);
+            btnSavePassword.Name = "btnSavePassword";
+            btnSavePassword.Size = new Size(156, 47);
+            btnSavePassword.TabIndex = 205;
+            btnSavePassword.UseVisualStyleBackColor = false;
+            btnSavePassword.Click += btnSavePassword_Click;
+            // 
             // Form20
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -344,6 +359,7 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1009, 581);
+            Controls.Add(btnSavePassword);
             Controls.Add(back);
             Controls.Add(verifynewpassdispatch);
             Controls.Add(newpassdispatch);
@@ -407,5 +423,6 @@
         private PictureBox pictureBox3;
         private PictureBox pictureBox6;
         private Button back;
+        private Button btnSavePassword;
     }
 }

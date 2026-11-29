@@ -307,6 +307,7 @@
             btnAbandonQuest1.Size = new Size(138, 33);
             btnAbandonQuest1.TabIndex = 55;
             btnAbandonQuest1.UseVisualStyleBackColor = false;
+            btnAbandonQuest1.Click += btnAbandonQuest1_Click;
             // 
             // btnSubmitProof1
             // 
@@ -320,6 +321,7 @@
             btnSubmitProof1.Size = new Size(138, 33);
             btnSubmitProof1.TabIndex = 56;
             btnSubmitProof1.UseVisualStyleBackColor = false;
+            btnSubmitProof1.Click += btnSubmitProof1_Click;
             // 
             // btnSubmitProof2
             // 
@@ -333,6 +335,7 @@
             btnSubmitProof2.Size = new Size(138, 33);
             btnSubmitProof2.TabIndex = 69;
             btnSubmitProof2.UseVisualStyleBackColor = false;
+            btnSubmitProof2.Click += btnSubmitProof2_Click;
             // 
             // btnAbandonQuest2
             // 
@@ -346,6 +349,7 @@
             btnAbandonQuest2.Size = new Size(138, 33);
             btnAbandonQuest2.TabIndex = 68;
             btnAbandonQuest2.UseVisualStyleBackColor = false;
+            btnAbandonQuest2.Click += btnAbandonQuest2_Click;
             // 
             // lblQuestDesc2
             // 

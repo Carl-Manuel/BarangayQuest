@@ -85,6 +85,11 @@
             cashstipend = new Button();
             lblTotalPoints = new Label();
             label4 = new Label();
+            button1 = new Button();
+            label1 = new Label();
+            label2 = new Label();
+            label3 = new Label();
+            generatecode = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox10).BeginInit();
@@ -754,6 +759,7 @@
             householdessentials.Size = new Size(88, 16);
             householdessentials.TabIndex = 322;
             householdessentials.UseVisualStyleBackColor = false;
+            householdessentials.Click += householdessentials_Click;
             // 
             // cashstipend
             // 
@@ -767,6 +773,7 @@
             cashstipend.Size = new Size(88, 25);
             cashstipend.TabIndex = 323;
             cashstipend.UseVisualStyleBackColor = false;
+            cashstipend.Click += cashstipend_Click;
             // 
             // lblTotalPoints
             // 
@@ -792,6 +799,70 @@
             label4.TabIndex = 325;
             label4.Text = "Reward Points";
             // 
+            // button1
+            // 
+            button1.BackColor = Color.FromArgb(60, 40, 0);
+            button1.BackgroundImage = (Image)resources.GetObject("button1.BackgroundImage");
+            button1.BackgroundImageLayout = ImageLayout.Stretch;
+            button1.FlatStyle = FlatStyle.Flat;
+            button1.ForeColor = Color.FromArgb(60, 40, 0);
+            button1.Location = new Point(458, 188);
+            button1.Name = "button1";
+            button1.Size = new Size(460, 190);
+            button1.TabIndex = 327;
+            button1.UseVisualStyleBackColor = false;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.BackColor = Color.FromArgb(248, 160, 14);
+            label1.Font = new Font("Times New Roman", 27.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.Black;
+            label1.Location = new Point(658, 222);
+            label1.Name = "label1";
+            label1.Size = new Size(173, 42);
+            label1.TabIndex = 328;
+            label1.Text = "Item name";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.BackColor = Color.FromArgb(248, 160, 14);
+            label2.Font = new Font("Times New Roman", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label2.ForeColor = Color.Black;
+            label2.Location = new Point(719, 265);
+            label2.Name = "label2";
+            label2.Size = new Size(46, 23);
+            label2.TabIndex = 329;
+            label2.Text = "desc";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.BackColor = Color.FromArgb(248, 160, 14);
+            label3.Font = new Font("Times New Roman", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label3.ForeColor = Color.Black;
+            label3.Location = new Point(674, 320);
+            label3.Name = "label3";
+            label3.Size = new Size(130, 23);
+            label3.TabIndex = 330;
+            label3.Text = "amnt of points";
+            // 
+            // generatecode
+            // 
+            generatecode.BackColor = Color.FromArgb(61, 37, 0);
+            generatecode.BackgroundImageLayout = ImageLayout.Stretch;
+            generatecode.FlatStyle = FlatStyle.Popup;
+            generatecode.ForeColor = SystemColors.ActiveCaptionText;
+            generatecode.Image = (Image)resources.GetObject("generatecode.Image");
+            generatecode.Location = new Point(590, 384);
+            generatecode.Name = "generatecode";
+            generatecode.Size = new Size(214, 40);
+            generatecode.TabIndex = 331;
+            generatecode.UseMnemonic = false;
+            generatecode.UseVisualStyleBackColor = false;
+            generatecode.Click += generatecode_Click;
+            // 
             // Form28
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -799,6 +870,11 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1009, 581);
+            Controls.Add(generatecode);
+            Controls.Add(label3);
+            Controls.Add(label2);
+            Controls.Add(label1);
+            Controls.Add(button1);
             Controls.Add(lblTotalPoints);
             Controls.Add(label4);
             Controls.Add(cashstipend);
@@ -927,5 +1003,10 @@
         private Button cashstipend;
         private Label lblTotalPoints;
         private Label label4;
+        private Button button1;
+        private Label label1;
+        private Label label2;
+        private Label label3;
+        private Button generatecode;
     }
 }

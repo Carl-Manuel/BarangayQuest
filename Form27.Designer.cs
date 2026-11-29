@@ -162,6 +162,7 @@
             editinventory.Size = new Size(179, 51);
             editinventory.TabIndex = 320;
             editinventory.UseVisualStyleBackColor = false;
+            editinventory.Click += editinventory_Click;
             // 
             // update
             // 
@@ -175,6 +176,7 @@
             update.Size = new Size(161, 51);
             update.TabIndex = 319;
             update.UseVisualStyleBackColor = false;
+            update.Click += update_Click;
             // 
             // label1
             // 

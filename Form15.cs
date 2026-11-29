@@ -10,21 +10,23 @@ namespace BarangayQuest
 {
     public partial class Form15 : Form
     {
-        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
+        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
         private readonly FormResizer _resizer;
 
         private sealed class CouponCardBinding
         {
+            public int SlotIndex { get; set; }
             public string ItemKey { get; set; } = "";
             public string DisplayName { get; set; } = "";
-            public int CouponId { get; set; }
-            public int PointsCost { get; set; }
-            public int StockQty { get; set; }
+            public int ItemId { get; set; }
+            public int CostPoints { get; set; }
+            public int Stock { get; set; }
             public Label TitleLabel { get; set; } = null!;
             public Label? PointsLabel { get; set; }
             public Label? AvailabilityLabel { get; set; }
             public Control? CardBackground { get; set; }
             public Color OriginalTitleColor { get; set; }
+            public Color OriginalTitleBackColor { get; set; }
         }
 
         private readonly List<CouponCardBinding> couponCards = new();
@@ -33,19 +35,19 @@ namespace BarangayQuest
         private Control? btnEditCoupon;
         private Control? btnUpdate;
 
-        // Default seed values matching the 10 Redemption Shop coupons on Form15
+        // Ordered identically to Form28's CatalogDefinitions so ItemIDs align 1-to-1
         private static readonly (string Key, string Name, int DefaultPoints, int DefaultStock)[] DefaultCoupons =
         {
-            ("FAMILY HYGIENE KIT", "Family Hygiene Kit", 250, 20),
-            ("LAUNDRY N CLEANING PACK", "Laundry & Cleaning Pack", 200, 25),
-            ("5-GALLON PURIFIED WATER REFILL STUB", "5-Gallon Purified Water Refill Stub", 100, 50),
             ("5KG SACK OF RICE", "5kg Sack of Rice", 400, 30),
             ("1 TRAY OF EGGS", "1 Tray of Eggs", 300, 15),
             ("COOKING ESSENTIALS PACK", "Cooking Essentials Pack", 350, 18),
             ("INSTANT NOODLES AND SARDINES PACK", "Instant Noodles & Sardines Pack", 180, 40),
             ("P250 CASH ASSISTANCE", "₱250 Cash Assistance", 500, 10),
+            ("P500 CASH ASSISTANCE", "₱500 Cash Assistance", 1000, 8),
             ("P1000 CASH ASSISTANCE", "₱1000 Cash Assistance", 2000, 5),
-            ("P500 CASH ASSISTANCE", "₱500 Cash Assistance", 1000, 8)
+            ("FAMILY HYGIENE KIT", "Family Hygiene Kit", 250, 20),
+            ("LAUNDRY N CLEANING PACK", "Laundry & Cleaning Pack", 200, 25),
+            ("5-GALLON PURIFIED WATER REFILL STUB", "5-Gallon Purified Water Refill Stub", 100, 50)
         };
 
         public Form15()
@@ -63,14 +65,14 @@ namespace BarangayQuest
             var allLabels = allControls.OfType<Label>().ToList();
             var allPictureBoxes = allControls.OfType<PictureBox>().ToList();
 
-            foreach (var item in DefaultCoupons)
+            for (int i = 0; i < DefaultCoupons.Length; i++)
             {
+                var item = DefaultCoupons[i];
                 var titleLbl = allLabels.FirstOrDefault(l => NormalizeKey(l.Text) == item.Key);
                 if (titleLbl == null) continue;
 
                 Point titlePos = titleLbl.PointToScreen(Point.Empty);
 
-                // Find the POINTS and AVAILABILITY labels beneath this coupon's title
                 var pointsLbl = allLabels
                     .Where(l => l != titleLbl && l.Text.Trim().StartsWith("POINTS", StringComparison.OrdinalIgnoreCase))
                     .Select(l => new { Label = l, Pos = l.PointToScreen(Point.Empty) })
@@ -87,7 +89,6 @@ namespace BarangayQuest
                     .Select(x => x.Label)
                     .FirstOrDefault();
 
-                // Locate the underlying ticket PictureBox or Panel so clicking anywhere on the ticket selects it
                 Control? bgControl = null;
                 if (titleLbl.Parent is Panel pnl && pnl.Width < 380 && pnl.Height < 170)
                 {
@@ -107,15 +108,17 @@ namespace BarangayQuest
 
                 var binding = new CouponCardBinding
                 {
+                    SlotIndex = i,
                     ItemKey = item.Key,
                     DisplayName = item.Name,
-                    PointsCost = item.DefaultPoints,
-                    StockQty = item.DefaultStock,
+                    CostPoints = item.DefaultPoints,
+                    Stock = item.DefaultStock,
                     TitleLabel = titleLbl,
                     PointsLabel = pointsLbl,
                     AvailabilityLabel = availLbl,
                     CardBackground = bgControl,
-                    OriginalTitleColor = titleLbl.ForeColor
+                    OriginalTitleColor = titleLbl.ForeColor,
+                    OriginalTitleBackColor = titleLbl.BackColor
                 };
 
                 couponCards.Add(binding);
@@ -126,18 +129,14 @@ namespace BarangayQuest
                 if (bgControl != null) AttachSelectionHandler(bgControl, binding);
             }
 
-            // Wire UPDATE control (already bound in Designer as 'update')
             btnUpdate = this.update;
-            if (btnUpdate != null)
-            {
-                btnUpdate.Cursor = Cursors.Hand;
-            }
+            if (btnUpdate != null) btnUpdate.Cursor = Cursors.Hand;
 
-            // Locate EDIT COUPON control (by Name, Text, or directly to the left of 'update')
             btnEditCoupon = allControls.FirstOrDefault(c =>
                 c != btnUpdate &&
                 (c.Name.Contains("edit", StringComparison.OrdinalIgnoreCase) ||
-                 c.Text.Trim().Equals("EDIT COUPON", StringComparison.OrdinalIgnoreCase)));
+                 c.Text.Trim().Equals("EDIT COUPON", StringComparison.OrdinalIgnoreCase) ||
+                 c.Text.Trim().Equals("EDIT INVENTORY", StringComparison.OrdinalIgnoreCase)));
 
             if (btnEditCoupon == null && btnUpdate != null)
             {
@@ -156,24 +155,6 @@ namespace BarangayQuest
             {
                 btnEditCoupon.Cursor = Cursors.Hand;
                 btnEditCoupon.Click += async (s, e) => await OpenEditCouponDialogAsync();
-            }
-
-            // Wire the left sidebar icons (Top = Admin Dashboard, 3rd = User Management)
-            var sidebarIcons = allPictureBoxes
-                .Where(p => p.Left < 100 && p.Top > 120 && p.Width < 90)
-                .OrderBy(p => p.Top)
-                .ToList();
-
-            if (sidebarIcons.Count >= 1)
-            {
-                sidebarIcons[0].Cursor = Cursors.Hand;
-                sidebarIcons[0].Click += (s, e) => NavigateTo(new X());
-            }
-
-            if (sidebarIcons.Count >= 3)
-            {
-                sidebarIcons[2].Cursor = Cursors.Hand;
-                sidebarIcons[2].Click += (s, e) => NavigateTo(new Form14());
             }
         }
 
@@ -196,7 +177,9 @@ namespace BarangayQuest
             {
                 bool isSelected = card == target;
                 card.TitleLabel.ForeColor = isSelected ? Color.White : card.OriginalTitleColor;
-                card.TitleLabel.BackColor = isSelected ? Color.FromArgb(120, 45, 10) : Color.Transparent;
+                card.TitleLabel.BackColor = isSelected
+                    ? Color.FromArgb(145, 55, 12)
+                    : card.OriginalTitleBackColor;
             }
         }
 
@@ -207,40 +190,26 @@ namespace BarangayQuest
                 using var conn = new MySqlConnection(connString);
                 await conn.OpenAsync();
 
-                string createTableSql = @"
-                    CREATE TABLE IF NOT EXISTS Redemption_Inventory (
-                        CouponID INT AUTO_INCREMENT PRIMARY KEY,
-                        ItemKey VARCHAR(100) NOT NULL UNIQUE,
-                        ItemName VARCHAR(120) NOT NULL,
-                        PointsCost INT NOT NULL DEFAULT 100,
-                        StockQty INT NOT NULL DEFAULT 10,
-                        UpdatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-                    );";
-
-                using (var createCmd = new MySqlCommand(createTableSql, conn))
+                using var countCmd = new MySqlCommand("SELECT COUNT(*) FROM Shop_Items;", conn);
+                long existingCount = Convert.ToInt64(await countCmd.ExecuteScalarAsync());
+                if (existingCount == 0)
                 {
-                    await createCmd.ExecuteNonQueryAsync();
-                }
-
-                string seedSql = @"
-                    INSERT IGNORE INTO Redemption_Inventory (ItemKey, ItemName, PointsCost, StockQty)
-                    VALUES (@key, @name, @pts, @stock);";
-
-                foreach (var item in DefaultCoupons)
-                {
-                    using var seedCmd = new MySqlCommand(seedSql, conn);
-                    seedCmd.Parameters.AddWithValue("@key", item.Key);
-                    seedCmd.Parameters.AddWithValue("@name", item.Name);
-                    seedCmd.Parameters.AddWithValue("@pts", item.DefaultPoints);
-                    seedCmd.Parameters.AddWithValue("@stock", item.DefaultStock);
-                    await seedCmd.ExecuteNonQueryAsync();
+                    foreach (var item in DefaultCoupons)
+                    {
+                        using var seedCmd = new MySqlCommand(
+                            "INSERT INTO Shop_Items (ItemName, CostPoints, Stock) VALUES (@name, @pts, @stock);", conn);
+                        seedCmd.Parameters.AddWithValue("@name", item.Name);
+                        seedCmd.Parameters.AddWithValue("@pts", item.DefaultPoints);
+                        seedCmd.Parameters.AddWithValue("@stock", item.DefaultStock);
+                        await seedCmd.ExecuteNonQueryAsync();
+                    }
                 }
 
                 await LoadInventoryFromDatabaseAsync();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Failed to initialize redemption inventory: {ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Failed to initialize shop inventory: {ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -251,20 +220,40 @@ namespace BarangayQuest
                 using var conn = new MySqlConnection(connString);
                 await conn.OpenAsync();
 
-                string sql = "SELECT CouponID, ItemKey, ItemName, PointsCost, StockQty FROM Redemption_Inventory;";
-                using var cmd = new MySqlCommand(sql, conn);
-                using var reader = await cmd.ExecuteReaderAsync();
-
-                while (await reader.ReadAsync())
+                var dbRows = new List<(int ItemId, string Name, int Cost, int Stock)>();
+                using (var cmd = new MySqlCommand("SELECT ItemID, ItemName, CostPoints, Stock FROM Shop_Items ORDER BY ItemID ASC;", conn))
+                using (var reader = await cmd.ExecuteReaderAsync())
                 {
-                    string key = reader["ItemKey"]?.ToString() ?? "";
-                    var card = couponCards.FirstOrDefault(c => c.ItemKey.Equals(key, StringComparison.OrdinalIgnoreCase));
-                    if (card == null) continue;
+                    while (await reader.ReadAsync())
+                    {
+                        dbRows.Add((
+                            Convert.ToInt32(reader["ItemID"]),
+                            reader["ItemName"]?.ToString() ?? "",
+                            Convert.ToInt32(reader["CostPoints"]),
+                            Convert.ToInt32(reader["Stock"])
+                        ));
+                    }
+                }
 
-                    card.CouponId = Convert.ToInt32(reader["CouponID"]);
-                    card.DisplayName = reader["ItemName"]?.ToString() ?? card.DisplayName;
-                    card.PointsCost = Convert.ToInt32(reader["PointsCost"]);
-                    card.StockQty = Convert.ToInt32(reader["StockQty"]);
+                foreach (var card in couponCards)
+                {
+                    var match = card.ItemId > 0
+                        ? dbRows.FirstOrDefault(r => r.ItemId == card.ItemId)
+                        : dbRows.FirstOrDefault(r => NormalizeKey(r.Name) == card.ItemKey);
+
+                    if (match.ItemId == 0 && card.SlotIndex < dbRows.Count)
+                    {
+                        match = dbRows[card.SlotIndex];
+                    }
+
+                    if (match.ItemId > 0)
+                    {
+                        card.ItemId = match.ItemId;
+                        card.DisplayName = match.Name;
+                        card.ItemKey = NormalizeKey(match.Name);
+                        card.CostPoints = match.Cost;
+                        card.Stock = match.Stock;
+                    }
 
                     RefreshCardLabels(card);
                 }
@@ -278,20 +267,16 @@ namespace BarangayQuest
         private static void RefreshCardLabels(CouponCardBinding card)
         {
             if (card.TitleLabel != null)
-            {
                 card.TitleLabel.Text = WrapTicketTitle(card.DisplayName.ToUpperInvariant());
-            }
 
             if (card.PointsLabel != null)
-            {
-                card.PointsLabel.Text = $"{card.PointsCost} PTS";
-            }
+                card.PointsLabel.Text = $"{card.CostPoints} PTS";
 
             if (card.AvailabilityLabel != null)
             {
-                if (card.StockQty > 0)
+                if (card.Stock > 0)
                 {
-                    card.AvailabilityLabel.Text = $"STOCK: {card.StockQty}";
+                    card.AvailabilityLabel.Text = $"STOCK: {card.Stock}";
                     card.AvailabilityLabel.ForeColor = Color.DarkGreen;
                 }
                 else
@@ -333,7 +318,7 @@ namespace BarangayQuest
         {
             if (selectedCoupon == null)
             {
-                MessageBox.Show("Click on a coupon ticket first before clicking EDIT COUPON.", "No Coupon Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Click on a coupon ticket first before clicking EDIT INVENTORY.", "No Coupon Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -372,7 +357,7 @@ namespace BarangayQuest
                 Minimum = 1,
                 Maximum = 100000,
                 Increment = 10,
-                Value = Math.Max(1, selectedCoupon.PointsCost)
+                Value = Math.Max(1, selectedCoupon.CostPoints)
             };
 
             var lblStock = new Label { Text = "Available Stock:", Left = 20, Top = 112, Width = 130, ForeColor = Color.Gold };
@@ -383,7 +368,7 @@ namespace BarangayQuest
                 Width = 220,
                 Minimum = 0,
                 Maximum = 10000,
-                Value = Math.Max(0, selectedCoupon.StockQty)
+                Value = Math.Max(0, selectedCoupon.Stock)
             };
 
             var btnSave = new Button
@@ -428,21 +413,30 @@ namespace BarangayQuest
                     using var conn = new MySqlConnection(connString);
                     await conn.OpenAsync();
 
-                    string sql = @"
-                        UPDATE Redemption_Inventory
-                        SET ItemName = @name, PointsCost = @pts, StockQty = @stock
-                        WHERE ItemKey = @key;";
-
-                    using var cmd = new MySqlCommand(sql, conn);
-                    cmd.Parameters.AddWithValue("@name", updatedName);
-                    cmd.Parameters.AddWithValue("@pts", (int)numPts.Value);
-                    cmd.Parameters.AddWithValue("@stock", (int)numStock.Value);
-                    cmd.Parameters.AddWithValue("@key", selectedCoupon.ItemKey);
-                    await cmd.ExecuteNonQueryAsync();
+                    if (selectedCoupon.ItemId > 0)
+                    {
+                        using var cmd = new MySqlCommand(
+                            "UPDATE Shop_Items SET ItemName = @name, CostPoints = @pts, Stock = @stock WHERE ItemID = @id;", conn);
+                        cmd.Parameters.AddWithValue("@name", updatedName);
+                        cmd.Parameters.AddWithValue("@pts", (int)numPts.Value);
+                        cmd.Parameters.AddWithValue("@stock", (int)numStock.Value);
+                        cmd.Parameters.AddWithValue("@id", selectedCoupon.ItemId);
+                        await cmd.ExecuteNonQueryAsync();
+                    }
+                    else
+                    {
+                        using var insCmd = new MySqlCommand(
+                            "INSERT INTO Shop_Items (ItemName, CostPoints, Stock) VALUES (@name, @pts, @stock); SELECT LAST_INSERT_ID();", conn);
+                        insCmd.Parameters.AddWithValue("@name", updatedName);
+                        insCmd.Parameters.AddWithValue("@pts", (int)numPts.Value);
+                        insCmd.Parameters.AddWithValue("@stock", (int)numStock.Value);
+                        selectedCoupon.ItemId = Convert.ToInt32(await insCmd.ExecuteScalarAsync());
+                    }
 
                     selectedCoupon.DisplayName = updatedName;
-                    selectedCoupon.PointsCost = (int)numPts.Value;
-                    selectedCoupon.StockQty = (int)numStock.Value;
+                    selectedCoupon.ItemKey = NormalizeKey(updatedName);
+                    selectedCoupon.CostPoints = (int)numPts.Value;
+                    selectedCoupon.Stock = (int)numStock.Value;
                     RefreshCardLabels(selectedCoupon);
 
                     dlg.DialogResult = DialogResult.OK;

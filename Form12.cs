@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,7 +13,7 @@ namespace BarangayQuest
 {
     public partial class Form12 : Form
     {
-        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
+        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
 
         private Label? lblHeroName;
         private Label? lblAdminId;
@@ -21,11 +22,10 @@ namespace BarangayQuest
         private TextBox? txtNewPassword;
         private TextBox? txtVerifyPassword;
 
-        private Button? btnBack;
-        private Button? btnUpdate;
-
         private int currentAdminUserId;
+        private string currentAdminUsername = "";
         private string storedPasswordHash = "";
+        private bool isSaving = false;
 
         public Form12()
         {
@@ -44,7 +44,6 @@ namespace BarangayQuest
             lblAdminId = allLabels
                 .FirstOrDefault(l => l.Text.Trim().Equals("ADMIN ID", StringComparison.OrdinalIgnoreCase));
 
-            // Map existing TextBoxes if placed in the Designer, or inject masked inputs into the password panels
             var existingTextBoxes = GetAllControls(this).OfType<TextBox>().ToList();
             if (existingTextBoxes.Count >= 3)
             {
@@ -73,24 +72,6 @@ namespace BarangayQuest
             if (txtNewPassword != null) txtNewPassword.UseSystemPasswordChar = true;
             if (txtVerifyPassword != null) txtVerifyPassword.UseSystemPasswordChar = true;
 
-            var buttons = GetAllControls(this).OfType<Button>().ToList();
-            btnBack = FindButton(buttons, "BACK");
-            btnUpdate = FindButton(buttons, "UPDATE");
-
-            if (btnBack != null)
-            {
-                btnBack.Cursor = Cursors.Hand;
-                btnBack.Click += (s, e) => NavigateTo(new Form11());
-            }
-
-            if (btnUpdate != null)
-            {
-                btnUpdate.Cursor = Cursors.Hand;
-                btnUpdate.Click += async (s, e) => await UpdateAdminPasswordAsync();
-                this.AcceptButton = btnUpdate;
-            }
-
-            // Wire the left sidebar icons (1st = Dashboard, 2nd = Inventory, 3rd = User Management)
             var sidebarIcons = GetAllControls(this)
                 .OfType<PictureBox>()
                 .Where(p => p.Left < 110 && p.Top > 120 && p.Width < 90)
@@ -100,7 +81,7 @@ namespace BarangayQuest
             if (sidebarIcons.Count >= 1)
             {
                 sidebarIcons[0].Cursor = Cursors.Hand;
-                sidebarIcons[0].Click += (s, e) => NavigateTo(new X());
+                sidebarIcons[0].Click += (s, e) => NavigateTo(new Form16());
             }
 
             if (sidebarIcons.Count >= 2)
@@ -121,7 +102,6 @@ namespace BarangayQuest
             var lbl = labels.FirstOrDefault(l => l.Text.Trim().Equals(captionText, StringComparison.OrdinalIgnoreCase));
             if (lbl == null || lbl.Parent == null) return null;
 
-            // Check if a TextBox already exists inside the same container
             var existing = lbl.Parent.Controls.OfType<TextBox>().FirstOrDefault();
             if (existing != null)
             {
@@ -129,7 +109,6 @@ namespace BarangayQuest
                 return existing;
             }
 
-            // Otherwise create a borderless masked TextBox directly beneath the label inside its panel
             Control container = lbl.Parent;
             int inputTop = lbl.Bottom + 6;
             int inputWidth = Math.Max(160, container.ClientSize.Width - (lbl.Left * 2));
@@ -165,38 +144,69 @@ namespace BarangayQuest
                 using var conn = new MySqlConnection(connString);
                 await conn.OpenAsync();
 
-                string sessionName = UserSession.FullName?.Trim() ?? "";
+                int activeUserId = UserSession.UserID > 0 ? UserSession.UserID : DispatcherSession.UserID;
+                string sessionUsername = GetSessionProperty("Username");
+                string sessionName = !string.IsNullOrWhiteSpace(UserSession.FullName)
+                    ? UserSession.FullName.Trim()
+                    : (DispatcherSession.FullName?.Trim() ?? "");
 
-                string sql = !string.IsNullOrEmpty(sessionName)
-                    ? @"SELECT UserID, BarangayIDNumber, Username, FullName, Password
-                        FROM Users
-                        WHERE Role = 'SuperAdmin' AND FullName = @fullName
-                        LIMIT 1;"
-                    : @"SELECT UserID, BarangayIDNumber, Username, FullName, Password
-                        FROM Users
-                        WHERE Role = 'SuperAdmin'
-                        ORDER BY UserID ASC
-                        LIMIT 1;";
+                string sql;
+                if (activeUserId > 0)
+                {
+                    sql = @"SELECT UserID, BarangayIDNumber, Username, FullName, Password
+                            FROM Users
+                            WHERE UserID = @uid
+                            LIMIT 1;";
+                }
+                else if (!string.IsNullOrEmpty(sessionUsername))
+                {
+                    sql = @"SELECT UserID, BarangayIDNumber, Username, FullName, Password
+                            FROM Users
+                            WHERE Username = @uname
+                            LIMIT 1;";
+                }
+                else if (!string.IsNullOrEmpty(sessionName))
+                {
+                    sql = @"SELECT UserID, BarangayIDNumber, Username, FullName, Password
+                            FROM Users
+                            WHERE FullName = @fullName OR Username = @fullName
+                            ORDER BY (Role = 'SuperAdmin') DESC, UserID DESC
+                            LIMIT 1;";
+                }
+                else
+                {
+                    sql = @"SELECT UserID, BarangayIDNumber, Username, FullName, Password
+                            FROM Users
+                            WHERE Role = 'SuperAdmin'
+                            ORDER BY UserID DESC
+                            LIMIT 1;";
+                }
 
                 using var cmd = new MySqlCommand(sql, conn);
-                if (!string.IsNullOrEmpty(sessionName))
+                if (activeUserId > 0)
+                    cmd.Parameters.AddWithValue("@uid", activeUserId);
+                else if (!string.IsNullOrEmpty(sessionUsername))
+                    cmd.Parameters.AddWithValue("@uname", sessionUsername);
+                else if (!string.IsNullOrEmpty(sessionName))
                     cmd.Parameters.AddWithValue("@fullName", sessionName);
 
                 using var reader = await cmd.ExecuteReaderAsync();
                 if (!await reader.ReadAsync()) return;
 
                 currentAdminUserId = Convert.ToInt32(reader["UserID"]);
+                currentAdminUsername = reader["Username"]?.ToString() ?? "superadmin";
                 storedPasswordHash = reader["Password"]?.ToString() ?? "";
 
+                UserSession.UserID = currentAdminUserId;
+
                 string barangayId = reader["BarangayIDNumber"]?.ToString() ?? "ADMIN-001";
-                string username = reader["Username"]?.ToString() ?? "superadmin";
                 string fullName = reader["FullName"]?.ToString() ?? "Super Admin";
 
                 if (lblHeroName != null)
                     lblHeroName.Text = fullName.ToUpperInvariant();
 
                 if (lblAdminId != null)
-                    lblAdminId.Text = $"ADMIN ID: {barangayId}  (@{username})";
+                    lblAdminId.Text = $"ADMIN ID: {barangayId}  (@{currentAdminUsername})";
             }
             catch (Exception ex)
             {
@@ -206,10 +216,16 @@ namespace BarangayQuest
 
         private async Task UpdateAdminPasswordAsync()
         {
+            if (isSaving) return;
+
             if (currentAdminUserId == 0)
             {
-                MessageBox.Show("No active Super Admin account found.", "Account Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                await LoadAdminSecurityContextAsync();
+                if (currentAdminUserId == 0)
+                {
+                    MessageBox.Show("No active Super Admin account found.", "Account Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
             }
 
             string currentPass = txtCurrentPassword?.Text ?? "";
@@ -237,13 +253,7 @@ namespace BarangayQuest
                 return;
             }
 
-            // Verify current password (supports SHA-256 hex hashes and plain-text test accounts)
-            string currentHashed = HashPassword(currentPass);
-            bool currentValid =
-                string.Equals(storedPasswordHash, currentHashed, StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(storedPasswordHash, currentPass, StringComparison.Ordinal);
-
-            if (!currentValid)
+            if (!VerifyCurrentPassword(currentPass, storedPasswordHash))
             {
                 MessageBox.Show("The Current Password you entered is incorrect.", "Verification Failed", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 txtCurrentPassword?.Clear();
@@ -251,27 +261,37 @@ namespace BarangayQuest
                 return;
             }
 
-            if (btnUpdate != null) btnUpdate.Enabled = false;
+            isSaving = true;
 
             try
             {
-                string newHashed = HashPassword(newPass);
+                string formattedNewPassword = FormatPasswordMatchingStorage(newPass, storedPasswordHash);
 
                 using var conn = new MySqlConnection(connString);
                 await conn.OpenAsync();
 
                 string sql = "UPDATE Users SET Password = @pass WHERE UserID = @uid;";
                 using var cmd = new MySqlCommand(sql, conn);
-                cmd.Parameters.AddWithValue("@pass", newHashed);
+                cmd.Parameters.AddWithValue("@pass", formattedNewPassword);
                 cmd.Parameters.AddWithValue("@uid", currentAdminUserId);
-                await cmd.ExecuteNonQueryAsync();
+                int rowsAffected = await cmd.ExecuteNonQueryAsync();
 
-                storedPasswordHash = newHashed;
+                if (rowsAffected == 0)
+                {
+                    MessageBox.Show("Password update did not affect any database row. Please check your session.", "Update Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                storedPasswordHash = formattedNewPassword;
                 txtCurrentPassword?.Clear();
                 txtNewPassword?.Clear();
                 txtVerifyPassword?.Clear();
 
-                MessageBox.Show("Super Admin password has been updated successfully.", "Security Updated", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(
+                    $"Password updated successfully for account '@{currentAdminUsername}' (UserID: {currentAdminUserId})!\n\nUse your new password the next time you log in.",
+                    "Security Updated",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
@@ -279,26 +299,82 @@ namespace BarangayQuest
             }
             finally
             {
-                if (btnUpdate != null) btnUpdate.Enabled = true;
+                isSaving = false;
             }
+        }
+
+        private static bool VerifyCurrentPassword(string plainPassword, string storedHash)
+        {
+            if (string.IsNullOrEmpty(storedHash)) return false;
+
+            var helperType = typeof(Form12).Assembly.GetTypes()
+                .FirstOrDefault(t => t.Name.Equals("PasswordHelper", StringComparison.Ordinal));
+            if (helperType != null)
+            {
+                var verifyMethod = helperType.GetMethods(BindingFlags.Public | BindingFlags.Static)
+                    .FirstOrDefault(m =>
+                        m.ReturnType == typeof(bool) &&
+                        m.GetParameters().Length == 2 &&
+                        m.GetParameters()[0].ParameterType == typeof(string) &&
+                        m.GetParameters()[1].ParameterType == typeof(string));
+
+                if (verifyMethod != null && verifyMethod.Invoke(null, new object[] { plainPassword, storedHash }) is bool ok && ok)
+                    return true;
+            }
+
+            string sha256Upper = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(plainPassword)));
+            return string.Equals(storedHash, sha256Upper, StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(storedHash, plainPassword, StringComparison.Ordinal);
+        }
+
+        private static string FormatPasswordMatchingStorage(string plainPassword, string existingStoredFormat)
+        {
+            // 1. Prefer the project's PasswordHelper if defined
+            var helperType = typeof(Form12).Assembly.GetTypes()
+                .FirstOrDefault(t => t.Name.Equals("PasswordHelper", StringComparison.Ordinal));
+            if (helperType != null)
+            {
+                var hashMethod = helperType.GetMethods(BindingFlags.Public | BindingFlags.Static)
+                    .FirstOrDefault(m =>
+                        m.ReturnType == typeof(string) &&
+                        m.GetParameters().Length == 1 &&
+                        m.GetParameters()[0].ParameterType == typeof(string));
+
+                if (hashMethod != null && hashMethod.Invoke(null, new object[] { plainPassword }) is string hashed && !string.IsNullOrWhiteSpace(hashed))
+                    return hashed;
+            }
+
+            // 2. Preserve the exact format already stored in Users.Password (64-char hex vs plain text)
+            bool isSha256Hex = existingStoredFormat.Length == 64 &&
+                               existingStoredFormat.All(c => Uri.IsHexDigit(c));
+
+            if (isSha256Hex)
+            {
+                string hex = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(plainPassword)));
+                bool wasLowercase = existingStoredFormat.Any(char.IsLower);
+                return wasLowercase ? hex.ToLowerInvariant() : hex.ToUpperInvariant();
+            }
+
+            // If the account was stored as plain text (e.g. 'dispatch123' or '1234'), save plain text so login matches
+            return plainPassword;
+        }
+
+        private static string GetSessionProperty(string propertyName)
+        {
+            foreach (var sessionType in new[] { typeof(UserSession), typeof(DispatcherSession) })
+            {
+                var prop = sessionType.GetProperty(propertyName, BindingFlags.Public | BindingFlags.Static);
+                if (prop?.GetValue(null) is string val && !string.IsNullOrWhiteSpace(val))
+                    return val.Trim();
+            }
+            return "";
         }
 
         private void NavigateTo(Form targetForm)
         {
-            targetForm.FormClosed += (s, e) => this.Close();
+            targetForm.FormClosed += (s, e) => Application.Exit();
             targetForm.Show();
             this.Hide();
-        }
-
-        private static string HashPassword(string rawPassword)
-        {
-            byte[] bytes = SHA256.HashData(Encoding.UTF8.GetBytes(rawPassword));
-            return Convert.ToHexString(bytes);
-        }
-
-        private static Button? FindButton(IEnumerable<Button> buttons, string text)
-        {
-            return buttons.FirstOrDefault(b => b.Text.Trim().Equals(text, StringComparison.OrdinalIgnoreCase));
         }
 
         private static IEnumerable<Control> GetAllControls(Control parent)
@@ -313,15 +389,12 @@ namespace BarangayQuest
 
         private void backbutton_Click(object sender, EventArgs e)
         {
-            Form11 form11 = new Form11();
-            form11.FormClosed += (s, args) => this.Close();
-            form11.Show();
-            this.Hide();
+            NavigateTo(new Form11());
         }
 
-        private void btnSavePassword_Click(object sender, EventArgs e)
+        private async void btnSavePassword_Click(object sender, EventArgs e)
         {
-
+            await UpdateAdminPasswordAsync();
         }
     }
 }

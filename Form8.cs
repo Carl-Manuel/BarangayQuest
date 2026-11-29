@@ -15,7 +15,7 @@ namespace BarangayQuest
 {
     public partial class Form8 : Form
     {
-        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
+        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
         private readonly List<ActiveQuestItem> activeQuests = new();
 
         private class ActiveQuestItem
@@ -26,7 +26,7 @@ namespace BarangayQuest
             public string Description { get; set; } = "";
             public string Category { get; set; } = "";
             public string Difficulty { get; set; } = "";
-            public decimal BasePay { get; set; }
+            public string BasePayText { get; set; } = "";
             public int PointsReward { get; set; }
             public string RewardSupply { get; set; } = "";
             public int MaxCapacity { get; set; }
@@ -44,30 +44,15 @@ namespace BarangayQuest
         {
             InitializeComponent();
             this.Load += Form8_Load;
-            WireEvents();
+            WireOptionalNavigation();
         }
 
-        private void WireEvents()
+        private void WireOptionalNavigation()
         {
-            btnSubmitProof1.Click += async (s, e) => await OpenProofDialogForSlotAsync(0);
-            btnAbandonQuest1.Click += async (s, e) => await AbandonQuestForSlotAsync(0);
-
-            btnSubmitProof2.Click += async (s, e) => await OpenProofDialogForSlotAsync(1);
-            btnAbandonQuest2.Click += async (s, e) => await AbandonQuestForSlotAsync(1);
-
-            btnRedeem.Click += (s, e) =>
-            {
-                // Navigate back to Dashboard (Form5) or your Points Shop form
-                var dashboard = new Form5();
-                dashboard.FormClosed += (snd, args) => this.Close();
-                dashboard.Show();
-                this.Hide();
-            };
-
             WireOptionalNav("picNavProfile", () =>
             {
                 var profile = new Form6();
-                profile.FormClosed += (s, a) => this.Close();
+                profile.FormClosed += (s, a) => Application.Exit();
                 profile.Show();
                 this.Hide();
             });
@@ -75,7 +60,7 @@ namespace BarangayQuest
             WireOptionalNav("picNavMap", () =>
             {
                 var map = new Form23();
-                map.FormClosed += (s, a) => this.Close();
+                map.FormClosed += (s, a) => Application.Exit();
                 map.Show();
                 this.Hide();
             });
@@ -83,7 +68,7 @@ namespace BarangayQuest
             WireOptionalNav("picNavQuests", () =>
             {
                 var dashboard = new Form5();
-                dashboard.FormClosed += (s, a) => this.Close();
+                dashboard.FormClosed += (s, a) => Application.Exit();
                 dashboard.Show();
                 this.Hide();
             });
@@ -104,31 +89,86 @@ namespace BarangayQuest
             await RefreshQuestListAsync();
         }
 
+        private async Task EnsureWorkerSessionAsync(MySqlConnection conn)
+        {
+            if (UserSession.UserID <= 0 && !string.IsNullOrWhiteSpace(UserSession.FullName))
+            {
+                using var uCmd = new MySqlCommand("SELECT UserID FROM Users WHERE FullName = @name LIMIT 1;", conn);
+                uCmd.Parameters.AddWithValue("@name", UserSession.FullName.Trim());
+                object? res = await uCmd.ExecuteScalarAsync();
+                if (res != null && res != DBNull.Value)
+                    UserSession.UserID = Convert.ToInt32(res);
+            }
+
+            if (UserSession.UserID > 0 && UserSession.WorkerID <= 0)
+            {
+                using var wCmd = new MySqlCommand("SELECT WorkerID FROM Citizen_Worker WHERE UserID = @uid LIMIT 1;", conn);
+                wCmd.Parameters.AddWithValue("@uid", UserSession.UserID);
+                object? wRes = await wCmd.ExecuteScalarAsync();
+                if (wRes != null && wRes != DBNull.Value)
+                {
+                    UserSession.WorkerID = Convert.ToInt32(wRes);
+                }
+                else
+                {
+                    using var insCmd = new MySqlCommand(
+                        "INSERT INTO Citizen_Worker (UserID, AccountStatus) VALUES (@uid, 'Active'); SELECT LAST_INSERT_ID();", conn);
+                    insCmd.Parameters.AddWithValue("@uid", UserSession.UserID);
+                    UserSession.WorkerID = Convert.ToInt32(await insCmd.ExecuteScalarAsync());
+                }
+            }
+        }
+
+        private static string FormatBasePayDisplay(object? rawBasePay)
+        {
+            if (rawBasePay == null || rawBasePay == DBNull.Value)
+                return "None";
+
+            string text = rawBasePay.ToString()?.Trim() ?? "";
+            if (string.IsNullOrWhiteSpace(text) || text.Equals("None", StringComparison.OrdinalIgnoreCase))
+                return "None";
+
+            if (decimal.TryParse(text, out decimal numericPay))
+                return numericPay > 0 ? $"PHP {numericPay:N2}" : "None";
+
+            return text;
+        }
+
+        private static void SetButtonLabelSafely(Button btn, string text)
+        {
+            // Avoid overlapping text if the button uses a baked background image with no Designer text
+            if (btn.BackgroundImage != null || btn.Image != null)
+                return;
+
+            btn.Text = text;
+        }
+
         private async Task RefreshQuestListAsync()
         {
             activeQuests.Clear();
             ClearCardSlot(1);
             ClearCardSlot(2);
 
-            if (UserSession.UserID <= 0 || UserSession.WorkerID <= 0)
-            {
-                lblTotalPoints.Text = "0";
-                return;
-            }
-
             try
             {
                 using var conn = new MySqlConnection(connString);
                 await conn.OpenAsync();
+                await EnsureWorkerSessionAsync(conn);
 
-                //  Load Worker Points
+                if (UserSession.UserID <= 0 || UserSession.WorkerID <= 0)
+                {
+                    lblTotalPoints.Text = "0 PTS";
+                    return;
+                }
+
+                // Load Worker Points
                 using (var ptsCmd = new MySqlCommand("SELECT COALESCE(Points, 0) FROM Users WHERE UserID = @uid LIMIT 1;", conn))
                 {
                     ptsCmd.Parameters.AddWithValue("@uid", UserSession.UserID);
                     object? ptsObj = await ptsCmd.ExecuteScalarAsync();
                     int pts = ptsObj != null && ptsObj != DBNull.Value ? Convert.ToInt32(ptsObj) : 0;
                     UserSession.Points = pts;
-                    lblTotalPoints.Text = pts.ToString();
+                    lblTotalPoints.Text = $"{pts} PTS";
                 }
 
                 // Load Accepted Quests (Status = 'Joined') with Proof & Group Party Counts
@@ -173,10 +213,10 @@ namespace BarangayQuest
                         string supply = HasColumn(reader, "RewardSupply") && reader["RewardSupply"] != DBNull.Value
                             ? reader["RewardSupply"].ToString() ?? ""
                             : "";
-                        decimal basePay = reader["BasePay"] != DBNull.Value ? Convert.ToDecimal(reader["BasePay"]) : 0m;
 
+                        string basePayDisplay = FormatBasePayDisplay(reader["BasePay"]);
                         if (string.IsNullOrWhiteSpace(supply))
-                            supply = basePay > 0 ? $"PHP {basePay:N2}" : "None";
+                            supply = basePayDisplay;
 
                         string tools = reader["ToolsList"] != DBNull.Value ? reader["ToolsList"].ToString() ?? "" : "";
 
@@ -188,7 +228,7 @@ namespace BarangayQuest
                             Description = string.IsNullOrWhiteSpace(rawDesc) ? $"Category: {category}" : rawDesc,
                             Category = category,
                             Difficulty = difficulty,
-                            BasePay = basePay,
+                            BasePayText = basePayDisplay,
                             PointsReward = reader["PointsReward"] != DBNull.Value ? Convert.ToInt32(reader["PointsReward"]) : 0,
                             RewardSupply = supply,
                             MaxCapacity = Convert.ToInt32(reader["MaxCapacity"]),
@@ -224,7 +264,7 @@ namespace BarangayQuest
                 lblRewardPoints1.Text = "0 PTS";
                 lblRewardSupply1.Text = "None";
                 lblRedeemedTools1.Text = "None";
-                btnSubmitProof1.Text = "";
+                SetButtonLabelSafely(btnSubmitProof1, "SUBMIT PROOF OF WORK");
                 btnSubmitProof1.Enabled = false;
                 btnAbandonQuest1.Enabled = false;
             }
@@ -238,7 +278,7 @@ namespace BarangayQuest
                 lblRewardPoints2.Text = "0 PTS";
                 lblRewardSupply2.Text = "None";
                 lblRedeemedTools2.Text = "None";
-                btnSubmitProof2.Text = "";
+                SetButtonLabelSafely(btnSubmitProof2, "SUBMIT PROOF OF WORK");
                 btnSubmitProof2.Enabled = false;
                 btnAbandonQuest2.Enabled = false;
             }
@@ -282,7 +322,7 @@ namespace BarangayQuest
                 lblRewardPoints1.Text = pointsText;
                 lblRewardSupply1.Text = q.RewardSupply;
                 lblRedeemedTools1.Text = q.RedeemedTools;
-                btnSubmitProof1.Text = submitBtnText;
+                SetButtonLabelSafely(btnSubmitProof1, submitBtnText);
                 btnSubmitProof1.Enabled = !q.ProofStatus.Equals("Approved", StringComparison.OrdinalIgnoreCase);
                 btnAbandonQuest1.Enabled = canAbandon;
             }
@@ -296,7 +336,7 @@ namespace BarangayQuest
                 lblRewardPoints2.Text = pointsText;
                 lblRewardSupply2.Text = q.RewardSupply;
                 lblRedeemedTools2.Text = q.RedeemedTools;
-                btnSubmitProof2.Text = submitBtnText;
+                SetButtonLabelSafely(btnSubmitProof2, submitBtnText);
                 btnSubmitProof2.Enabled = !q.ProofStatus.Equals("Approved", StringComparison.OrdinalIgnoreCase);
                 btnAbandonQuest2.Enabled = canAbandon;
             }
@@ -304,7 +344,12 @@ namespace BarangayQuest
 
         private async Task OpenProofDialogForSlotAsync(int index)
         {
-            if (index < 0 || index >= activeQuests.Count) return;
+            if (index < 0 || index >= activeQuests.Count)
+            {
+                MessageBox.Show("No active quest is loaded in this slot.", "No Active Quest", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
             var quest = activeQuests[index];
 
             using var dialog = new ProofSubmissionDialog(
@@ -326,7 +371,12 @@ namespace BarangayQuest
 
         private async Task AbandonQuestForSlotAsync(int index)
         {
-            if (index < 0 || index >= activeQuests.Count) return;
+            if (index < 0 || index >= activeQuests.Count)
+            {
+                MessageBox.Show("No active quest is loaded in this slot.", "No Active Quest", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
             var quest = activeQuests[index];
 
             string warningMsg = quest.IsGroupQuest
@@ -344,7 +394,6 @@ namespace BarangayQuest
 
                 try
                 {
-                    // Delete any unapproved proof submission for this membership
                     using (var delProofCmd = new MySqlCommand(
                         "DELETE FROM Proof_Submissions WHERE MembershipID = @mid AND Status <> 'Approved';", conn, tx))
                     {
@@ -352,7 +401,6 @@ namespace BarangayQuest
                         await delProofCmd.ExecuteNonQueryAsync();
                     }
 
-                    // Mark membership as 'Left'
                     using (var leaveCmd = new MySqlCommand(
                         "UPDATE Quest_Memberships SET Status = 'Left' WHERE MembershipID = @mid AND Status = 'Joined';", conn, tx))
                     {
@@ -362,7 +410,6 @@ namespace BarangayQuest
                             throw new InvalidOperationException("This quest membership is no longer active.");
                     }
 
-                    // Free up 1 slot on the Quest (e.g., 5/5 -> 4/5)
                     using (var slotCmd = new MySqlCommand(
                         "UPDATE Quests SET CurrentJoinedCount = GREATEST(0, CurrentJoinedCount - 1) WHERE QuestID = @qid;", conn, tx))
                     {
@@ -370,7 +417,6 @@ namespace BarangayQuest
                         await slotCmd.ExecuteNonQueryAsync();
                     }
 
-                    // Release any tools checked out by this worker for this quest
                     using (var toolCmd = new MySqlCommand(
                         "UPDATE Tool_Items SET WorkerCheckedOutID = NULL WHERE WorkerCheckedOutID = @wid AND AssignedQuestID = @qid;", conn, tx))
                     {
@@ -405,31 +451,55 @@ namespace BarangayQuest
             return false;
         }
 
+        // =========================================================================
+        // DESIGNER BUTTON CLICK HANDLERS
+        // =========================================================================
+
+        private async void btnSubmitProof1_Click(object sender, EventArgs e)
+        {
+            await OpenProofDialogForSlotAsync(0);
+        }
+
+        private async void btnAbandonQuest1_Click(object sender, EventArgs e)
+        {
+            await AbandonQuestForSlotAsync(0);
+        }
+
+        private async void btnSubmitProof2_Click(object sender, EventArgs e)
+        {
+            await OpenProofDialogForSlotAsync(1);
+        }
+
+        private async void btnAbandonQuest2_Click(object sender, EventArgs e)
+        {
+            await AbandonQuestForSlotAsync(1);
+        }
+
         private void btnRedeem_Click(object sender, EventArgs e)
         {
-            
+            Form28 shop = new Form28();
+            shop.FormClosed += (s, args) => Application.Exit();
+            shop.Show();
+            this.Hide();
         }
 
         private void citizendashboard3_Click(object sender, EventArgs e)
         {
             Form5 form5 = new Form5();
-            form5.FormClosed += (s, args) => this.Close();
+            form5.FormClosed += (s, args) => Application.Exit();
             form5.Show();
             this.Hide();
         }
 
         private void citizenquest3_Click(object sender, EventArgs e)
         {
-            Form8 form8 = new Form8();
-            form8.FormClosed += (s, args) => this.Close();
-            form8.Show();
-            this.Hide();
+            _ = RefreshQuestListAsync();
         }
 
         private void questmap3_Click(object sender, EventArgs e)
         {
             Form23 form23 = new Form23();
-            form23.FormClosed += (s, args) => this.Close();
+            form23.FormClosed += (s, args) => Application.Exit();
             form23.Show();
             this.Hide();
         }
@@ -437,7 +507,7 @@ namespace BarangayQuest
         private void pointshop3_Click(object sender, EventArgs e)
         {
             Form28 form28 = new Form28();
-            form28.FormClosed += (s, args) => this.Close();
+            form28.FormClosed += (s, args) => Application.Exit();
             form28.Show();
             this.Hide();
         }
@@ -674,7 +744,6 @@ namespace BarangayQuest
 
             try
             {
-                // Copy files into local ProofUploads directory so paths stay valid
                 string uploadDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ProofUploads");
                 Directory.CreateDirectory(uploadDir);
 
@@ -704,7 +773,6 @@ namespace BarangayQuest
 
                 try
                 {
-                    // Register primary file in Image_Registry
                     long imageId;
                     using (var imgCmd = new MySqlCommand(
                         "INSERT INTO Image_Registry (FilePath, EntityType) VALUES (@path, 'ProofOfWork'); SELECT LAST_INSERT_ID();", conn, tx))
@@ -713,7 +781,6 @@ namespace BarangayQuest
                         imageId = Convert.ToInt64(await imgCmd.ExecuteScalarAsync());
                     }
 
-                    // Insert or update Proof_Submissions for this worker's MembershipID
                     string upsertProofSql = @"
                         INSERT INTO Proof_Submissions (MembershipID, ProofImageID, ImagePath, Status, SubmittedAt)
                         VALUES (@mid, @imgId, @paths, 'Pending', NOW())
@@ -731,7 +798,6 @@ namespace BarangayQuest
                         await proofCmd.ExecuteNonQueryAsync();
                     }
 
-                    //  Check Group Quest Party Submission Status
                     int totalJoined = 1;
                     int totalSubmitted = 1;
 

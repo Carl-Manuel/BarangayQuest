@@ -14,7 +14,7 @@ namespace BarangayQuest
 {
     public partial class Form20 : Form
     {
-        private readonly string _connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
+        private readonly string _connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
         private readonly FormResizer _resizer;
 
         private Label? _lblDispatcherName;
@@ -113,7 +113,7 @@ namespace BarangayQuest
                 };
             }
 
-            // Bind BACK button and create/bind UPDATE PASSWORD button aligned on the right
+            // Bind existing Designer BACK and UPDATE buttons without creating any new buttons
             _btnBack = allControls.FirstOrDefault(c =>
                 c.Name.Equals("back", StringComparison.OrdinalIgnoreCase) ||
                 c.Text.Trim().Equals("BACK", StringComparison.OrdinalIgnoreCase));
@@ -124,57 +124,21 @@ namespace BarangayQuest
                 _btnBack.Click += (s, e) => NavigateTo(new Form17());
             }
 
-            _btnUpdatePassword = allControls.FirstOrDefault(c =>
-                c != _btnBack &&
-                (c.Name.Contains("update", StringComparison.OrdinalIgnoreCase) ||
-                 c.Name.Contains("save", StringComparison.OrdinalIgnoreCase) ||
-                 c.Text.Trim().Equals("UPDATE", StringComparison.OrdinalIgnoreCase) ||
-                 c.Text.Trim().Equals("SAVE", StringComparison.OrdinalIgnoreCase)));
-
-            if (_btnUpdatePassword == null && lblVerify != null)
-            {
-                Control hostParent = lblVerify.Parent ?? this;
-                int btnWidth = Math.Max(165, _btnBack?.Width ?? 165);
-                int btnHeight = _btnBack?.Height ?? 34;
-
-                int btnTop = lblVerify.Bottom + 44;
-                if (_btnBack != null && _btnBack.Parent == hostParent)
-                {
-                    btnTop = _btnBack.Top;
-                }
-
-                int btnLeft = lblVerify.Left;
-                if (_txtVerifyPassword != null && _txtVerifyPassword.Parent == hostParent)
-                {
-                    btnLeft = _txtVerifyPassword.Right - btnWidth;
-                    btnTop = Math.Max(btnTop, _txtVerifyPassword.Bottom + 12);
-                }
-
-                var createdSaveBtn = new Button
-                {
-                    Text = "UPDATE PASSWORD",
-                    Left = btnLeft,
-                    Top = btnTop,
-                    Width = btnWidth,
-                    Height = btnHeight,
-                    BackColor = Color.FromArgb(46, 125, 50),
-                    ForeColor = Color.White,
-                    FlatStyle = FlatStyle.Flat,
-                    Font = new Font("Segoe UI", 8.5f, FontStyle.Bold),
-                    Cursor = Cursors.Hand
-                };
-                createdSaveBtn.FlatAppearance.BorderColor = Color.Goldenrod;
-                createdSaveBtn.FlatAppearance.BorderSize = 1;
-
-                hostParent.Controls.Add(createdSaveBtn);
-                createdSaveBtn.BringToFront();
-                _btnUpdatePassword = createdSaveBtn;
-            }
+            _btnUpdatePassword = this.Controls.Find("btnSavePassword", true).FirstOrDefault()
+                ?? allControls.FirstOrDefault(c =>
+                    c != _btnBack &&
+                    (c.Name.Contains("update", StringComparison.OrdinalIgnoreCase) ||
+                     c.Name.Contains("save", StringComparison.OrdinalIgnoreCase) ||
+                     c.Text.Trim().Equals("UPDATE", StringComparison.OrdinalIgnoreCase) ||
+                     c.Text.Trim().Equals("SAVE", StringComparison.OrdinalIgnoreCase)));
 
             if (_btnUpdatePassword != null)
             {
                 _btnUpdatePassword.Cursor = Cursors.Hand;
-                _btnUpdatePassword.Click += async (s, e) => await UpdateDispatcherPasswordAsync();
+                if (!_btnUpdatePassword.Name.Equals("btnSavePassword", StringComparison.Ordinal))
+                {
+                    _btnUpdatePassword.Click += async (s, e) => await UpdateDispatcherPasswordAsync();
+                }
             }
 
             // Wire the Left Scroll Navigation Icons (1st = Dashboard, 2nd = Profile, 3rd = Status of Users)
@@ -224,7 +188,6 @@ namespace BarangayQuest
 
             Point lblScreen = anchorLabel.PointToScreen(Point.Empty);
 
-            // Check if a TextBox already exists inside the same container or directly below the label
             var existingBox = allControls
                 .OfType<TextBox>()
                 .Select(t => new { Box = t, Pos = t.PointToScreen(Point.Empty) })
@@ -243,7 +206,6 @@ namespace BarangayQuest
                 return existingBox;
             }
 
-            //  If the label sits inside a dark-maroon Panel box without a TextBox, place one inside it
             if (anchorLabel.Parent is Panel boxPanel && boxPanel.Height <= 110)
             {
                 var injected = new TextBox
@@ -310,7 +272,6 @@ namespace BarangayQuest
                 string assignedZone = reader["AssignedZone"]?.ToString() ?? (reader["Zone"]?.ToString() ?? "Zone 1");
                 string imagePath = reader["UserImagePath"]?.ToString() ?? "";
 
-                // Keep DispatcherSession synchronized
                 DispatcherSession.UserID = userId;
                 if (reader["DispatcherID"] != DBNull.Value)
                     DispatcherSession.DispatcherID = Convert.ToInt32(reader["DispatcherID"]);
@@ -605,26 +566,22 @@ namespace BarangayQuest
 
         private void dispatcherdashboard_Click(object sender, EventArgs e)
         {
-            Form17 form17 = new Form17();
-            form17.FormClosed += (s, args) => this.Close();
-            form17.Show();
-            this.Hide();
+            NavigateTo(new Form17());
         }
 
         private void statusofusers_Click(object sender, EventArgs e)
         {
-            Form18 form18 = new Form18();
-            form18.FormClosed += (s, args) => this.Close();
-            form18.Show();
-            this.Hide();
+            NavigateTo(new Form18());
         }
 
         private void dispatcherprofile_Click(object sender, EventArgs e)
         {
-            Form19 form19 = new Form19();
-            form19.FormClosed += (s, args) => this.Close();
-            form19.Show();
-            this.Hide();
+            NavigateTo(new Form19());
+        }
+
+        private async void btnSavePassword_Click(object sender, EventArgs e)
+        {
+            await UpdateDispatcherPasswordAsync();
         }
     }
 }

@@ -10,7 +10,7 @@ namespace BarangayQuest
 {
     public partial class Form29 : Form
     {
-        private readonly string _connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
+        private readonly string _connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
         private readonly FormResizer _resizer;
 
         private TextBox? _txtGoodsCode;
@@ -29,54 +29,92 @@ namespace BarangayQuest
         {
             var allControls = GetAllControls(this).ToList();
             var allLabels = allControls.OfType<Label>().ToList();
+            var allButtons = allControls.OfType<Button>().ToList();
 
-            // Bind TextBoxes inside the dark-maroon slots for CODE OF GOODS: and CODE OF TOOL:
             var lblGoodsHeader = allLabels.FirstOrDefault(l =>
                 l.Text.Trim().StartsWith("CODE OF GOODS", StringComparison.OrdinalIgnoreCase));
             var lblToolHeader = allLabels.FirstOrDefault(l =>
                 l.Text.Trim().StartsWith("CODE OF TOOL", StringComparison.OrdinalIgnoreCase));
 
-            _txtGoodsCode = FindOrCreateSlotTextBox(allControls, lblGoodsHeader, "Enter Shop Voucher or Quest Reward Code...");
-            _txtToolCode = FindOrCreateSlotTextBox(allControls, lblToolHeader, "Enter Tool Asset Tag, Tool ID, or Checkout Code...");
+            // 1. Find the two green CHECK CODE buttons by X position (left = Goods, right = Tool)
+            var checkButtons = allButtons
+                .Where(b => b.Text.Trim().Equals("CHECK CODE", StringComparison.OrdinalIgnoreCase) ||
+                            b.Name.Contains("checkcode", StringComparison.OrdinalIgnoreCase))
+                .OrderBy(b => b.PointToScreen(Point.Empty).X)
+                .ToList();
+
+            Button? btnGoodsCheck = checkButtons.Count >= 1 ? checkButtons[0] : null;
+            Button? btnToolCheck = checkButtons.Count >= 2 ? checkButtons[1] : null;
+
+            if (btnGoodsCheck != null)
+            {
+                btnGoodsCheck.Cursor = Cursors.Hand;
+                btnGoodsCheck.Click -= goodscheckcode_Click;
+                btnGoodsCheck.Click += goodscheckcode_Click;
+            }
+
+            if (btnToolCheck != null)
+            {
+                btnToolCheck.Cursor = Cursors.Hand;
+                btnToolCheck.Click -= toolcheckcode_Click;
+                btnToolCheck.Click += toolcheckcode_Click;
+            }
+
+            // 2. Bind or create separate TextBoxes strictly matched to each side's X column
+            _txtGoodsCode = FindOrCreateSlotTextBox(
+                allControls,
+                lblGoodsHeader,
+                btnGoodsCheck,
+                "ENTER VOUCHER OR REWARD CODE");
+
+            _txtToolCode = FindOrCreateSlotTextBox(
+                allControls,
+                lblToolHeader,
+                btnToolCheck,
+                "ENTER TOOL TAG OR CHECKOUT CODE",
+                excludeBox: _txtGoodsCode);
 
             if (_txtGoodsCode != null)
             {
+                _txtGoodsCode.TabIndex = 0;
                 _txtGoodsCode.CharacterCasing = CharacterCasing.Upper;
                 _txtGoodsCode.KeyDown += (s, e) =>
                 {
                     if (e.KeyCode == Keys.Enter)
                     {
                         e.SuppressKeyPress = true;
-                        goodscheckcode_Click(s!, EventArgs.Empty);
+                        goodscheckcode_Click(s, EventArgs.Empty);
                     }
                 };
             }
 
             if (_txtToolCode != null)
             {
+                _txtToolCode.TabIndex = 1;
                 _txtToolCode.CharacterCasing = CharacterCasing.Upper;
                 _txtToolCode.KeyDown += (s, e) =>
                 {
                     if (e.KeyCode == Keys.Enter)
                     {
                         e.SuppressKeyPress = true;
-                        toolcheckcode_Click(s!, EventArgs.Empty);
+                        toolcheckcode_Click(s, EventArgs.Empty);
                     }
                 };
             }
 
-            //  Embed status label inside the bottom dark-maroon bar
+            this.Shown += (s, e) => _txtGoodsCode?.Focus();
+
+            // 3. Embed status label inside or directly over the bottom dark-maroon bar
             var bottomMaroonBar = allControls
                 .OfType<Panel>()
                 .Where(p => p.Width > this.ClientSize.Width * 0.6 &&
-                            p.Height >= 24 && p.Height <= 70 &&
+                            p.Height >= 22 && p.Height <= 70 &&
                             p.Top > this.ClientSize.Height * 0.72)
                 .OrderByDescending(p => p.Top)
                 .FirstOrDefault();
 
             _lblStatusBanner = new Label
             {
-                Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleCenter,
                 ForeColor = Color.Bisque,
                 Font = new Font("Segoe UI", 9.5f, FontStyle.Bold),
@@ -86,89 +124,105 @@ namespace BarangayQuest
 
             if (bottomMaroonBar != null)
             {
+                _lblStatusBanner.Dock = DockStyle.Fill;
                 bottomMaroonBar.Controls.Add(_lblStatusBanner);
                 _lblStatusBanner.BringToFront();
             }
+            else
+            {
+                _lblStatusBanner.Left = (int)(this.ClientSize.Width * 0.06);
+                _lblStatusBanner.Top = (int)(this.ClientSize.Height * 0.89);
+                _lblStatusBanner.Width = (int)(this.ClientSize.Width * 0.88);
+                _lblStatusBanner.Height = 34;
+                _lblStatusBanner.BackColor = Color.FromArgb(62, 12, 12);
+                this.Controls.Add(_lblStatusBanner);
+                _lblStatusBanner.BringToFront();
+            }
 
-            // Wire Left Scrollbar Navigation Icons (Shield = Admin Dash, Wrench = Inventory, Gear = Users, Map = Quests)
+            // 4. Wire Left Scrollbar Navigation Icons
             WireSidebarIcons(allControls);
         }
 
-        private TextBox? FindOrCreateSlotTextBox(List<Control> allControls, Label? headerLabel, string placeholder)
+        private TextBox FindOrCreateSlotTextBox(
+            List<Control> allControls,
+            Label? headerLabel,
+            Button? checkButton,
+            string placeholder,
+            TextBox? excludeBox = null)
         {
-            if (headerLabel == null) return null;
+            Control cardContainer = this;
+            if (headerLabel != null)
+            {
+                cardContainer = (headerLabel.Parent != null && headerLabel.Parent != this && headerLabel.Parent.Width > 260 && headerLabel.Parent.Height > 140)
+                    ? headerLabel.Parent
+                    : (headerLabel.Parent?.Parent != null && headerLabel.Parent.Parent != this && headerLabel.Parent.Parent.Height > 140
+                        ? headerLabel.Parent.Parent
+                        : this);
+            }
+            else if (checkButton?.Parent != null && checkButton.Parent != this && checkButton.Parent.Height > 140)
+            {
+                cardContainer = checkButton.Parent;
+            }
 
-            // Header label may be inside an orange badge panel inside the card panel
-            Control cardContainer = headerLabel.Parent != null && headerLabel.Parent.Parent != null && headerLabel.Parent != this
-                ? headerLabel.Parent.Parent
-                : (headerLabel.Parent ?? this);
+            // Only match an existing Designer TextBox if it is actually aligned with this column's X position
+            Point anchorScreen = headerLabel != null
+                ? headerLabel.PointToScreen(Point.Empty)
+                : (checkButton != null ? checkButton.PointToScreen(Point.Empty) : Point.Empty);
 
-            Point headerScreen = headerLabel.PointToScreen(Point.Empty);
-
-            // Check if a TextBox already exists below the header inside the card
             var existingTxt = allControls
                 .OfType<TextBox>()
+                .Where(t => t != excludeBox)
                 .Select(t => new { Box = t, Pos = t.PointToScreen(Point.Empty) })
-                .Where(x => Math.Abs(x.Pos.X - headerScreen.X) <= 60 &&
-                            x.Pos.Y >= headerScreen.Y + 15 &&
-                            x.Pos.Y <= headerScreen.Y + 110)
-                .OrderBy(x => x.Pos.Y)
+                .Where(x => anchorScreen == Point.Empty || Math.Abs(x.Pos.X - anchorScreen.X) <= 120)
+                .OrderBy(x => Math.Abs(x.Pos.X - anchorScreen.X))
                 .Select(x => x.Box)
                 .FirstOrDefault();
 
             if (existingTxt != null)
             {
+                existingTxt.BackColor = Color.FromArgb(62, 12, 12);
                 existingTxt.ForeColor = Color.White;
-                existingTxt.Font = new Font("Consolas", 12f, FontStyle.Bold);
+                existingTxt.BorderStyle = BorderStyle.None;
+                existingTxt.Font = new Font("Consolas", 13f, FontStyle.Bold);
+                existingTxt.TextAlign = HorizontalAlignment.Center;
                 existingTxt.PlaceholderText = placeholder;
+                existingTxt.BringToFront();
                 return existingTxt;
             }
 
-            // Locate the dark-maroon input strip panel below the header inside the card
-            var slotPanel = cardContainer.Controls
-                .OfType<Panel>()
-                .Where(p => p != headerLabel.Parent &&
-                            p.Height >= 22 && p.Height <= 58 &&
-                            p.Width >= 180 &&
-                            p.PointToScreen(Point.Empty).Y > headerScreen.Y)
-                .OrderBy(p => p.Top)
-                .FirstOrDefault();
+            // Calculate exact coordinates inside this column's dark-maroon input strip
+            int boxLeft = 22;
+            int boxTop = 84;
+            int boxWidth = 340;
 
-            if (slotPanel != null)
+            if (headerLabel != null && checkButton != null)
             {
-                var txtInSlot = new TextBox
-                {
-                    Left = 10,
-                    Top = Math.Max(4, (slotPanel.Height - 24) / 2),
-                    Width = Math.Max(140, slotPanel.Width - 20),
-                    BackColor = slotPanel.BackColor,
-                    ForeColor = Color.White,
-                    BorderStyle = BorderStyle.None,
-                    Font = new Font("Consolas", 12f, FontStyle.Bold),
-                    TextAlign = HorizontalAlignment.Center,
-                    PlaceholderText = placeholder
-                };
-                slotPanel.Controls.Add(txtInSlot);
-                txtInSlot.BringToFront();
-                return txtInSlot;
+                Point hdrLocal = cardContainer.PointToClient(headerLabel.PointToScreen(Point.Empty));
+                Point btnLocal = cardContainer.PointToClient(checkButton.PointToScreen(Point.Empty));
+
+                boxLeft = Math.Max(18, hdrLocal.X);
+                int btnCenter = btnLocal.X + (checkButton.Width / 2);
+                boxWidth = Math.Max(220, (btnCenter - boxLeft) * 2);
+                int midY = (hdrLocal.Y + headerLabel.Height + btnLocal.Y) / 2;
+                boxTop = midY - 12;
             }
 
-            // Fallback TextBox placed directly inside the card container
-            var fallback = new TextBox
+            var txt = new TextBox
             {
-                Left = 24,
-                Top = 74,
-                Width = Math.Max(180, cardContainer.Width - 48),
+                Left = boxLeft,
+                Top = boxTop,
+                Width = boxWidth,
                 BackColor = Color.FromArgb(62, 12, 12),
                 ForeColor = Color.White,
-                BorderStyle = BorderStyle.FixedSingle,
-                Font = new Font("Consolas", 12f, FontStyle.Bold),
+                BorderStyle = BorderStyle.None,
+                Font = new Font("Consolas", 13f, FontStyle.Bold),
                 TextAlign = HorizontalAlignment.Center,
                 PlaceholderText = placeholder
             };
-            cardContainer.Controls.Add(fallback);
-            fallback.BringToFront();
-            return fallback;
+
+            cardContainer.Controls.Add(txt);
+            txt.BringToFront();
+            return txt;
         }
 
         private void SetStatus(string message, Color color)
@@ -181,7 +235,7 @@ namespace BarangayQuest
         // =========================================================================
         //  CHECK CODE OF GOODS (Redemption Shop Vouchers OR Quest Reward Codes)
         // =========================================================================
-        private async void goodscheckcode_Click(object sender, EventArgs e)
+        private async void goodscheckcode_Click(object? sender, EventArgs e)
         {
             if (_isBusy) return;
 
@@ -199,30 +253,30 @@ namespace BarangayQuest
                 using var conn = new MySqlConnection(_connString);
                 await conn.OpenAsync();
 
-                //  Check Shop_Redemptions (Redemption Shop Voucher Codes from Form28)
-                bool hasShopRedemptions = await TableExistsAsync(conn, "Shop_Redemptions");
-                if (hasShopRedemptions)
+                // 1. Check Redemption_Vouchers (generated in Form28)
+                if (await TableExistsAsync(conn, "Redemption_Vouchers"))
                 {
-                    string shopSql = @"
-                        SELECT sr.RedemptionID, sr.ItemName, sr.PointsSpent, sr.Status, sr.RedeemedAt,
+                    string voucherSql = @"
+                        SELECT rv.VoucherID, rv.ItemName, rv.PointsSpent, rv.Status, rv.CreatedAt, rv.ClaimedAt,
                                u.FullName, u.BarangayIDNumber
-                        FROM Shop_Redemptions sr
-                        INNER JOIN Users u ON sr.UserID = u.UserID
-                        WHERE UPPER(sr.VoucherCode) = @code
+                        FROM Redemption_Vouchers rv
+                        INNER JOIN Users u ON rv.UserID = u.UserID
+                        WHERE UPPER(rv.VoucherCode) = @code
                         LIMIT 1;";
 
-                    using var cmd = new MySqlCommand(shopSql, conn);
+                    using var cmd = new MySqlCommand(voucherSql, conn);
                     cmd.Parameters.AddWithValue("@code", code);
                     using var r = await cmd.ExecuteReaderAsync();
                     if (await r.ReadAsync())
                     {
-                        int redemptionId = Convert.ToInt32(r["RedemptionID"]);
+                        int voucherId = Convert.ToInt32(r["VoucherID"]);
                         string itemName = r["ItemName"]?.ToString() ?? "";
                         int ptsSpent = Convert.ToInt32(r["PointsSpent"]);
-                        string status = r["Status"]?.ToString() ?? "Active";
+                        string status = r["Status"]?.ToString() ?? "PendingClaim";
                         string citizenName = r["FullName"]?.ToString() ?? "";
                         string brgyId = r["BarangayIDNumber"]?.ToString() ?? "";
-                        DateTime redeemedAt = Convert.ToDateTime(r["RedeemedAt"]);
+                        DateTime createdAt = Convert.ToDateTime(r["CreatedAt"]);
+                        DateTime? claimedAt = r["ClaimedAt"] == DBNull.Value ? null : Convert.ToDateTime(r["ClaimedAt"]);
                         await r.CloseAsync();
 
                         if (status.Equals("Claimed", StringComparison.OrdinalIgnoreCase))
@@ -230,10 +284,19 @@ namespace BarangayQuest
                             SetStatus($"ALREADY CLAIMED: '{itemName}' FOR {citizenName.ToUpperInvariant()} ({brgyId})", Color.OrangeRed);
                             MessageBox.Show(
                                 $"This shop voucher code ({code}) has ALREADY BEEN CLAIMED.\n\n" +
-                                $"Item: {itemName}\nCitizen: {citizenName} ({brgyId})\nRedeemed On: {redeemedAt:MMM dd, yyyy hh:mm tt}",
+                                $"Item: {itemName}\n" +
+                                $"Citizen: {citizenName} ({brgyId})\n" +
+                                $"Claimed On: {(claimedAt ?? createdAt):MMM dd, yyyy hh:mm tt}",
                                 "Voucher Already Claimed",
                                 MessageBoxButtons.OK,
                                 MessageBoxIcon.Warning);
+                            return;
+                        }
+
+                        if (status.Equals("Cancelled", StringComparison.OrdinalIgnoreCase))
+                        {
+                            SetStatus($"CANCELLED VOUCHER: '{code}' IS NO LONGER VALID", Color.OrangeRed);
+                            MessageBox.Show($"Voucher {code} was cancelled and cannot be claimed.", "Voucher Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                             return;
                         }
 
@@ -253,8 +316,8 @@ namespace BarangayQuest
                         if (confirm == DialogResult.Yes)
                         {
                             using var upd = new MySqlCommand(
-                                "UPDATE Shop_Redemptions SET Status = 'Claimed' WHERE RedemptionID = @id;", conn);
-                            upd.Parameters.AddWithValue("@id", redemptionId);
+                                "UPDATE Redemption_Vouchers SET Status = 'Claimed', ClaimedAt = NOW() WHERE VoucherID = @id;", conn);
+                            upd.Parameters.AddWithValue("@id", voucherId);
                             await upd.ExecuteNonQueryAsync();
 
                             SetStatus($"CLAIMED & RELEASED: {itemName.ToUpperInvariant()} TO {citizenName.ToUpperInvariant()} ({code})", Color.LightGreen);
@@ -265,21 +328,22 @@ namespace BarangayQuest
                     }
                 }
 
-                //  Check Generated_Codes (Reward Codes earned from Completing Quests)
-                string questCodeSql = @"
-                    SELECT gc.CodeID, gc.RewardCode, gc.PointsEarned, gc.IsRedeemed, gc.GeneratedAt,
-                           u.FullName, u.BarangayIDNumber, q.Title AS QuestTitle
-                    FROM Generated_Codes gc
-                    INNER JOIN Citizen_Worker cw ON gc.WorkerID = cw.WorkerID
-                    INNER JOIN Users u ON cw.UserID = u.UserID
-                    INNER JOIN Proof_Submissions ps ON gc.SubmissionID = ps.SubmissionID
-                    INNER JOIN Quest_Memberships qm ON ps.MembershipID = qm.MembershipID
-                    INNER JOIN Quests q ON qm.QuestID = q.QuestID
-                    WHERE UPPER(gc.RewardCode) = @code
-                    LIMIT 1;";
-
-                using (var qCmd = new MySqlCommand(questCodeSql, conn))
+                // 2. Check Generated_Codes (Reward Codes earned from Completing Quests)
+                if (await TableExistsAsync(conn, "Generated_Codes"))
                 {
+                    string questCodeSql = @"
+                        SELECT gc.CodeID, gc.RewardCode, gc.PointsEarned, gc.IsRedeemed, gc.GeneratedAt,
+                               u.FullName, u.BarangayIDNumber, q.Title AS QuestTitle
+                        FROM Generated_Codes gc
+                        INNER JOIN Citizen_Worker cw ON gc.WorkerID = cw.WorkerID
+                        INNER JOIN Users u ON cw.UserID = u.UserID
+                        INNER JOIN Proof_Submissions ps ON gc.SubmissionID = ps.SubmissionID
+                        INNER JOIN Quest_Memberships qm ON ps.MembershipID = qm.MembershipID
+                        INNER JOIN Quests q ON qm.QuestID = q.QuestID
+                        WHERE UPPER(gc.RewardCode) = @code
+                        LIMIT 1;";
+
+                    using var qCmd = new MySqlCommand(questCodeSql, conn);
                     qCmd.Parameters.AddWithValue("@code", code);
                     using var qr = await qCmd.ExecuteReaderAsync();
                     if (await qr.ReadAsync())
@@ -332,7 +396,7 @@ namespace BarangayQuest
                     }
                 }
 
-                //  Not found in either table
+                // 3. Not found in either table
                 SetStatus($"INVALID CODE: '{code}' NOT FOUND IN SHOP VOUCHERS OR QUEST REWARDS", Color.Salmon);
                 MessageBox.Show(
                     $"Code '{code}' was not found in Redemption Shop vouchers or Quest Reward codes.",
@@ -353,7 +417,7 @@ namespace BarangayQuest
         // =========================================================================
         //  CHECK CODE OF TOOL (Checkout for Active Quest OR Return on Completion)
         // =========================================================================
-        private async void toolcheckcode_Click(object sender, EventArgs e)
+        private async void toolcheckcode_Click(object? sender, EventArgs e)
         {
             if (_isBusy) return;
 
@@ -372,7 +436,6 @@ namespace BarangayQuest
                 await conn.OpenAsync();
                 await EnsureToolCheckoutColumnsAsync(conn);
 
-                // Match by AssetTagID, ToolID (numeric or TOOL-X), or CheckoutCode
                 int numericId = 0;
                 string cleanedDigits = new string(toolInput.Where(char.IsDigit).ToArray());
                 if (toolInput.All(char.IsDigit) || toolInput.StartsWith("TOOL", StringComparison.OrdinalIgnoreCase))
@@ -429,7 +492,7 @@ namespace BarangayQuest
                 string borrowerBrgyId = r["BorrowerBrgyId"]?.ToString() ?? "";
                 await r.CloseAsync();
 
-                // CASE A: Tool is currently checked out / assigned to a quest -> Verify & Return to Inventory
+                // CASE A: Tool is currently checked out -> Verify & Return to Inventory
                 if (assignedQuestId.HasValue || workerCheckedOutId.HasValue)
                 {
                     bool questFinished = questStatus.Equals("Completed", StringComparison.OrdinalIgnoreCase) ||
@@ -483,7 +546,7 @@ namespace BarangayQuest
                     return;
                 }
 
-                // CASE B: Tool is currently Available in inventory -> Offer Checkout to an Active/Upcoming Quest Member
+                // CASE B: Tool is currently Available in inventory -> Offer Checkout
                 if (condition.Equals("Damaged", StringComparison.OrdinalIgnoreCase) ||
                     condition.Equals("Unavailable", StringComparison.OrdinalIgnoreCase))
                 {
@@ -716,19 +779,15 @@ namespace BarangayQuest
 
             if (leftIcons.Count >= 4)
             {
-                // Icon 0 (Shield): Super Admin / Dispatcher Dashboard
                 leftIcons[0].Cursor = Cursors.Hand;
                 leftIcons[0].Click += (s, e) => NavigateTo(new Form16());
 
-                // Icon 1 (Wrench): Inventory Management (Form15)
                 leftIcons[1].Cursor = Cursors.Hand;
                 leftIcons[1].Click += (s, e) => NavigateTo(new Form15());
 
-                // Icon 2 (Gear): User Management (Form14)
                 leftIcons[2].Cursor = Cursors.Hand;
                 leftIcons[2].Click += (s, e) => NavigateTo(new Form14());
 
-                // Icon 3 (Map): Quest Creator / Map (Form24)
                 leftIcons[3].Cursor = Cursors.Hand;
                 leftIcons[3].Click += (s, e) => NavigateTo(new Form24());
             }
@@ -751,8 +810,8 @@ namespace BarangayQuest
             }
         }
 
-        private void toolcheckcode_Click_Wrapper(object sender, EventArgs e) => toolcheckcode_Click(sender, e);
-        private void goodscheckcode_Click_Wrapper(object sender, EventArgs e) => goodscheckcode_Click(sender, e);
+        private void toolcheckcode_Click_Wrapper(object? sender, EventArgs e) => toolcheckcode_Click(sender, e);
+        private void goodscheckcode_Click_Wrapper(object? sender, EventArgs e) => goodscheckcode_Click(sender, e);
 
         private void button45_Click(object sender, EventArgs e)
         {
