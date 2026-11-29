@@ -14,7 +14,7 @@ namespace BarangayQuest
 {
     public partial class Form3 : Form
     {
-        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;"; //DB CONNECTION
+        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;"; //DB CONNECTION
 
         public Form3()
         {

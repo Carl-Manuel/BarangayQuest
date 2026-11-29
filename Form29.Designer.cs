@@ -313,6 +313,7 @@
             Controls.Add(pictureBox10);
             Name = "Form29";
             Text = "Form29";
+            Load += Form29_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox7).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox10).EndInit();
