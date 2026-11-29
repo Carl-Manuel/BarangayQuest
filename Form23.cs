@@ -13,7 +13,7 @@ namespace BarangayQuest
 {
     public partial class Form23 : Form
     {
-        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
+        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
         private const double SearchRadiusMeters = 2500; // SET SEARCH RADIUS
 
         // Map & Overlay Layers

@@ -303,6 +303,7 @@
             modifyuserprofile1.Size = new Size(156, 40);
             modifyuserprofile1.TabIndex = 88;
             modifyuserprofile1.UseVisualStyleBackColor = false;
+            modifyuserprofile1.Click += modifyuserprofile1_Click;
             // 
             // label3
             // 

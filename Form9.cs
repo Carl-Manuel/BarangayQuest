@@ -11,7 +11,7 @@ namespace BarangayQuest
 {
     public partial class Form9 : Form
     {
-        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
+        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
 
         private TextBox? txtAdminUser;
         private TextBox? txtAdminPass;
@@ -170,6 +170,11 @@ namespace BarangayQuest
         }
 
         private void accessverificationdesk_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Form9_Load(object sender, EventArgs e)
         {
 
         }

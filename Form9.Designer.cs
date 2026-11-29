@@ -238,6 +238,7 @@
             DoubleBuffered = true;
             Name = "Form9";
             Text = "Form9";
+            Load += Form9_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();

@@ -13,7 +13,7 @@ namespace BarangayQuest
 {
     public partial class Form26 : Form
     {
-        private readonly string _connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
+        private readonly string _connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
         private readonly FormResizer _resizer;
 
         private sealed class UserProfileRecord
@@ -955,6 +955,11 @@ namespace BarangayQuest
                 foreach (Control child in GetAllControls(c))
                     yield return child;
             }
+        }
+
+        private void Form26_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

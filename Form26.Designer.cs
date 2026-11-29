@@ -43,18 +43,18 @@
             label3 = new Label();
             label4 = new Label();
             dataGridView1 = new DataGridView();
-            create = new Button();
-            read = new Button();
-            update = new Button();
-            delete = new Button();
-            label5 = new Label();
-            textBox1 = new TextBox();
             barangayid = new DataGridViewTextBoxColumn();
             name = new DataGridViewTextBoxColumn();
             account_id = new DataGridViewTextBoxColumn();
             contact_number = new DataGridViewTextBoxColumn();
             password_ = new DataGridViewTextBoxColumn();
             points_ = new DataGridViewTextBoxColumn();
+            create = new Button();
+            read = new Button();
+            update = new Button();
+            delete = new Button();
+            label5 = new Label();
+            textBox1 = new TextBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
@@ -222,6 +222,48 @@
             dataGridView1.Size = new Size(512, 300);
             dataGridView1.TabIndex = 99;
             // 
+            // barangayid
+            // 
+            barangayid.HeaderText = "BARANGAY ID";
+            barangayid.MinimumWidth = 6;
+            barangayid.Name = "barangayid";
+            barangayid.Width = 125;
+            // 
+            // name
+            // 
+            name.HeaderText = "NAME";
+            name.MinimumWidth = 6;
+            name.Name = "name";
+            name.Width = 125;
+            // 
+            // account_id
+            // 
+            account_id.HeaderText = "USERNAME";
+            account_id.MinimumWidth = 6;
+            account_id.Name = "account_id";
+            account_id.Width = 125;
+            // 
+            // contact_number
+            // 
+            contact_number.HeaderText = "CONTACT NUMBER";
+            contact_number.MinimumWidth = 6;
+            contact_number.Name = "contact_number";
+            contact_number.Width = 125;
+            // 
+            // password_
+            // 
+            password_.HeaderText = "PASSWORD";
+            password_.MinimumWidth = 6;
+            password_.Name = "password_";
+            password_.Width = 125;
+            // 
+            // points_
+            // 
+            points_.HeaderText = "POINTS";
+            points_.MinimumWidth = 6;
+            points_.Name = "points_";
+            points_.Width = 125;
+            // 
             // create
             // 
             create.BackColor = Color.FromArgb(64, 0, 0);
@@ -297,48 +339,6 @@
             textBox1.Size = new Size(272, 28);
             textBox1.TabIndex = 104;
             // 
-            // barangayid
-            // 
-            barangayid.HeaderText = "BARANGAY ID";
-            barangayid.MinimumWidth = 6;
-            barangayid.Name = "barangayid";
-            barangayid.Width = 125;
-            // 
-            // name
-            // 
-            name.HeaderText = "NAME";
-            name.MinimumWidth = 6;
-            name.Name = "name";
-            name.Width = 125;
-            // 
-            // account_id
-            // 
-            account_id.HeaderText = "USERNAME";
-            account_id.MinimumWidth = 6;
-            account_id.Name = "account_id";
-            account_id.Width = 125;
-            // 
-            // contact_number
-            // 
-            contact_number.HeaderText = "CONTACT NUMBER";
-            contact_number.MinimumWidth = 6;
-            contact_number.Name = "contact_number";
-            contact_number.Width = 125;
-            // 
-            // password_
-            // 
-            password_.HeaderText = "PASSWORD";
-            password_.MinimumWidth = 6;
-            password_.Name = "password_";
-            password_.Width = 125;
-            // 
-            // points_
-            // 
-            points_.HeaderText = "POINTS";
-            points_.MinimumWidth = 6;
-            points_.Name = "points_";
-            points_.Width = 125;
-            // 
             // Form26
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -368,6 +368,7 @@
             Controls.Add(LABEL);
             Margin = new Padding(3, 2, 3, 2);
             Name = "Form26";
+            Load += Form26_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
