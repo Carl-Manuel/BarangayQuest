@@ -44,8 +44,6 @@
             activequests = new DataGridViewTextBoxColumn();
             role = new DataGridViewTextBoxColumn();
             dataGridView2 = new DataGridView();
-            dispatcher = new DataGridViewTextBoxColumn();
-            role2 = new DataGridViewTextBoxColumn();
             backbutton3 = new Button();
             next = new Button();
             suspendacc = new Button();
@@ -54,6 +52,8 @@
             label3 = new Label();
             codeverifier = new Button();
             adminprofile = new Button();
+            dispatcher = new DataGridViewTextBoxColumn();
+            role2 = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
@@ -222,19 +222,6 @@
             dataGridView2.Size = new Size(372, 274);
             dataGridView2.TabIndex = 81;
             // 
-            // dispatcher
-            // 
-            dispatcher.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dispatcher.HeaderText = "DISPATCHERS";
-            dispatcher.Name = "dispatcher";
-            dispatcher.Width = 104;
-            // 
-            // role2
-            // 
-            role2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            role2.HeaderText = "ROLE";
-            role2.Name = "role2";
-            // 
             // backbutton3
             // 
             backbutton3.BackColor = Color.FromArgb(60, 40, 0);
@@ -345,6 +332,20 @@
             adminprofile.TabIndex = 335;
             adminprofile.UseVisualStyleBackColor = false;
             adminprofile.Click += adminprofile_Click;
+            // 
+            // dispatcher
+            // 
+            dispatcher.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dispatcher.HeaderText = "DISPATCHERS";
+            dispatcher.Name = "dispatcher";
+            dispatcher.Width = 104;
+            // 
+            // role2
+            // 
+            role2.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            role2.HeaderText = "ROLE";
+            role2.Name = "role2";
+            role2.Width = 60;
             // 
             // Form14
             // 

@@ -14,7 +14,7 @@ namespace BarangayQuest
 {
     public partial class Form12 : Form
     {
-        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
+        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
         private readonly int passedAdminUserId;
 
         private Label? lblHeroName;
@@ -501,6 +501,34 @@ namespace BarangayQuest
             await UpdateAdminPasswordAsync();
         }
 
-        
+        private void admindashboard_Click(object? sender, EventArgs e)
+        {
+            NavigateTo(new X());
+        }
+
+        private void inventorymanagement_Click(object? sender, EventArgs e)
+        {
+            NavigateTo(new Form15());
+        }
+
+        private void usermanagement_Click(object? sender, EventArgs e)
+        {
+            NavigateTo(new Form14());
+        }
+
+        private void questmapdispatcher_Click(object? sender, EventArgs e)
+        {
+            NavigateTo(new Form24());
+        }
+
+        private void codeverifier_Click(object? sender, EventArgs e)
+        {
+            NavigateTo(new Form29());
+        }
+
+        private void Form12_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
