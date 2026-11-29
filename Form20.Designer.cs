@@ -346,9 +346,9 @@
             pictureBox5.BackColor = Color.FromArgb(60, 40, 0);
             pictureBox5.BackgroundImage = (Image)resources.GetObject("pictureBox5.BackgroundImage");
             pictureBox5.BackgroundImageLayout = ImageLayout.Stretch;
-            pictureBox5.Location = new Point(69, 21);
+            pictureBox5.Location = new Point(65, 19);
             pictureBox5.Name = "pictureBox5";
-            pictureBox5.Size = new Size(330, 47);
+            pictureBox5.Size = new Size(319, 50);
             pictureBox5.TabIndex = 206;
             pictureBox5.TabStop = false;
             // 

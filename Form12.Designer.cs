@@ -51,7 +51,8 @@
             backbutton = new Button();
             pictureBox9 = new PictureBox();
             btnSavePassword = new Button();
-            pictureBox2 = new PictureBox();
+            pictureBox10 = new PictureBox();
+            codeverifier = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox5).BeginInit();
@@ -60,7 +61,7 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox9).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox10).BeginInit();
             SuspendLayout();
             // 
             // pictureBox1
@@ -96,6 +97,7 @@
             adminid.Size = new Size(67, 15);
             adminid.TabIndex = 69;
             adminid.Text = "ADMIN ID";
+            adminid.Click += adminid_Click;
             // 
             // adminname
             // 
@@ -143,6 +145,7 @@
             questmapdispatcher.Size = new Size(39, 39);
             questmapdispatcher.TabIndex = 65;
             questmapdispatcher.UseVisualStyleBackColor = false;
+            questmapdispatcher.Click += questmapdispatcher_Click;
             // 
             // usermanagement
             // 
@@ -156,6 +159,7 @@
             usermanagement.Size = new Size(39, 39);
             usermanagement.TabIndex = 64;
             usermanagement.UseVisualStyleBackColor = false;
+            usermanagement.Click += usermanagement_Click;
             // 
             // inventorymanagement
             // 
@@ -169,6 +173,7 @@
             inventorymanagement.Size = new Size(39, 39);
             inventorymanagement.TabIndex = 63;
             inventorymanagement.UseVisualStyleBackColor = false;
+            inventorymanagement.Click += inventorymanagement_Click;
             // 
             // admindashboard
             // 
@@ -182,6 +187,7 @@
             admindashboard.Size = new Size(39, 39);
             admindashboard.TabIndex = 62;
             admindashboard.UseVisualStyleBackColor = false;
+            admindashboard.Click += admindashboard_Click;
             // 
             // pictureBox3
             // 
@@ -190,7 +196,7 @@
             pictureBox3.BackgroundImageLayout = ImageLayout.Stretch;
             pictureBox3.Location = new Point(63, 170);
             pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(84, 251);
+            pictureBox3.Size = new Size(84, 279);
             pictureBox3.TabIndex = 61;
             pictureBox3.TabStop = false;
             // 
@@ -324,16 +330,30 @@
             btnSavePassword.UseVisualStyleBackColor = false;
             btnSavePassword.Click += btnSavePassword_Click;
             // 
-            // pictureBox2
+            // pictureBox10
             // 
-            pictureBox2.BackColor = Color.FromArgb(60, 40, 0);
-            pictureBox2.BackgroundImage = (Image)resources.GetObject("pictureBox2.BackgroundImage");
-            pictureBox2.BackgroundImageLayout = ImageLayout.Stretch;
-            pictureBox2.Location = new Point(71, 22);
-            pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(276, 48);
-            pictureBox2.TabIndex = 25;
-            pictureBox2.TabStop = false;
+            pictureBox10.BackColor = Color.FromArgb(60, 40, 0);
+            pictureBox10.BackgroundImage = (Image)resources.GetObject("pictureBox10.BackgroundImage");
+            pictureBox10.BackgroundImageLayout = ImageLayout.Stretch;
+            pictureBox10.Location = new Point(72, 19);
+            pictureBox10.Name = "pictureBox10";
+            pictureBox10.Size = new Size(250, 51);
+            pictureBox10.TabIndex = 205;
+            pictureBox10.TabStop = false;
+            // 
+            // codeverifier
+            // 
+            codeverifier.BackColor = Color.FromArgb(236, 180, 120);
+            codeverifier.BackgroundImage = (Image)resources.GetObject("codeverifier.BackgroundImage");
+            codeverifier.BackgroundImageLayout = ImageLayout.Stretch;
+            codeverifier.FlatStyle = FlatStyle.Flat;
+            codeverifier.ForeColor = Color.FromArgb(236, 180, 120);
+            codeverifier.Location = new Point(85, 384);
+            codeverifier.Name = "codeverifier";
+            codeverifier.Size = new Size(36, 35);
+            codeverifier.TabIndex = 335;
+            codeverifier.UseVisualStyleBackColor = false;
+            codeverifier.Click += codeverifier_Click;
             // 
             // Form12
             // 
@@ -342,6 +362,8 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1009, 581);
+            Controls.Add(codeverifier);
+            Controls.Add(pictureBox10);
             Controls.Add(btnSavePassword);
             Controls.Add(verifynewpassadmin);
             Controls.Add(newpassadmin);
@@ -363,7 +385,6 @@
             Controls.Add(inventorymanagement);
             Controls.Add(admindashboard);
             Controls.Add(pictureBox3);
-            Controls.Add(pictureBox2);
             Controls.Add(pictureBox1);
             Name = "Form12";
             Text = "Form12";
@@ -375,7 +396,7 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox7).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox9).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox10).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -403,6 +424,7 @@
         private Button backbutton;
         private PictureBox pictureBox9;
         private Button btnSavePassword;
-        private PictureBox pictureBox2;
+        private PictureBox pictureBox10;
+        private Button codeverifier;
     }
 }
