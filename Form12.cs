@@ -15,6 +15,7 @@ namespace BarangayQuest
     public partial class Form12 : Form
     {
         private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
+        private readonly int passedAdminUserId;
 
         private Label? lblHeroName;
         private Label? lblAdminId;
@@ -28,9 +29,14 @@ namespace BarangayQuest
         private string storedPasswordHash = "";
         private bool isSaving = false;
 
-        public Form12()
+        public Form12() : this(0)
+        {
+        }
+
+        public Form12(int adminUserId)
         {
             InitializeComponent();
+            passedAdminUserId = adminUserId;
             BindSecurityControls();
             this.Load += async (s, e) => await LoadAdminSecurityContextAsync();
         }
@@ -153,21 +159,24 @@ namespace BarangayQuest
 
         private async Task LoadAdminSecurityContextAsync()
         {
+            currentAdminUserId = 0;
+            currentAdminUsername = "";
+            storedPasswordHash = "";
+
             try
             {
                 using var conn = new MySqlConnection(connString);
                 await conn.OpenAsync();
 
-                // 1. First read the exact logged-in SuperAdmin username from open Form11 (e.g. "(@juan2)")
-                string openForm11Username = ExtractUsernameFromOpenForm11();
-                if (!string.IsNullOrEmpty(openForm11Username))
+                // 1. Highest priority: exact UserID passed directly from Form11
+                if (passedAdminUserId > 0)
                 {
                     using var cmd = new MySqlCommand(@"
                         SELECT UserID, BarangayIDNumber, Username, FullName, Password
                         FROM Users
-                        WHERE Username = @uname AND Role = 'SuperAdmin'
+                        WHERE UserID = @uid AND Role = 'SuperAdmin'
                         LIMIT 1;", conn);
-                    cmd.Parameters.AddWithValue("@uname", openForm11Username);
+                    cmd.Parameters.AddWithValue("@uid", passedAdminUserId);
 
                     using var reader = await cmd.ExecuteReaderAsync();
                     if (await reader.ReadAsync())
@@ -177,11 +186,30 @@ namespace BarangayQuest
                     }
                 }
 
-                // 2. Check session UserIDs ONLY if they belong to a SuperAdmin (skips LGUDispatcher IDs!)
+                // 2. Read the username from the most recent Form11 (even if Form11 called this.Hide())
+                string latestForm11Username = ExtractUsernameFromLatestForm11();
+                if (!string.IsNullOrEmpty(latestForm11Username))
+                {
+                    using var cmd = new MySqlCommand(@"
+                        SELECT UserID, BarangayIDNumber, Username, FullName, Password
+                        FROM Users
+                        WHERE Username = @uname AND Role = 'SuperAdmin'
+                        LIMIT 1;", conn);
+                    cmd.Parameters.AddWithValue("@uname", latestForm11Username);
+
+                    using var reader = await cmd.ExecuteReaderAsync();
+                    if (await reader.ReadAsync())
+                    {
+                        ApplyLoadedAdmin(reader);
+                        return;
+                    }
+                }
+
+                // 3. Check active session IDs strictly for Role = 'SuperAdmin'
                 var candidateIds = new List<int>();
-                if (UserSession.UserID > 0) candidateIds.Add(UserSession.UserID);
-                if (DispatcherSession.UserID > 0 && !candidateIds.Contains(DispatcherSession.UserID))
-                    candidateIds.Add(DispatcherSession.UserID);
+                if (DispatcherSession.UserID > 0) candidateIds.Add(DispatcherSession.UserID);
+                if (UserSession.UserID > 0 && !candidateIds.Contains(UserSession.UserID))
+                    candidateIds.Add(UserSession.UserID);
 
                 foreach (int uid in candidateIds)
                 {
@@ -200,11 +228,11 @@ namespace BarangayQuest
                     }
                 }
 
-                // 3. Check session Username / FullName ONLY for Role = 'SuperAdmin'
+                // 4. Check session Username / FullName strictly for Role = 'SuperAdmin'
                 string sessionUsername = GetSessionProperty("Username");
-                string sessionName = !string.IsNullOrWhiteSpace(UserSession.FullName)
-                    ? UserSession.FullName.Trim()
-                    : (DispatcherSession.FullName?.Trim() ?? "");
+                string sessionName = !string.IsNullOrWhiteSpace(DispatcherSession.FullName)
+                    ? DispatcherSession.FullName.Trim()
+                    : (UserSession.FullName?.Trim() ?? "");
 
                 if (!string.IsNullOrEmpty(sessionUsername) || !string.IsNullOrEmpty(sessionName))
                 {
@@ -227,7 +255,7 @@ namespace BarangayQuest
                     }
                 }
 
-                // 4. Fallback: strictly SuperAdmin only (never Dispatcher)
+                // 5. Fallback: strictly SuperAdmin only
                 using (var cmd = new MySqlCommand(@"
                     SELECT UserID, BarangayIDNumber, Username, FullName, Password
                     FROM Users
@@ -248,14 +276,14 @@ namespace BarangayQuest
             }
         }
 
-        private static string ExtractUsernameFromOpenForm11()
+        private static string ExtractUsernameFromLatestForm11()
         {
-            var form11 = Application.OpenForms.OfType<Form11>().FirstOrDefault();
-            if (form11 == null) return "";
+            // Application.OpenForms includes hidden forms (like Form11 after this.Hide())
+            var latestForm11 = Application.OpenForms.OfType<Form11>().LastOrDefault();
+            if (latestForm11 == null) return "";
 
-            foreach (var lbl in GetAllControls(form11).OfType<Label>())
+            foreach (var lbl in GetAllControls(latestForm11).OfType<Label>())
             {
-                // Matches "ADMIN ID: BID-2026-0001 (@juan2)"
                 var match = Regex.Match(lbl.Text, @"\(@([^)]+)\)");
                 if (match.Success)
                     return match.Groups[1].Value.Trim();
@@ -273,9 +301,10 @@ namespace BarangayQuest
             string barangayId = reader["BarangayIDNumber"]?.ToString() ?? "ADMIN-001";
             string fullName = reader["FullName"]?.ToString() ?? "Super Admin";
 
-            // Only update UserSession so we don't overwrite DispatcherSession if a dispatcher is logged in elsewhere
             UserSession.UserID = currentAdminUserId;
             UserSession.FullName = fullName;
+            DispatcherSession.UserID = currentAdminUserId;
+            DispatcherSession.FullName = fullName;
 
             if (lblHeroName != null)
                 lblHeroName.Text = fullName.ToUpperInvariant();
@@ -428,7 +457,7 @@ namespace BarangayQuest
 
         private static string GetSessionProperty(string propertyName)
         {
-            foreach (var sessionType in new[] { typeof(UserSession), typeof(DispatcherSession) })
+            foreach (var sessionType in new[] { typeof(DispatcherSession), typeof(UserSession) })
             {
                 var prop = sessionType.GetProperty(propertyName, BindingFlags.Public | BindingFlags.Static);
                 if (prop?.GetValue(null) is string val && !string.IsNullOrWhiteSpace(val))
@@ -454,14 +483,24 @@ namespace BarangayQuest
             }
         }
 
-        private void backbutton_Click(object sender, EventArgs e)
+        private void backbutton_Click(object? sender, EventArgs e)
         {
+            var existingForm11 = Application.OpenForms.OfType<Form11>().LastOrDefault();
+            if (existingForm11 != null)
+            {
+                existingForm11.Show();
+                this.Hide();
+                return;
+            }
+
             NavigateTo(new Form11());
         }
 
-        private async void btnSavePassword_Click(object sender, EventArgs e)
+        private async void btnSavePassword_Click(object? sender, EventArgs e)
         {
             await UpdateAdminPasswordAsync();
         }
+
+        
     }
 }
