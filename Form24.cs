@@ -14,7 +14,7 @@ namespace BarangayQuest
 {
     public partial class Form24 : Form
     {
-        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
+        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
 
         // Map & Overlay Layers (matching Form23)
         private GMapControl gmap = null!;
