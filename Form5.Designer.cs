@@ -109,11 +109,11 @@
             lblActiveQuestTitle.AutoSize = true;
             lblActiveQuestTitle.BackColor = Color.SaddleBrown;
             lblActiveQuestTitle.FlatStyle = FlatStyle.Popup;
-            lblActiveQuestTitle.Font = new Font("Times New Roman", 21.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblActiveQuestTitle.Font = new Font("Times New Roman", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblActiveQuestTitle.ForeColor = Color.Moccasin;
-            lblActiveQuestTitle.Location = new Point(574, 266);
+            lblActiveQuestTitle.Location = new Point(575, 281);
             lblActiveQuestTitle.Name = "lblActiveQuestTitle";
-            lblActiveQuestTitle.Size = new Size(310, 33);
+            lblActiveQuestTitle.Size = new Size(220, 23);
             lblActiveQuestTitle.TabIndex = 4;
             lblActiveQuestTitle.Text = "ACTIVE QUEST SHOW";
             // 

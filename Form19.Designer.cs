@@ -83,7 +83,7 @@
             manageaccsecurity.BackgroundImage = (Image)resources.GetObject("manageaccsecurity.BackgroundImage");
             manageaccsecurity.BackgroundImageLayout = ImageLayout.Stretch;
             manageaccsecurity.FlatStyle = FlatStyle.Popup;
-            manageaccsecurity.Location = new Point(476, 376);
+            manageaccsecurity.Location = new Point(468, 411);
             manageaccsecurity.Name = "manageaccsecurity";
             manageaccsecurity.Size = new Size(188, 25);
             manageaccsecurity.TabIndex = 163;
