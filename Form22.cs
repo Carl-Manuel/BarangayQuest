@@ -11,7 +11,7 @@ namespace BarangayQuest
 {
     public partial class Form22 : Form
     {
-        private readonly string _connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
+        private readonly string _connString ="Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
         private readonly FormResizer _resizer;
 
         private sealed class PendingSubmissionItem

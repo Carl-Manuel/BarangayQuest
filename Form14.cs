@@ -10,7 +10,7 @@ namespace BarangayQuest
 {
     public partial class Form14 : Form
     {
-        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
+        private readonly string connString ="Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
         private readonly FormResizer _resizer;
 
         private DataGridView? dgvUsers;
