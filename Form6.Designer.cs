@@ -308,7 +308,7 @@
             btBack_Click.BackgroundImageLayout = ImageLayout.Stretch;
             btBack_Click.FlatStyle = FlatStyle.Flat;
             btBack_Click.ForeColor = Color.FromArgb(60, 40, 0);
-            btBack_Click.Location = new Point(176, 375);
+            btBack_Click.Location = new Point(176, 382);
             btBack_Click.Name = "btBack_Click";
             btBack_Click.Size = new Size(133, 57);
             btBack_Click.TabIndex = 81;

@@ -83,7 +83,7 @@
             manageaccsecurity.BackgroundImage = (Image)resources.GetObject("manageaccsecurity.BackgroundImage");
             manageaccsecurity.BackgroundImageLayout = ImageLayout.Stretch;
             manageaccsecurity.FlatStyle = FlatStyle.Popup;
-            manageaccsecurity.Location = new Point(476, 376);
+            manageaccsecurity.Location = new Point(471, 420);
             manageaccsecurity.Name = "manageaccsecurity";
             manageaccsecurity.Size = new Size(188, 25);
             manageaccsecurity.TabIndex = 163;
@@ -282,7 +282,7 @@
             btLogout_Click.BackgroundImage = (Image)resources.GetObject("btLogout_Click.BackgroundImage");
             btLogout_Click.BackgroundImageLayout = ImageLayout.Stretch;
             btLogout_Click.FlatStyle = FlatStyle.Popup;
-            btLogout_Click.Location = new Point(842, 502);
+            btLogout_Click.Location = new Point(825, 500);
             btLogout_Click.Name = "btLogout_Click";
             btLogout_Click.Size = new Size(155, 24);
             btLogout_Click.TabIndex = 172;

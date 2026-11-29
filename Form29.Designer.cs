@@ -161,11 +161,11 @@
             // 
             // toolcheckcode
             // 
-            toolcheckcode.BackColor = Color.Transparent;
+            toolcheckcode.BackColor = Color.FromArgb(60, 40, 0);
             toolcheckcode.BackgroundImage = (Image)resources.GetObject("toolcheckcode.BackgroundImage");
             toolcheckcode.BackgroundImageLayout = ImageLayout.Stretch;
             toolcheckcode.FlatStyle = FlatStyle.Flat;
-            toolcheckcode.ForeColor = Color.Black;
+            toolcheckcode.ForeColor = Color.FromArgb(60, 40, 0);
             toolcheckcode.Location = new Point(702, 320);
             toolcheckcode.Name = "toolcheckcode";
             toolcheckcode.Size = new Size(167, 37);
@@ -175,11 +175,11 @@
             // 
             // goodscheckcode
             // 
-            goodscheckcode.BackColor = Color.Transparent;
+            goodscheckcode.BackColor = Color.FromArgb(60, 40, 0);
             goodscheckcode.BackgroundImage = (Image)resources.GetObject("goodscheckcode.BackgroundImage");
             goodscheckcode.BackgroundImageLayout = ImageLayout.Stretch;
             goodscheckcode.FlatStyle = FlatStyle.Flat;
-            goodscheckcode.ForeColor = Color.Black;
+            goodscheckcode.ForeColor = Color.FromArgb(60, 40, 0);
             goodscheckcode.Location = new Point(236, 320);
             goodscheckcode.Name = "goodscheckcode";
             goodscheckcode.Size = new Size(167, 37);
@@ -313,6 +313,7 @@
             Controls.Add(pictureBox10);
             Name = "Form29";
             Text = "Form29";
+            Load += Form29_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox7).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox10).EndInit();

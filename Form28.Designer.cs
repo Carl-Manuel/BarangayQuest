@@ -52,9 +52,6 @@
             label30 = new Label();
             label31 = new Label();
             button25 = new Button();
-            button26 = new Button();
-            button27 = new Button();
-            button28 = new Button();
             noodle = new Button();
             cook = new Button();
             egg = new Button();
@@ -90,6 +87,10 @@
             label2 = new Label();
             label3 = new Label();
             generatecode = new Button();
+            button2 = new Button();
+            button3 = new Button();
+            button8 = new Button();
+            button9 = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox10).BeginInit();
@@ -228,7 +229,7 @@
             label6.BackColor = Color.FromArgb(248, 160, 14);
             label6.Font = new Font("Times New Roman", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label6.ForeColor = Color.Black;
-            label6.Location = new Point(213, 402);
+            label6.Location = new Point(203, 405);
             label6.Name = "label6";
             label6.Size = new Size(118, 28);
             label6.TabIndex = 319;
@@ -241,7 +242,7 @@
             label9.BackColor = Color.FromArgb(248, 160, 14);
             label9.Font = new Font("Times New Roman", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label9.ForeColor = Color.Black;
-            label9.Location = new Point(207, 320);
+            label9.Location = new Point(203, 322);
             label9.Name = "label9";
             label9.Size = new Size(124, 28);
             label9.TabIndex = 318;
@@ -254,7 +255,7 @@
             label10.BackColor = Color.FromArgb(248, 160, 14);
             label10.Font = new Font("Times New Roman", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label10.ForeColor = Color.Black;
-            label10.Location = new Point(221, 249);
+            label10.Location = new Point(205, 247);
             label10.Name = "label10";
             label10.Size = new Size(95, 14);
             label10.TabIndex = 317;
@@ -362,7 +363,7 @@
             label31.BackColor = Color.FromArgb(248, 160, 14);
             label31.Font = new Font("Times New Roman", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label31.ForeColor = Color.Black;
-            label31.Location = new Point(218, 164);
+            label31.Location = new Point(204, 164);
             label31.Name = "label31";
             label31.Size = new Size(104, 14);
             label31.TabIndex = 308;
@@ -380,45 +381,6 @@
             button25.Size = new Size(40, 41);
             button25.TabIndex = 307;
             button25.UseVisualStyleBackColor = false;
-            // 
-            // button26
-            // 
-            button26.BackColor = Color.FromArgb(248, 160, 14);
-            button26.BackgroundImage = (Image)resources.GetObject("button26.BackgroundImage");
-            button26.BackgroundImageLayout = ImageLayout.Stretch;
-            button26.FlatStyle = FlatStyle.Flat;
-            button26.ForeColor = Color.FromArgb(248, 160, 14);
-            button26.Location = new Point(162, 320);
-            button26.Name = "button26";
-            button26.Size = new Size(40, 41);
-            button26.TabIndex = 306;
-            button26.UseVisualStyleBackColor = false;
-            // 
-            // button27
-            // 
-            button27.BackColor = Color.FromArgb(248, 160, 14);
-            button27.BackgroundImage = (Image)resources.GetObject("button27.BackgroundImage");
-            button27.BackgroundImageLayout = ImageLayout.Stretch;
-            button27.FlatStyle = FlatStyle.Flat;
-            button27.ForeColor = Color.FromArgb(248, 160, 14);
-            button27.Location = new Point(162, 238);
-            button27.Name = "button27";
-            button27.Size = new Size(40, 41);
-            button27.TabIndex = 305;
-            button27.UseVisualStyleBackColor = false;
-            // 
-            // button28
-            // 
-            button28.BackColor = Color.FromArgb(248, 160, 14);
-            button28.BackgroundImage = (Image)resources.GetObject("button28.BackgroundImage");
-            button28.BackgroundImageLayout = ImageLayout.Stretch;
-            button28.FlatStyle = FlatStyle.Flat;
-            button28.ForeColor = Color.FromArgb(248, 160, 14);
-            button28.Location = new Point(162, 158);
-            button28.Name = "button28";
-            button28.Size = new Size(40, 41);
-            button28.TabIndex = 304;
-            button28.UseVisualStyleBackColor = false;
             // 
             // noodle
             // 
@@ -852,8 +814,8 @@
             // 
             generatecode.BackColor = Color.FromArgb(61, 37, 0);
             generatecode.BackgroundImageLayout = ImageLayout.Stretch;
-            generatecode.FlatStyle = FlatStyle.Popup;
-            generatecode.ForeColor = SystemColors.ActiveCaptionText;
+            generatecode.FlatStyle = FlatStyle.Flat;
+            generatecode.ForeColor = Color.FromArgb(61, 37, 0);
             generatecode.Image = (Image)resources.GetObject("generatecode.Image");
             generatecode.Location = new Point(590, 384);
             generatecode.Name = "generatecode";
@@ -863,6 +825,58 @@
             generatecode.UseVisualStyleBackColor = false;
             generatecode.Click += generatecode_Click;
             // 
+            // button2
+            // 
+            button2.BackColor = Color.FromArgb(248, 160, 14);
+            button2.BackgroundImage = (Image)resources.GetObject("button2.BackgroundImage");
+            button2.BackgroundImageLayout = ImageLayout.Stretch;
+            button2.FlatStyle = FlatStyle.Flat;
+            button2.ForeColor = Color.FromArgb(248, 160, 14);
+            button2.Location = new Point(160, 320);
+            button2.Name = "button2";
+            button2.Size = new Size(40, 41);
+            button2.TabIndex = 332;
+            button2.UseVisualStyleBackColor = false;
+            // 
+            // button3
+            // 
+            button3.BackColor = Color.FromArgb(248, 160, 14);
+            button3.BackgroundImage = (Image)resources.GetObject("button3.BackgroundImage");
+            button3.BackgroundImageLayout = ImageLayout.Stretch;
+            button3.FlatStyle = FlatStyle.Flat;
+            button3.ForeColor = Color.FromArgb(248, 160, 14);
+            button3.Location = new Point(161, 239);
+            button3.Name = "button3";
+            button3.Size = new Size(40, 41);
+            button3.TabIndex = 333;
+            button3.UseVisualStyleBackColor = false;
+            // 
+            // button8
+            // 
+            button8.BackColor = Color.FromArgb(248, 160, 14);
+            button8.BackgroundImage = (Image)resources.GetObject("button8.BackgroundImage");
+            button8.BackgroundImageLayout = ImageLayout.Stretch;
+            button8.FlatStyle = FlatStyle.Flat;
+            button8.ForeColor = Color.FromArgb(248, 160, 14);
+            button8.Location = new Point(160, 155);
+            button8.Name = "button8";
+            button8.Size = new Size(40, 41);
+            button8.TabIndex = 334;
+            button8.UseVisualStyleBackColor = false;
+            // 
+            // button9
+            // 
+            button9.BackColor = Color.FromArgb(248, 160, 14);
+            button9.BackgroundImage = (Image)resources.GetObject("button9.BackgroundImage");
+            button9.BackgroundImageLayout = ImageLayout.Stretch;
+            button9.FlatStyle = FlatStyle.Flat;
+            button9.ForeColor = Color.FromArgb(248, 160, 14);
+            button9.Location = new Point(482, 239);
+            button9.Name = "button9";
+            button9.Size = new Size(94, 91);
+            button9.TabIndex = 335;
+            button9.UseVisualStyleBackColor = false;
+            // 
             // Form28
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -870,6 +884,10 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1009, 581);
+            Controls.Add(button9);
+            Controls.Add(button8);
+            Controls.Add(button3);
+            Controls.Add(button2);
             Controls.Add(generatecode);
             Controls.Add(label3);
             Controls.Add(label2);
@@ -894,9 +912,6 @@
             Controls.Add(label30);
             Controls.Add(label31);
             Controls.Add(button25);
-            Controls.Add(button26);
-            Controls.Add(button27);
-            Controls.Add(button28);
             Controls.Add(noodle);
             Controls.Add(cook);
             Controls.Add(egg);
@@ -970,9 +985,6 @@
         private Label label30;
         private Label label31;
         private Button button25;
-        private Button button26;
-        private Button button27;
-        private Button button28;
         private Button noodle;
         private Button cook;
         private Button egg;
@@ -1008,5 +1020,9 @@
         private Label label2;
         private Label label3;
         private Button generatecode;
+        private Button button2;
+        private Button button3;
+        private Button button8;
+        private Button button9;
     }
 }

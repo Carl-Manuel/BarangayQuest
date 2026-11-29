@@ -10,7 +10,7 @@ namespace BarangayQuest
 {
     public partial class Form27 : Form
     {
-        private readonly string _connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
+        private readonly string _connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
         private readonly FormResizer _resizer;
 
         private sealed class ToolCardBinding
@@ -545,7 +545,7 @@ namespace BarangayQuest
 
         private void button45_Click(object sender, EventArgs e)
         {
-            NavigateTo(new Form16());
+            NavigateTo(new X());
         }
 
         private void button44_Click(object sender, EventArgs e)

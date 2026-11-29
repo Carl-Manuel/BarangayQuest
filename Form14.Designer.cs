@@ -40,9 +40,12 @@
             pictureBox6 = new PictureBox();
             pictureBox7 = new PictureBox();
             dataGridView1 = new DataGridView();
+            USERS = new DataGridViewTextBoxColumn();
+            activequests = new DataGridViewTextBoxColumn();
+            role = new DataGridViewTextBoxColumn();
             dataGridView2 = new DataGridView();
-            numberofusers = new Label();
-            numberofdispatchers = new Label();
+            dispatcher = new DataGridViewTextBoxColumn();
+            role2 = new DataGridViewTextBoxColumn();
             backbutton3 = new Button();
             next = new Button();
             suspendacc = new Button();
@@ -51,11 +54,6 @@
             label3 = new Label();
             codeverifier = new Button();
             adminprofile = new Button();
-            USERS = new DataGridViewTextBoxColumn();
-            activequests = new DataGridViewTextBoxColumn();
-            role = new DataGridViewTextBoxColumn();
-            dispatcher = new DataGridViewTextBoxColumn();
-            role2 = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
@@ -196,6 +194,24 @@
             dataGridView1.Size = new Size(470, 273);
             dataGridView1.TabIndex = 80;
             // 
+            // USERS
+            // 
+            USERS.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            USERS.HeaderText = "USERS";
+            USERS.Name = "USERS";
+            USERS.Width = 65;
+            // 
+            // activequests
+            // 
+            activequests.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            activequests.HeaderText = "ACTIVE QUESTS";
+            activequests.Name = "activequests";
+            // 
+            // role
+            // 
+            role.HeaderText = "ROLE";
+            role.Name = "role";
+            // 
             // dataGridView2
             // 
             dataGridView2.BackgroundColor = Color.FromArgb(60, 40, 0);
@@ -206,27 +222,18 @@
             dataGridView2.Size = new Size(372, 274);
             dataGridView2.TabIndex = 81;
             // 
-            // numberofusers
+            // dispatcher
             // 
-            numberofusers.AutoSize = true;
-            numberofusers.Font = new Font("Times New Roman", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            numberofusers.ForeColor = Color.DarkSlateGray;
-            numberofusers.Location = new Point(194, 132);
-            numberofusers.Name = "numberofusers";
-            numberofusers.Size = new Size(120, 15);
-            numberofusers.TabIndex = 82;
-            numberofusers.Text = "NUMBER OF USERS";
+            dispatcher.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dispatcher.HeaderText = "DISPATCHERS";
+            dispatcher.Name = "dispatcher";
+            dispatcher.Width = 104;
             // 
-            // numberofdispatchers
+            // role2
             // 
-            numberofdispatchers.AutoSize = true;
-            numberofdispatchers.Font = new Font("Times New Roman", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            numberofdispatchers.ForeColor = Color.DarkSlateGray;
-            numberofdispatchers.Location = new Point(709, 131);
-            numberofdispatchers.Name = "numberofdispatchers";
-            numberofdispatchers.Size = new Size(118, 15);
-            numberofdispatchers.TabIndex = 83;
-            numberofdispatchers.Text = "# OF DISPATCHERS";
+            role2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            role2.HeaderText = "ROLE";
+            role2.Name = "role2";
             // 
             // backbutton3
             // 
@@ -261,8 +268,8 @@
             suspendacc.BackColor = Color.Transparent;
             suspendacc.BackgroundImage = (Image)resources.GetObject("suspendacc.BackgroundImage");
             suspendacc.BackgroundImageLayout = ImageLayout.Stretch;
-            suspendacc.FlatStyle = FlatStyle.Popup;
-            suspendacc.ForeColor = Color.Transparent;
+            suspendacc.FlatStyle = FlatStyle.Flat;
+            suspendacc.ForeColor = Color.FromArgb(60, 40, 0);
             suspendacc.Location = new Point(341, 478);
             suspendacc.Name = "suspendacc";
             suspendacc.Size = new Size(156, 44);
@@ -275,8 +282,8 @@
             updatebutt.BackColor = Color.Transparent;
             updatebutt.BackgroundImage = (Image)resources.GetObject("updatebutt.BackgroundImage");
             updatebutt.BackgroundImageLayout = ImageLayout.Stretch;
-            updatebutt.FlatStyle = FlatStyle.Popup;
-            updatebutt.ForeColor = Color.Transparent;
+            updatebutt.FlatStyle = FlatStyle.Flat;
+            updatebutt.ForeColor = Color.FromArgb(60, 40, 0);
             updatebutt.Location = new Point(420, 526);
             updatebutt.Name = "updatebutt";
             updatebutt.Size = new Size(161, 46);
@@ -289,11 +296,11 @@
             modifyuserprofile1.BackColor = Color.Transparent;
             modifyuserprofile1.BackgroundImage = (Image)resources.GetObject("modifyuserprofile1.BackgroundImage");
             modifyuserprofile1.BackgroundImageLayout = ImageLayout.Stretch;
-            modifyuserprofile1.FlatStyle = FlatStyle.Popup;
-            modifyuserprofile1.ForeColor = Color.Transparent;
-            modifyuserprofile1.Location = new Point(504, 474);
+            modifyuserprofile1.FlatStyle = FlatStyle.Flat;
+            modifyuserprofile1.ForeColor = Color.FromArgb(60, 40, 0);
+            modifyuserprofile1.Location = new Point(504, 478);
             modifyuserprofile1.Name = "modifyuserprofile1";
-            modifyuserprofile1.Size = new Size(156, 44);
+            modifyuserprofile1.Size = new Size(156, 40);
             modifyuserprofile1.TabIndex = 88;
             modifyuserprofile1.UseVisualStyleBackColor = false;
             // 
@@ -338,37 +345,6 @@
             adminprofile.UseVisualStyleBackColor = false;
             adminprofile.Click += adminprofile_Click;
             // 
-            // USERS
-            // 
-            USERS.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            USERS.HeaderText = "USERS";
-            USERS.Name = "USERS";
-            USERS.Width = 65;
-            // 
-            // activequests
-            // 
-            activequests.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            activequests.HeaderText = "ACTIVE QUESTS";
-            activequests.Name = "activequests";
-            // 
-            // role
-            // 
-            role.HeaderText = "ROLE";
-            role.Name = "role";
-            // 
-            // dispatcher
-            // 
-            dispatcher.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dispatcher.HeaderText = "DISPATCHERS";
-            dispatcher.Name = "dispatcher";
-            dispatcher.Width = 104;
-            // 
-            // role2
-            // 
-            role2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            role2.HeaderText = "ROLE";
-            role2.Name = "role2";
-            // 
             // Form14
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -384,8 +360,6 @@
             Controls.Add(suspendacc);
             Controls.Add(next);
             Controls.Add(backbutton3);
-            Controls.Add(numberofdispatchers);
-            Controls.Add(numberofusers);
             Controls.Add(dataGridView2);
             Controls.Add(dataGridView1);
             Controls.Add(pictureBox7);
@@ -427,8 +401,6 @@
         private PictureBox pictureBox7;
         private DataGridView dataGridView1;
         private DataGridView dataGridView2;
-        private Label numberofusers;
-        private Label numberofdispatchers;
         private Button backbutton3;
         private Button next;
         private Button suspendacc;

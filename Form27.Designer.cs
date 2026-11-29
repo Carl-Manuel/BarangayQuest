@@ -155,9 +155,9 @@
             editinventory.BackColor = Color.FromArgb(60, 40, 0);
             editinventory.BackgroundImage = (Image)resources.GetObject("editinventory.BackgroundImage");
             editinventory.BackgroundImageLayout = ImageLayout.Stretch;
-            editinventory.FlatStyle = FlatStyle.Popup;
-            editinventory.ForeColor = Color.Transparent;
-            editinventory.Location = new Point(305, 371);
+            editinventory.FlatStyle = FlatStyle.Flat;
+            editinventory.ForeColor = Color.FromArgb(60, 40, 0);
+            editinventory.Location = new Point(294, 381);
             editinventory.Name = "editinventory";
             editinventory.Size = new Size(179, 51);
             editinventory.TabIndex = 320;
@@ -169,9 +169,9 @@
             update.BackColor = Color.FromArgb(60, 40, 0);
             update.BackgroundImage = (Image)resources.GetObject("update.BackgroundImage");
             update.BackgroundImageLayout = ImageLayout.Stretch;
-            update.FlatStyle = FlatStyle.Popup;
-            update.ForeColor = Color.Transparent;
-            update.Location = new Point(482, 376);
+            update.FlatStyle = FlatStyle.Flat;
+            update.ForeColor = Color.FromArgb(60, 40, 0);
+            update.Location = new Point(478, 385);
             update.Name = "update";
             update.Size = new Size(161, 51);
             update.TabIndex = 319;
@@ -318,12 +318,12 @@
             label31.BackColor = Color.FromArgb(248, 160, 14);
             label31.Font = new Font("Times New Roman", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label31.ForeColor = Color.Black;
-            label31.Location = new Point(516, 141);
+            label31.Location = new Point(506, 134);
             label31.Name = "label31";
             label31.Size = new Size(76, 28);
             label31.TabIndex = 298;
             label31.Text = "UMBRELLA / \r\nRAINCOAT";
-            label31.TextAlign = ContentAlignment.BottomCenter;
+            label31.TextAlign = ContentAlignment.BottomLeft;
             // 
             // label33
             // 
@@ -395,10 +395,10 @@
             label40.ForeColor = Color.Black;
             label40.Location = new Point(212, 132);
             label40.Name = "label40";
-            label40.Size = new Size(105, 28);
+            label40.Size = new Size(85, 28);
             label40.TabIndex = 289;
-            label40.Text = "BROOMSTICK AND\r\nDUSTPAN";
-            label40.TextAlign = ContentAlignment.BottomCenter;
+            label40.Text = "BROOMSTICK \r\nAND DUSTPAN";
+            label40.TextAlign = ContentAlignment.BottomLeft;
             // 
             // button31
             // 
@@ -1495,9 +1495,9 @@
             goodsinventory.BackColor = Color.FromArgb(60, 40, 0);
             goodsinventory.BackgroundImage = (Image)resources.GetObject("goodsinventory.BackgroundImage");
             goodsinventory.BackgroundImageLayout = ImageLayout.Stretch;
-            goodsinventory.FlatStyle = FlatStyle.Popup;
-            goodsinventory.ForeColor = Color.Transparent;
-            goodsinventory.Location = new Point(655, 374);
+            goodsinventory.FlatStyle = FlatStyle.Flat;
+            goodsinventory.ForeColor = Color.FromArgb(60, 40, 0);
+            goodsinventory.Location = new Point(652, 382);
             goodsinventory.Name = "goodsinventory";
             goodsinventory.Size = new Size(166, 54);
             goodsinventory.TabIndex = 329;

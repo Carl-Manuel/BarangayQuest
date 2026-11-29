@@ -10,7 +10,7 @@ namespace BarangayQuest
 {
     public partial class Form17 : Form
     {
-        private readonly string _connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
+        private readonly string _connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
         private readonly FormResizer _resizer;
 
         private Panel? _pnlAnnouncementScroll;
@@ -455,6 +455,11 @@ namespace BarangayQuest
         private void statusofusers_Click(object sender, EventArgs e)
         {
             NavigateTo(new Form18());
+        }
+
+        private void submissionupdates_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

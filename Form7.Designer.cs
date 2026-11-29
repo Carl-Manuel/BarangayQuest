@@ -157,13 +157,14 @@
             // 
             // btnBack
             // 
-            btnBack.BackColor = Color.Transparent;
+            btnBack.BackColor = Color.FromArgb(60, 40, 0);
             btnBack.BackgroundImage = (Image)resources.GetObject("btnBack.BackgroundImage");
             btnBack.BackgroundImageLayout = ImageLayout.Stretch;
             btnBack.FlatStyle = FlatStyle.Flat;
-            btnBack.Location = new Point(200, 412);
+            btnBack.ForeColor = Color.FromArgb(60, 40, 0);
+            btnBack.Location = new Point(200, 390);
             btnBack.Name = "btnBack";
-            btnBack.Size = new Size(133, 32);
+            btnBack.Size = new Size(133, 54);
             btnBack.TabIndex = 41;
             btnBack.UseVisualStyleBackColor = false;
             // 
@@ -271,8 +272,8 @@
             btnSavePassword.BackColor = Color.FromArgb(60, 40, 0);
             btnSavePassword.BackgroundImage = (Image)resources.GetObject("btnSavePassword.BackgroundImage");
             btnSavePassword.BackgroundImageLayout = ImageLayout.Stretch;
-            btnSavePassword.FlatStyle = FlatStyle.Popup;
-            btnSavePassword.ForeColor = Color.Transparent;
+            btnSavePassword.FlatStyle = FlatStyle.Flat;
+            btnSavePassword.ForeColor = Color.FromArgb(60, 40, 0);
             btnSavePassword.Location = new Point(376, 409);
             btnSavePassword.Name = "btnSavePassword";
             btnSavePassword.Size = new Size(135, 39);

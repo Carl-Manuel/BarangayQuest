@@ -10,7 +10,7 @@ namespace BarangayQuest
 {
     public partial class Form15 : Form
     {
-        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
+        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
         private readonly FormResizer _resizer;
 
         private sealed class CouponCardBinding
@@ -538,6 +538,11 @@ namespace BarangayQuest
             form29.FormClosed += (s, args) => this.Close();
             form29.Show();
             this.Hide();
+        }
+
+        private void Form15_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

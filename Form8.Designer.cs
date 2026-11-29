@@ -217,7 +217,7 @@
             lblQuestDifficulty1.BackColor = Color.FromArgb(60, 40, 0);
             lblQuestDifficulty1.Font = new Font("Times New Roman", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblQuestDifficulty1.ForeColor = Color.White;
-            lblQuestDifficulty1.Location = new Point(429, 137);
+            lblQuestDifficulty1.Location = new Point(390, 156);
             lblQuestDifficulty1.Name = "lblQuestDifficulty1";
             lblQuestDifficulty1.Size = new Size(52, 15);
             lblQuestDifficulty1.TabIndex = 47;
@@ -429,7 +429,7 @@
             lblQuestDifficulty2.BackColor = Color.FromArgb(60, 40, 0);
             lblQuestDifficulty2.Font = new Font("Times New Roman", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblQuestDifficulty2.ForeColor = Color.White;
-            lblQuestDifficulty2.Location = new Point(429, 334);
+            lblQuestDifficulty2.Location = new Point(389, 352);
             lblQuestDifficulty2.Name = "lblQuestDifficulty2";
             lblQuestDifficulty2.Size = new Size(52, 15);
             lblQuestDifficulty2.TabIndex = 60;
