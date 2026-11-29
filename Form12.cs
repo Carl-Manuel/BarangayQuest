@@ -13,7 +13,7 @@ namespace BarangayQuest
 {
     public partial class Form12 : Form
     {
-        private readonly string connString ="Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
+        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
 
         private Label? lblHeroName;
         private Label? lblAdminId;
@@ -395,6 +395,56 @@ namespace BarangayQuest
         private async void btnSavePassword_Click(object sender, EventArgs e)
         {
             await UpdateAdminPasswordAsync();
+        }
+
+        private void pictureBox2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void admindashboard_Click(object sender, EventArgs e)
+        {
+            X X = new X();
+            X.FormClosed += (s, args) => this.Close();
+            X.Show();
+            this.Hide();
+        }
+
+        private void inventorymanagement_Click(object sender, EventArgs e)
+        {
+            Form15 form15 = new Form15();
+            form15.FormClosed += (s, args) => this.Close();
+            form15.Show();
+            this.Hide();
+        }
+
+        private void usermanagement_Click(object sender, EventArgs e)
+        {
+            Form14 form14 = new Form14();
+            form14.FormClosed += (s, args) => this.Close();
+            form14.Show();
+            this.Hide();
+        }
+
+        private void questmapdispatcher_Click(object sender, EventArgs e)
+        {
+            Form24 form24 = new Form24();
+            form24.FormClosed += (s, args) => this.Close();
+            form24.Show();
+            this.Hide();
+        }
+
+        private void codeverifier_Click(object sender, EventArgs e)
+        {
+            Form29 form29 = new Form29();
+            form29.FormClosed += (s, args) => this.Close();
+            form29.Show();
+            this.Hide();
+        }
+
+        private void adminid_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

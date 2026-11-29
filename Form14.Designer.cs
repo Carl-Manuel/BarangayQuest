@@ -375,6 +375,7 @@
             Controls.Add(pictureBox1);
             Name = "Form14";
             Text = "Form14";
+            Load += Form14_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
