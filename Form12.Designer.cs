@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form12));
-            pictureBox2 = new PictureBox();
             pictureBox1 = new PictureBox();
             pictureBox6 = new PictureBox();
             adminid = new Label();
@@ -52,7 +51,7 @@
             backbutton = new Button();
             pictureBox9 = new PictureBox();
             btnSavePassword = new Button();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
+            pictureBox2 = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox5).BeginInit();
@@ -61,18 +60,8 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox9).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             SuspendLayout();
-            // 
-            // pictureBox2
-            // 
-            pictureBox2.BackColor = Color.FromArgb(60, 40, 0);
-            pictureBox2.BackgroundImage = (Image)resources.GetObject("pictureBox2.BackgroundImage");
-            pictureBox2.BackgroundImageLayout = ImageLayout.Stretch;
-            pictureBox2.Location = new Point(72, 20);
-            pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(319, 50);
-            pictureBox2.TabIndex = 25;
-            pictureBox2.TabStop = false;
             // 
             // pictureBox1
             // 
@@ -335,6 +324,17 @@
             btnSavePassword.UseVisualStyleBackColor = false;
             btnSavePassword.Click += btnSavePassword_Click;
             // 
+            // pictureBox2
+            // 
+            pictureBox2.BackColor = Color.FromArgb(60, 40, 0);
+            pictureBox2.BackgroundImage = (Image)resources.GetObject("pictureBox2.BackgroundImage");
+            pictureBox2.BackgroundImageLayout = ImageLayout.Stretch;
+            pictureBox2.Location = new Point(71, 22);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new Size(276, 48);
+            pictureBox2.TabIndex = 25;
+            pictureBox2.TabStop = false;
+            // 
             // Form12
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -367,7 +367,6 @@
             Controls.Add(pictureBox1);
             Name = "Form12";
             Text = "Form12";
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox5).EndInit();
@@ -376,13 +375,12 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox7).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox9).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-
-        private PictureBox pictureBox2;
         private PictureBox pictureBox1;
         private PictureBox pictureBox6;
         private Label adminid;
@@ -405,5 +403,6 @@
         private Button backbutton;
         private PictureBox pictureBox9;
         private Button btnSavePassword;
+        private PictureBox pictureBox2;
     }
 }

@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -13,7 +14,7 @@ namespace BarangayQuest
 {
     public partial class Form12 : Form
     {
-        private readonly string connString ="Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
+        private readonly string connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
 
         private Label? lblHeroName;
         private Label? lblAdminId;
@@ -36,7 +37,8 @@ namespace BarangayQuest
 
         private void BindSecurityControls()
         {
-            var allLabels = GetAllControls(this).OfType<Label>().ToList();
+            var allControls = GetAllControls(this).ToList();
+            var allLabels = allControls.OfType<Label>().ToList();
 
             lblHeroName = allLabels
                 .FirstOrDefault(l => l.Text.Trim().Equals("NAME", StringComparison.OrdinalIgnoreCase));
@@ -44,7 +46,7 @@ namespace BarangayQuest
             lblAdminId = allLabels
                 .FirstOrDefault(l => l.Text.Trim().Equals("ADMIN ID", StringComparison.OrdinalIgnoreCase));
 
-            var existingTextBoxes = GetAllControls(this).OfType<TextBox>().ToList();
+            var existingTextBoxes = allControls.OfType<TextBox>().ToList();
             if (existingTextBoxes.Count >= 3)
             {
                 var orderedByX = existingTextBoxes
@@ -72,7 +74,19 @@ namespace BarangayQuest
             if (txtNewPassword != null) txtNewPassword.UseSystemPasswordChar = true;
             if (txtVerifyPassword != null) txtVerifyPassword.UseSystemPasswordChar = true;
 
-            var sidebarIcons = GetAllControls(this)
+            var btnUpdate = allControls.FirstOrDefault(c =>
+                !(c is Form) &&
+                c.Name != "btnSavePassword" &&
+                (c.Name.Contains("update", StringComparison.OrdinalIgnoreCase) ||
+                 c.Text.Trim().Equals("UPDATE", StringComparison.OrdinalIgnoreCase)));
+
+            if (btnUpdate != null)
+            {
+                btnUpdate.Cursor = Cursors.Hand;
+                btnUpdate.Click += async (s, e) => await UpdateAdminPasswordAsync();
+            }
+
+            var sidebarIcons = allControls
                 .OfType<PictureBox>()
                 .Where(p => p.Left < 110 && p.Top > 120 && p.Width < 90)
                 .OrderBy(p => p.Top)
@@ -144,74 +158,130 @@ namespace BarangayQuest
                 using var conn = new MySqlConnection(connString);
                 await conn.OpenAsync();
 
-                int activeUserId = UserSession.UserID > 0 ? UserSession.UserID : DispatcherSession.UserID;
+                // 1. First read the exact logged-in SuperAdmin username from open Form11 (e.g. "(@juan2)")
+                string openForm11Username = ExtractUsernameFromOpenForm11();
+                if (!string.IsNullOrEmpty(openForm11Username))
+                {
+                    using var cmd = new MySqlCommand(@"
+                        SELECT UserID, BarangayIDNumber, Username, FullName, Password
+                        FROM Users
+                        WHERE Username = @uname AND Role = 'SuperAdmin'
+                        LIMIT 1;", conn);
+                    cmd.Parameters.AddWithValue("@uname", openForm11Username);
+
+                    using var reader = await cmd.ExecuteReaderAsync();
+                    if (await reader.ReadAsync())
+                    {
+                        ApplyLoadedAdmin(reader);
+                        return;
+                    }
+                }
+
+                // 2. Check session UserIDs ONLY if they belong to a SuperAdmin (skips LGUDispatcher IDs!)
+                var candidateIds = new List<int>();
+                if (UserSession.UserID > 0) candidateIds.Add(UserSession.UserID);
+                if (DispatcherSession.UserID > 0 && !candidateIds.Contains(DispatcherSession.UserID))
+                    candidateIds.Add(DispatcherSession.UserID);
+
+                foreach (int uid in candidateIds)
+                {
+                    using var cmd = new MySqlCommand(@"
+                        SELECT UserID, BarangayIDNumber, Username, FullName, Password
+                        FROM Users
+                        WHERE UserID = @uid AND Role = 'SuperAdmin'
+                        LIMIT 1;", conn);
+                    cmd.Parameters.AddWithValue("@uid", uid);
+
+                    using var reader = await cmd.ExecuteReaderAsync();
+                    if (await reader.ReadAsync())
+                    {
+                        ApplyLoadedAdmin(reader);
+                        return;
+                    }
+                }
+
+                // 3. Check session Username / FullName ONLY for Role = 'SuperAdmin'
                 string sessionUsername = GetSessionProperty("Username");
                 string sessionName = !string.IsNullOrWhiteSpace(UserSession.FullName)
                     ? UserSession.FullName.Trim()
                     : (DispatcherSession.FullName?.Trim() ?? "");
 
-                string sql;
-                if (activeUserId > 0)
+                if (!string.IsNullOrEmpty(sessionUsername) || !string.IsNullOrEmpty(sessionName))
                 {
-                    sql = @"SELECT UserID, BarangayIDNumber, Username, FullName, Password
-                            FROM Users
-                            WHERE UserID = @uid
-                            LIMIT 1;";
-                }
-                else if (!string.IsNullOrEmpty(sessionUsername))
-                {
-                    sql = @"SELECT UserID, BarangayIDNumber, Username, FullName, Password
-                            FROM Users
-                            WHERE Username = @uname
-                            LIMIT 1;";
-                }
-                else if (!string.IsNullOrEmpty(sessionName))
-                {
-                    sql = @"SELECT UserID, BarangayIDNumber, Username, FullName, Password
-                            FROM Users
-                            WHERE FullName = @fullName OR Username = @fullName
-                            ORDER BY (Role = 'SuperAdmin') DESC, UserID DESC
-                            LIMIT 1;";
-                }
-                else
-                {
-                    sql = @"SELECT UserID, BarangayIDNumber, Username, FullName, Password
-                            FROM Users
-                            WHERE Role = 'SuperAdmin'
-                            ORDER BY UserID DESC
-                            LIMIT 1;";
-                }
-
-                using var cmd = new MySqlCommand(sql, conn);
-                if (activeUserId > 0)
-                    cmd.Parameters.AddWithValue("@uid", activeUserId);
-                else if (!string.IsNullOrEmpty(sessionUsername))
+                    using var cmd = new MySqlCommand(@"
+                        SELECT UserID, BarangayIDNumber, Username, FullName, Password
+                        FROM Users
+                        WHERE Role = 'SuperAdmin'
+                          AND ((@uname <> '' AND Username = @uname)
+                               OR (@fname <> '' AND (FullName = @fname OR Username = @fname)))
+                        ORDER BY UserID DESC
+                        LIMIT 1;", conn);
                     cmd.Parameters.AddWithValue("@uname", sessionUsername);
-                else if (!string.IsNullOrEmpty(sessionName))
-                    cmd.Parameters.AddWithValue("@fullName", sessionName);
+                    cmd.Parameters.AddWithValue("@fname", sessionName);
 
-                using var reader = await cmd.ExecuteReaderAsync();
-                if (!await reader.ReadAsync()) return;
+                    using var reader = await cmd.ExecuteReaderAsync();
+                    if (await reader.ReadAsync())
+                    {
+                        ApplyLoadedAdmin(reader);
+                        return;
+                    }
+                }
 
-                currentAdminUserId = Convert.ToInt32(reader["UserID"]);
-                currentAdminUsername = reader["Username"]?.ToString() ?? "superadmin";
-                storedPasswordHash = reader["Password"]?.ToString() ?? "";
-
-                UserSession.UserID = currentAdminUserId;
-
-                string barangayId = reader["BarangayIDNumber"]?.ToString() ?? "ADMIN-001";
-                string fullName = reader["FullName"]?.ToString() ?? "Super Admin";
-
-                if (lblHeroName != null)
-                    lblHeroName.Text = fullName.ToUpperInvariant();
-
-                if (lblAdminId != null)
-                    lblAdminId.Text = $"ADMIN ID: {barangayId}  (@{currentAdminUsername})";
+                // 4. Fallback: strictly SuperAdmin only (never Dispatcher)
+                using (var cmd = new MySqlCommand(@"
+                    SELECT UserID, BarangayIDNumber, Username, FullName, Password
+                    FROM Users
+                    WHERE Role = 'SuperAdmin'
+                    ORDER BY UserID DESC
+                    LIMIT 1;", conn))
+                {
+                    using var reader = await cmd.ExecuteReaderAsync();
+                    if (await reader.ReadAsync())
+                    {
+                        ApplyLoadedAdmin(reader);
+                    }
+                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Error loading Super Admin credentials: {ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private static string ExtractUsernameFromOpenForm11()
+        {
+            var form11 = Application.OpenForms.OfType<Form11>().FirstOrDefault();
+            if (form11 == null) return "";
+
+            foreach (var lbl in GetAllControls(form11).OfType<Label>())
+            {
+                // Matches "ADMIN ID: BID-2026-0001 (@juan2)"
+                var match = Regex.Match(lbl.Text, @"\(@([^)]+)\)");
+                if (match.Success)
+                    return match.Groups[1].Value.Trim();
+            }
+
+            return "";
+        }
+
+        private void ApplyLoadedAdmin(MySqlDataReader reader)
+        {
+            currentAdminUserId = Convert.ToInt32(reader["UserID"]);
+            currentAdminUsername = reader["Username"]?.ToString() ?? "superadmin";
+            storedPasswordHash = reader["Password"]?.ToString() ?? "";
+
+            string barangayId = reader["BarangayIDNumber"]?.ToString() ?? "ADMIN-001";
+            string fullName = reader["FullName"]?.ToString() ?? "Super Admin";
+
+            // Only update UserSession so we don't overwrite DispatcherSession if a dispatcher is logged in elsewhere
+            UserSession.UserID = currentAdminUserId;
+            UserSession.FullName = fullName;
+
+            if (lblHeroName != null)
+                lblHeroName.Text = fullName.ToUpperInvariant();
+
+            if (lblAdminId != null)
+                lblAdminId.Text = $"ADMIN ID: {barangayId}  (@{currentAdminUsername})";
         }
 
         private async Task UpdateAdminPasswordAsync()
@@ -270,7 +340,7 @@ namespace BarangayQuest
                 using var conn = new MySqlConnection(connString);
                 await conn.OpenAsync();
 
-                string sql = "UPDATE Users SET Password = @pass WHERE UserID = @uid;";
+                string sql = "UPDATE Users SET Password = @pass WHERE UserID = @uid AND Role = 'SuperAdmin';";
                 using var cmd = new MySqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@pass", formattedNewPassword);
                 cmd.Parameters.AddWithValue("@uid", currentAdminUserId);
@@ -278,7 +348,7 @@ namespace BarangayQuest
 
                 if (rowsAffected == 0)
                 {
-                    MessageBox.Show("Password update did not affect any database row. Please check your session.", "Update Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Password update did not affect any Super Admin row. Please check your session.", "Update Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
@@ -288,7 +358,7 @@ namespace BarangayQuest
                 txtVerifyPassword?.Clear();
 
                 MessageBox.Show(
-                    $"Password updated successfully for account '@{currentAdminUsername}' (UserID: {currentAdminUserId})!\n\nUse your new password the next time you log in.",
+                    $"Password updated successfully for Super Admin '@{currentAdminUsername}'!\n\nUse your new password the next time you log in.",
                     "Security Updated",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
@@ -329,7 +399,6 @@ namespace BarangayQuest
 
         private static string FormatPasswordMatchingStorage(string plainPassword, string existingStoredFormat)
         {
-            // 1. Prefer the project's PasswordHelper if defined
             var helperType = typeof(Form12).Assembly.GetTypes()
                 .FirstOrDefault(t => t.Name.Equals("PasswordHelper", StringComparison.Ordinal));
             if (helperType != null)
@@ -344,7 +413,6 @@ namespace BarangayQuest
                     return hashed;
             }
 
-            // 2. Preserve the exact format already stored in Users.Password (64-char hex vs plain text)
             bool isSha256Hex = existingStoredFormat.Length == 64 &&
                                existingStoredFormat.All(c => Uri.IsHexDigit(c));
 
@@ -355,7 +423,6 @@ namespace BarangayQuest
                 return wasLowercase ? hex.ToLowerInvariant() : hex.ToUpperInvariant();
             }
 
-            // If the account was stored as plain text (e.g. 'dispatch123' or '1234'), save plain text so login matches
             return plainPassword;
         }
 
