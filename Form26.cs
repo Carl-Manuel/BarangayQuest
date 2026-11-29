@@ -35,10 +35,11 @@ namespace BarangayQuest
         private bool _isBusy = false;
 
         private TextBox? _txtFullName;
-        private TextBox? _txtAccountId;
+        private TextBox? _txtUsername;
         private TextBox? _txtContactNumber;
         private TextBox? _txtPassword;
         private TextBox? _txtPoints;
+        private TextBox? _txtBarangayId;
 
         private DataGridView? _dgvUsers;
         private Control? _btnCreate;
@@ -195,17 +196,37 @@ namespace BarangayQuest
             var allControls = GetAllControls(this).ToList();
             var allLabels = allControls.OfType<Label>().ToList();
 
-            var lblFullName = allLabels.FirstOrDefault(l => l.Text.Trim().Equals("FULL NAME", StringComparison.OrdinalIgnoreCase));
-            var lblAccountId = allLabels.FirstOrDefault(l => l.Text.Trim().Equals("ACCOUNT ID", StringComparison.OrdinalIgnoreCase));
-            var lblContact = allLabels.FirstOrDefault(l => l.Text.Trim().Equals("CONTACT NUMBER", StringComparison.OrdinalIgnoreCase));
-            var lblPassword = allLabels.FirstOrDefault(l => l.Text.Trim().Equals("PASSWORD", StringComparison.OrdinalIgnoreCase));
-            var lblPoints = allLabels.FirstOrDefault(l => l.Text.Trim().Equals("POINTS", StringComparison.OrdinalIgnoreCase));
+            var lblFullName = allLabels.FirstOrDefault(l =>
+                l.Text.Trim().Equals("FULL NAME", StringComparison.OrdinalIgnoreCase));
+
+            var lblUsername = allLabels.FirstOrDefault(l =>
+                l.Text.Trim().Equals("USERNAME", StringComparison.OrdinalIgnoreCase) ||
+                l.Text.Trim().Equals("ACCOUNT ID", StringComparison.OrdinalIgnoreCase));
+
+            var lblContact = allLabels.FirstOrDefault(l =>
+                l.Text.Trim().Equals("CONTACT NUMBER", StringComparison.OrdinalIgnoreCase));
+
+            var lblPassword = allLabels.FirstOrDefault(l =>
+                l.Text.Trim().Equals("PASSWORD", StringComparison.OrdinalIgnoreCase));
+
+            var lblPoints = allLabels.FirstOrDefault(l =>
+                l.Text.Trim().Equals("POINTS", StringComparison.OrdinalIgnoreCase));
+
+            var lblBarangayId = allLabels.FirstOrDefault(l =>
+                l.Text.Trim().Equals("BARANGAY ID", StringComparison.OrdinalIgnoreCase) ||
+                l.Text.Trim().Equals("BARANGAY ID NUMBER", StringComparison.OrdinalIgnoreCase));
+
+            if (lblUsername != null)
+            {
+                lblUsername.Text = "USERNAME";
+            }
 
             _txtFullName = FindOrCreateInputBox(allControls, lblFullName, isPassword: false);
-            _txtAccountId = FindOrCreateInputBox(allControls, lblAccountId, isPassword: false);
+            _txtUsername = FindOrCreateInputBox(allControls, lblUsername, isPassword: false);
             _txtContactNumber = FindOrCreateInputBox(allControls, lblContact, isPassword: false);
             _txtPassword = FindOrCreateInputBox(allControls, lblPassword, isPassword: true);
             _txtPoints = FindOrCreateInputBox(allControls, lblPoints, isPassword: false);
+            _txtBarangayId = FindOrCreateInputBox(allControls, lblBarangayId, isPassword: false);
 
             _dgvUsers = allControls.OfType<DataGridView>().FirstOrDefault();
             if (_dgvUsers != null)
@@ -411,15 +432,16 @@ namespace BarangayQuest
             _selectedUserId = rec.UserID;
 
             if (_txtFullName != null) _txtFullName.Text = rec.FullName;
-            if (_txtAccountId != null) _txtAccountId.Text = rec.BarangayIDNumber;
+            if (_txtUsername != null) _txtUsername.Text = rec.Username;
             if (_txtContactNumber != null) _txtContactNumber.Text = rec.PhoneNumber;
             if (_txtPoints != null) _txtPoints.Text = rec.Points.ToString();
+            if (_txtBarangayId != null) _txtBarangayId.Text = rec.BarangayIDNumber;
             if (_txtPassword != null) _txtPassword.Clear();
 
             if (_lblStatusBar != null)
             {
                 _lblStatusBar.Text =
-                    $"SELECTED: {rec.FullName.ToUpperInvariant()} (ID: {rec.BarangayIDNumber} • ROLE: {rec.Role} • {rec.Points:N0} PTS) — LEAVE PASSWORD BLANK TO KEEP CURRENT";
+                    $"SELECTED: {rec.FullName.ToUpperInvariant()} (BARANGAY ID: {rec.BarangayIDNumber} • USERNAME: {rec.Username} • {rec.Points:N0} PTS) — LEAVE PASSWORD BLANK TO KEEP CURRENT";
             }
         }
 
@@ -427,10 +449,11 @@ namespace BarangayQuest
         {
             _selectedUserId = 0;
             _txtFullName?.Clear();
-            _txtAccountId?.Clear();
+            _txtUsername?.Clear();
             _txtContactNumber?.Clear();
             _txtPassword?.Clear();
             if (_txtPoints != null) _txtPoints.Text = "0";
+            _txtBarangayId?.Clear();
             _dgvUsers?.ClearSelection();
         }
 
@@ -487,7 +510,7 @@ namespace BarangayQuest
                         _dgvUsers.Rows.Add(
                             r.BarangayIDNumber,
                             r.FullName,
-                            r.BarangayIDNumber,
+                            r.Username,
                             r.PhoneNumber
                         );
                     }
@@ -516,7 +539,9 @@ namespace BarangayQuest
             {
                 query = !string.IsNullOrWhiteSpace(_txtFullName?.Text)
                     ? _txtFullName!.Text.Trim()
-                    : (_txtAccountId?.Text.Trim() ?? "");
+                    : (!string.IsNullOrWhiteSpace(_txtUsername?.Text)
+                        ? _txtUsername!.Text.Trim()
+                        : (_txtBarangayId?.Text.Trim() ?? ""));
             }
 
             _selectedUserId = 0;
@@ -533,17 +558,19 @@ namespace BarangayQuest
             if (_isBusy) return;
 
             string fullName = _txtFullName?.Text.Trim() ?? "";
-            string accountId = _txtAccountId?.Text.Trim() ?? "";
+            string username = _txtUsername?.Text.Trim() ?? "";
             string contact = _txtContactNumber?.Text.Trim() ?? "";
             string rawPassword = _txtPassword?.Text ?? "";
             string pointsText = _txtPoints?.Text.Trim() ?? "0";
+            string barangayId = _txtBarangayId?.Text.Trim() ?? "";
 
             if (string.IsNullOrWhiteSpace(fullName) ||
-                string.IsNullOrWhiteSpace(accountId) ||
+                string.IsNullOrWhiteSpace(username) ||
+                string.IsNullOrWhiteSpace(barangayId) ||
                 string.IsNullOrWhiteSpace(rawPassword))
             {
                 MessageBox.Show(
-                    "To CREATE a new user, please fill in FULL NAME, ACCOUNT ID, and PASSWORD.",
+                    "To CREATE a new user, please fill in FULL NAME, USERNAME, BARANGAY ID, and PASSWORD.",
                     "Required Fields",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
@@ -563,25 +590,40 @@ namespace BarangayQuest
                 using var conn = new MySqlConnection(_connString);
                 await conn.OpenAsync();
 
-                using (var dupCmd = new MySqlCommand(
-                    "SELECT COUNT(*) FROM Users WHERE BarangayIDNumber = @bid OR Username = @uname;", conn))
+                using (var dupBidCmd = new MySqlCommand(
+                    "SELECT COUNT(*) FROM Users WHERE BarangayIDNumber = @bid;", conn))
                 {
-                    dupCmd.Parameters.AddWithValue("@bid", accountId);
-                    dupCmd.Parameters.AddWithValue("@uname", accountId);
-                    long exists = Convert.ToInt64(await dupCmd.ExecuteScalarAsync());
-                    if (exists > 0)
+                    dupBidCmd.Parameters.AddWithValue("@bid", barangayId);
+                    if (Convert.ToInt64(await dupBidCmd.ExecuteScalarAsync()) > 0)
                     {
                         MessageBox.Show(
-                            $"Account ID '{accountId}' already exists. Click UPDATE to edit the existing user, or use a unique Account ID.",
-                            "Duplicate Account ID",
+                            $"Barangay ID '{barangayId}' already exists. Please enter a unique Barangay ID.",
+                            "Duplicate Barangay ID",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Warning);
+                        _txtBarangayId?.Focus();
+                        return;
+                    }
+                }
+
+                using (var dupUserCmd = new MySqlCommand(
+                    "SELECT COUNT(*) FROM Users WHERE Username = @uname;", conn))
+                {
+                    dupUserCmd.Parameters.AddWithValue("@uname", username);
+                    if (Convert.ToInt64(await dupUserCmd.ExecuteScalarAsync()) > 0)
+                    {
+                        MessageBox.Show(
+                            $"Username '{username}' is already taken. Please choose a unique Username.",
+                            "Duplicate Username",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning);
+                        _txtUsername?.Focus();
                         return;
                     }
                 }
 
                 string hashedPwd = HashPasswordForStorage(rawPassword);
-                string role = InferRoleFromAccountId(accountId);
+                string role = InferRole(barangayId, username);
 
                 using var tx = await conn.BeginTransactionAsync();
 
@@ -595,9 +637,9 @@ namespace BarangayQuest
                 int newUserId;
                 using (var insCmd = new MySqlCommand(insertUserSql, conn, tx))
                 {
-                    insCmd.Parameters.AddWithValue("@bid", accountId);
+                    insCmd.Parameters.AddWithValue("@bid", barangayId);
                     insCmd.Parameters.AddWithValue("@role", role);
-                    insCmd.Parameters.AddWithValue("@uname", accountId);
+                    insCmd.Parameters.AddWithValue("@uname", username);
                     insCmd.Parameters.AddWithValue("@pwd", hashedPwd);
                     insCmd.Parameters.AddWithValue("@name", fullName);
                     insCmd.Parameters.AddWithValue("@phone", string.IsNullOrWhiteSpace(contact) ? DBNull.Value : contact);
@@ -630,7 +672,7 @@ namespace BarangayQuest
                 await tx.CommitAsync();
 
                 MessageBox.Show(
-                    $"User profile for '{fullName}' ({accountId}) created successfully!",
+                    $"User profile for '{fullName}' created successfully!\nBarangay ID: {barangayId}\nUsername: {username}",
                     "User Created",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
@@ -663,14 +705,17 @@ namespace BarangayQuest
             }
 
             string fullName = _txtFullName?.Text.Trim() ?? "";
-            string accountId = _txtAccountId?.Text.Trim() ?? "";
+            string username = _txtUsername?.Text.Trim() ?? "";
             string contact = _txtContactNumber?.Text.Trim() ?? "";
             string newRawPassword = _txtPassword?.Text ?? "";
             string pointsText = _txtPoints?.Text.Trim() ?? "0";
+            string barangayId = _txtBarangayId?.Text.Trim() ?? "";
 
-            if (string.IsNullOrWhiteSpace(fullName) || string.IsNullOrWhiteSpace(accountId))
+            if (string.IsNullOrWhiteSpace(fullName) ||
+                string.IsNullOrWhiteSpace(username) ||
+                string.IsNullOrWhiteSpace(barangayId))
             {
-                MessageBox.Show("FULL NAME and ACCOUNT ID cannot be empty.", "Required Fields", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("FULL NAME, USERNAME, and BARANGAY ID cannot be empty.", "Required Fields", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -687,15 +732,28 @@ namespace BarangayQuest
                 using var conn = new MySqlConnection(_connString);
                 await conn.OpenAsync();
 
-                using (var dupCmd = new MySqlCommand(
+                using (var dupBidCmd = new MySqlCommand(
                     "SELECT COUNT(*) FROM Users WHERE BarangayIDNumber = @bid AND UserID <> @uid;", conn))
                 {
-                    dupCmd.Parameters.AddWithValue("@bid", accountId);
-                    dupCmd.Parameters.AddWithValue("@uid", _selectedUserId);
-                    long collision = Convert.ToInt64(await dupCmd.ExecuteScalarAsync());
-                    if (collision > 0)
+                    dupBidCmd.Parameters.AddWithValue("@bid", barangayId);
+                    dupBidCmd.Parameters.AddWithValue("@uid", _selectedUserId);
+                    if (Convert.ToInt64(await dupBidCmd.ExecuteScalarAsync()) > 0)
                     {
-                        MessageBox.Show($"Another user already uses Account ID '{accountId}'.", "Duplicate Account ID", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        MessageBox.Show($"Another user already has Barangay ID '{barangayId}'.", "Duplicate Barangay ID", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        _txtBarangayId?.Focus();
+                        return;
+                    }
+                }
+
+                using (var dupUserCmd = new MySqlCommand(
+                    "SELECT COUNT(*) FROM Users WHERE Username = @uname AND UserID <> @uid;", conn))
+                {
+                    dupUserCmd.Parameters.AddWithValue("@uname", username);
+                    dupUserCmd.Parameters.AddWithValue("@uid", _selectedUserId);
+                    if (Convert.ToInt64(await dupUserCmd.ExecuteScalarAsync()) > 0)
+                    {
+                        MessageBox.Show($"Another user already uses Username '{username}'.", "Duplicate Username", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        _txtUsername?.Focus();
                         return;
                     }
                 }
@@ -704,7 +762,7 @@ namespace BarangayQuest
                 string updateSql = changePassword
                     ? @"UPDATE Users
                         SET BarangayIDNumber = @bid,
-                            Username = @bid,
+                            Username = @uname,
                             FullName = @name,
                             Phone_Number = @phone,
                             Points = @pts,
@@ -712,14 +770,15 @@ namespace BarangayQuest
                         WHERE UserID = @uid;"
                     : @"UPDATE Users
                         SET BarangayIDNumber = @bid,
-                            Username = @bid,
+                            Username = @uname,
                             FullName = @name,
                             Phone_Number = @phone,
                             Points = @pts
                         WHERE UserID = @uid;";
 
                 using var cmd = new MySqlCommand(updateSql, conn);
-                cmd.Parameters.AddWithValue("@bid", accountId);
+                cmd.Parameters.AddWithValue("@bid", barangayId);
+                cmd.Parameters.AddWithValue("@uname", username);
                 cmd.Parameters.AddWithValue("@name", fullName);
                 cmd.Parameters.AddWithValue("@phone", string.IsNullOrWhiteSpace(contact) ? DBNull.Value : contact);
                 cmd.Parameters.AddWithValue("@pts", points);
@@ -775,7 +834,7 @@ namespace BarangayQuest
             }
 
             var confirm = MessageBox.Show(
-                $"Permanently delete user '{selected.FullName}' (Account ID: {selected.BarangayIDNumber})?\n\n" +
+                $"Permanently delete user '{selected.FullName}' (Barangay ID: {selected.BarangayIDNumber} • Username: {selected.Username})?\n\n" +
                 "This removes their account and linked worker/dispatcher records.",
                 "Confirm Delete User",
                 MessageBoxButtons.YesNo,
@@ -825,13 +884,16 @@ namespace BarangayQuest
             }
         }
 
-        private static string InferRoleFromAccountId(string accountId)
+        private static string InferRole(string barangayId, string username)
         {
-            if (accountId.StartsWith("ADMIN", StringComparison.OrdinalIgnoreCase))
+            if (barangayId.StartsWith("ADMIN", StringComparison.OrdinalIgnoreCase) ||
+                username.StartsWith("ADMIN", StringComparison.OrdinalIgnoreCase))
                 return "SuperAdmin";
-            if (accountId.StartsWith("BRGY", StringComparison.OrdinalIgnoreCase) ||
-                accountId.StartsWith("BID", StringComparison.OrdinalIgnoreCase) ||
-                accountId.StartsWith("DISP", StringComparison.OrdinalIgnoreCase))
+
+            if (barangayId.StartsWith("BRGY", StringComparison.OrdinalIgnoreCase) ||
+                barangayId.StartsWith("DISP", StringComparison.OrdinalIgnoreCase) ||
+                username.StartsWith("BRGY", StringComparison.OrdinalIgnoreCase) ||
+                username.StartsWith("DISP", StringComparison.OrdinalIgnoreCase))
                 return "LGUDispatcher";
 
             return "CitizenWorker";
