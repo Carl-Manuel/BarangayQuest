@@ -545,7 +545,7 @@ namespace BarangayQuest
 
         private void button45_Click(object sender, EventArgs e)
         {
-            NavigateTo(new Form16());
+            NavigateTo(new X());
         }
 
         private void button44_Click(object sender, EventArgs e)

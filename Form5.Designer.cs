@@ -147,11 +147,11 @@
             lblRewardPoints.Anchor = AnchorStyles.None;
             lblRewardPoints.AutoSize = true;
             lblRewardPoints.BackColor = Color.FromArgb(64, 0, 0);
-            lblRewardPoints.Font = new Font("Nirmala Text", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblRewardPoints.Font = new Font("Nirmala Text", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblRewardPoints.ForeColor = Color.Moccasin;
             lblRewardPoints.Location = new Point(541, 375);
             lblRewardPoints.Name = "lblRewardPoints";
-            lblRewardPoints.Size = new Size(155, 25);
+            lblRewardPoints.Size = new Size(131, 21);
             lblRewardPoints.TabIndex = 7;
             lblRewardPoints.Text = "REWARD POINTS";
             // 
@@ -160,11 +160,11 @@
             lblRewardSupply.Anchor = AnchorStyles.None;
             lblRewardSupply.AutoSize = true;
             lblRewardSupply.BackColor = Color.FromArgb(64, 0, 0);
-            lblRewardSupply.Font = new Font("Nirmala Text", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblRewardSupply.Font = new Font("Nirmala Text", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblRewardSupply.ForeColor = Color.Moccasin;
             lblRewardSupply.Location = new Point(773, 375);
             lblRewardSupply.Name = "lblRewardSupply";
-            lblRewardSupply.Size = new Size(155, 25);
+            lblRewardSupply.Size = new Size(131, 21);
             lblRewardSupply.TabIndex = 8;
             lblRewardSupply.Text = "REWARD SUPPLY";
             // 
@@ -186,11 +186,11 @@
             lblRedeemedTools.Anchor = AnchorStyles.None;
             lblRedeemedTools.AutoSize = true;
             lblRedeemedTools.BackColor = Color.FromArgb(64, 0, 0);
-            lblRedeemedTools.Font = new Font("Nirmala Text", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblRedeemedTools.Font = new Font("Nirmala Text", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblRedeemedTools.ForeColor = Color.Moccasin;
             lblRedeemedTools.Location = new Point(637, 441);
             lblRedeemedTools.Name = "lblRedeemedTools";
-            lblRedeemedTools.Size = new Size(167, 25);
+            lblRedeemedTools.Size = new Size(140, 21);
             lblRedeemedTools.TabIndex = 10;
             lblRedeemedTools.Text = "REDEEMED TOOLS";
             // 

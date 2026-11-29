@@ -778,7 +778,7 @@
   <data name="dispatcherprofile.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAVQAAAC0CAIAAABEw0PUAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wQAADsEBuJFr7QAAbW1JREFUeF7tvQV0W8mWLtxr/vfmzZ25tztkJ2a2zMx22I6ZmZnZcRJD0sFOOtid
+        wAAADsABataJCQAAbW1JREFUeF7tvQV0W8mWLtxr/vfmzZ25tztkJ2a2zMx22I6ZmZnZcRJD0sFOOtid
         NCYNgQ4b4pgpzGhmkmSQmdmSzr92HcmWLSedudP3Tl/lZH3rrJ06u6r23lVf7Tp1ZOmTzmfFdc2tDY2N
         DU1NDY1NcCVAgADvAWd3I6C+pmq8p+OTjudA/sbq8sbqCgIECPA+6uvqa6oR+V+U1tfVDu+zGk0xHtm9
         bXT3NuJKXD+e67KFvHs1HUvaRC28XNfUMt5NZZF/JHnLWIL+aKLRWKIhAQIEeA+jiYajO4zG47Ta8y7U
@@ -1251,7 +1251,7 @@
   <data name="worksubmissions.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAVAAAACzCAIAAABQLdMWAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wQAADsEBuJFr7QAAb+9JREFUeF7tvQV0W0m2Lpz/vXfvnZnuTmISM9pisFjGOMxxmJmZOUaZHTvMZtky
+        wAAADsABataJCQAAb+9JREFUeF7tvQV0W0m2Lpz/vXfvnZnuTmISM9pisFjGOMxxmJmZOUaZHTvMZtky
         J2a2w8zMzBwznX/VObLjWE53MtM9d6LI61ta26VdVXvv2l/tOkfycaeapmrI8mP5sfz8HD+dEMJXNX6y
         wAILzBSVzVAzzPfmTvXNdTVNVcPPa/qc5g84I+4PIIJhkS2y2csdNpqPPOCMuO9pwdBz6rcNrwHdEcJX
         N1b1Ps13Ok5yPUFzOUF1heECwyJbZDOWXcw/4WlOx8k9T3He1L+CCd9kJHz/0yLXEzSPk6xuJ5kWWGCB
@@ -1735,7 +1735,7 @@
   <data name="statusofusers.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAU8AAACyCAIAAABN1NrWAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wQAADsEBuJFr7QAAYB9JREFUeF7tvQd0U0m2Ljz/eu/d9+7ce2d6ZroBR7AtW7Kc5JzABuecJDnnnBOp
+        wAAADsABataJCQAAYB9JREFUeF7tvQd0U0m2Ljz/eu/d9+7ce2d6ZroBR7AtW7Kc5JzABuecJDnnnBOp
         icbQ0IFuYgdS02QwGHDOAZOTcwZbTnK2cc5B/9p1JFuWDA09nRDH61tnbdXZtWvvqvpq1ykF/2U69+x0
         7k/T+edx4MAhmCi4MJVxYrb+yV9Y+B/+h/99CH8zU39hzc/Pjw2N7rUZ2bZhZIfxyA4jHDhwCAZGd5kM
         b9KZuLSbxWLNT45Dbp+fHB3ZYTwcqzm8WXd4kw4OHDgEBFvWDYUrjZ/bBjSfnsTYPjayy2x4k+7wVv3h
@@ -2151,7 +2151,7 @@
   <data name="pictureBox3.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAhAAAAEJCAIAAABKU4kQAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wAAADsABataJCQAAKUNJREFUeF7t3XdUFFfDBvC1gYBIEbEkpscWFaV3pIktaiwxMXlTNGoSkyh2jYkm
+        vwAADr8BOAVTJAAAKUNJREFUeF7t3XdUFFfDBvC1gYBIEbEkpscWFaV3pIktaiwxMXlTNGoSkyh2jYkm
         0RijSTTxNcUG25ddQAQbCNIRUPrSOxZQEBVR+v3OnVkQwcTrm/zxGZ5zfidHdmen3Zn7zNx7ZyLYvsxu
         +zK7HcvtAQAAutv5kdPmN8dEBx8S8IGxbYk1AABAd9uXO2xeNCbq+CHBjuX225ZYe76iNXlUb9fRfQAA
         AHhuY/o6vij4YNrzW98ZHxl0kAuMxdaTR/dxeFHg+BIAAICG08u9rJ8VLPZ6btu7HYGxxNp1dB/uOwAA
@@ -2333,7 +2333,7 @@
   <data name="pictureBox1.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAgsAAAEJCAIAAACVHfMPAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wgAADsIBFShKgAAAI8RJREFUeF7t3QdUFdfi7/EDKlU6IraUm2YSK733as21xNiuidGYRGPvJXmJGns0
+        wQAADsEBuJFr7QAAI8RJREFUeF7t3QdUFdfi7/EDKlU6IraUm2YSK733as21xNiuidGYRGPvJXmJGns0
         mpgYo7TTC1gQFRRBQKWK9A6iRFEQBCsK+7/2DCDgNvf+X7zrvRx+a33WXVyYc5izj5nvzOyZg2CJu2Cp
         h2CZJwAAALXcS3Ohs2DbxzaCtaME60YLVvsDAABQawI1V/sLdn46QrA2ULDKV+CtI3DvIfDoCQAA3Zdn
         L4GbhmBcH81VvoKdn45sLYR7T4GzQOACAADdmKuGwEkgGGXSuRAePbmfAQBAN+amQY8WRpuiEAAA0BkK
@@ -2540,7 +2540,7 @@
   <data name="$this.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAB9AAAAWGCAIAAABYEqntAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAa
-        SQAAGkkBMZZcagAA/7JJREFUeF7s/QdzW1mSLop2V5WqpJI39J4ECRIADQgQIAnvvffeO8KDJOi9915e
+        SAAAGkgB49G+jgAA/7JJREFUeF7s/QdzW1mSLop2V5WqpJI39J4ECRIADQgQIAnvvffeO8KDJOi9915e
         5at7euaec/q+iHdvxJ05ZuaX3ci1QIoiJcqUqqfPex2RoaDIvTc29l4m88svv/zD//wvT/79vz37978+
         /4//8+WH2L/+0/GzuchSTDLp7pv105ejAx9j/ef/uxIdWI4NrsQGN1L8nZx0b1i5P6I6HNM9nrI8njIf
         FLU7eflmRriR4q8luCuxwfMXWYmz15P8raxkt6DYG1btDau2c9L1JH8lzr70oZ/L+s/f/0pscCXOWomz

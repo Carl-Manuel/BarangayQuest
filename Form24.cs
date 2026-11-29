@@ -251,7 +251,7 @@ namespace BarangayQuest
             };
             btnBackDashboard.Click += (s, e) =>
             {
-                Form16 dashboard = new Form16();
+                X dashboard = new X();
                 dashboard.FormClosed += (snd, args) => Application.Exit();
                 dashboard.Show();
                 this.Hide();

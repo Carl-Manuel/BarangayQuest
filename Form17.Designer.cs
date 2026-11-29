@@ -151,12 +151,13 @@
             submissionupdates.BackColor = Color.FromArgb(64, 0, 0);
             submissionupdates.Font = new Font("Nirmala Text", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             submissionupdates.ForeColor = Color.Moccasin;
-            submissionupdates.Location = new Point(597, 372);
+            submissionupdates.Location = new Point(569, 363);
             submissionupdates.Name = "submissionupdates";
             submissionupdates.Size = new Size(293, 50);
             submissionupdates.TabIndex = 206;
             submissionupdates.Text = "THIS SHOWS HOW MANY USERS \r\nHAVE SUBMITTED THEIR WORK";
             submissionupdates.TextAlign = ContentAlignment.TopCenter;
+            submissionupdates.Click += submissionupdates_Click;
             // 
             // pictureBox10
             // 

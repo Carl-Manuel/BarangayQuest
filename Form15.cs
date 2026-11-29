@@ -539,5 +539,10 @@ namespace BarangayQuest
             form29.Show();
             this.Hide();
         }
+
+        private void Form15_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

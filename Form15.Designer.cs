@@ -1650,8 +1650,8 @@
             toolinventory.BackColor = Color.FromArgb(60, 40, 0);
             toolinventory.BackgroundImage = (Image)resources.GetObject("toolinventory.BackgroundImage");
             toolinventory.BackgroundImageLayout = ImageLayout.Stretch;
-            toolinventory.FlatStyle = FlatStyle.Popup;
-            toolinventory.ForeColor = Color.Transparent;
+            toolinventory.FlatStyle = FlatStyle.Flat;
+            toolinventory.ForeColor = Color.FromArgb(60, 40, 0);
             toolinventory.Location = new Point(633, 440);
             toolinventory.Name = "toolinventory";
             toolinventory.Size = new Size(166, 45);
@@ -1664,9 +1664,9 @@
             editinventory.BackColor = Color.FromArgb(60, 40, 0);
             editinventory.BackgroundImage = (Image)resources.GetObject("editinventory.BackgroundImage");
             editinventory.BackgroundImageLayout = ImageLayout.Stretch;
-            editinventory.FlatStyle = FlatStyle.Popup;
-            editinventory.ForeColor = Color.Transparent;
-            editinventory.Location = new Point(289, 433);
+            editinventory.FlatStyle = FlatStyle.Flat;
+            editinventory.ForeColor = Color.FromArgb(60, 40, 0);
+            editinventory.Location = new Point(289, 436);
             editinventory.Name = "editinventory";
             editinventory.Size = new Size(179, 51);
             editinventory.TabIndex = 331;
@@ -1677,9 +1677,9 @@
             update.BackColor = Color.FromArgb(60, 40, 0);
             update.BackgroundImage = (Image)resources.GetObject("update.BackgroundImage");
             update.BackgroundImageLayout = ImageLayout.Stretch;
-            update.FlatStyle = FlatStyle.Popup;
-            update.ForeColor = Color.Transparent;
-            update.Location = new Point(466, 438);
+            update.FlatStyle = FlatStyle.Flat;
+            update.ForeColor = Color.FromArgb(60, 40, 0);
+            update.Location = new Point(466, 440);
             update.Name = "update";
             update.Size = new Size(161, 51);
             update.TabIndex = 330;
@@ -1831,6 +1831,7 @@
             Controls.Add(pictureBox6);
             Name = "Form15";
             Text = "Form15";
+            Load += Form15_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();

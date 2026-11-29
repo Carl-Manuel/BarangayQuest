@@ -456,5 +456,10 @@ namespace BarangayQuest
         {
             NavigateTo(new Form18());
         }
+
+        private void submissionupdates_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

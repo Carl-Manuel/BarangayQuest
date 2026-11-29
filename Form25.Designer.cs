@@ -104,7 +104,7 @@
             suspendacc.BackColor = Color.FromArgb(60, 40, 0);
             suspendacc.BackgroundImage = (Image)resources.GetObject("suspendacc.BackgroundImage");
             suspendacc.BackgroundImageLayout = ImageLayout.Stretch;
-            suspendacc.FlatStyle = FlatStyle.Popup;
+            suspendacc.FlatStyle = FlatStyle.Flat;
             suspendacc.ForeColor = Color.FromArgb(60, 40, 0);
             suspendacc.Location = new Point(433, 381);
             suspendacc.Name = "suspendacc";
@@ -119,7 +119,7 @@
             backbutton3.BackgroundImage = (Image)resources.GetObject("backbutton3.BackgroundImage");
             backbutton3.BackgroundImageLayout = ImageLayout.Stretch;
             backbutton3.FlatStyle = FlatStyle.Flat;
-            backbutton3.ForeColor = Color.Black;
+            backbutton3.ForeColor = Color.FromArgb(60, 40, 0);
             backbutton3.Location = new Point(825, 500);
             backbutton3.Name = "backbutton3";
             backbutton3.Size = new Size(133, 57);

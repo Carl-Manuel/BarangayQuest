@@ -326,9 +326,9 @@
             btnSavePassword.BackColor = Color.FromArgb(60, 40, 0);
             btnSavePassword.BackgroundImage = (Image)resources.GetObject("btnSavePassword.BackgroundImage");
             btnSavePassword.BackgroundImageLayout = ImageLayout.Stretch;
-            btnSavePassword.FlatStyle = FlatStyle.Popup;
-            btnSavePassword.ForeColor = Color.Transparent;
-            btnSavePassword.Location = new Point(364, 385);
+            btnSavePassword.FlatStyle = FlatStyle.Flat;
+            btnSavePassword.ForeColor = Color.FromArgb(60, 40, 0);
+            btnSavePassword.Location = new Point(362, 383);
             btnSavePassword.Name = "btnSavePassword";
             btnSavePassword.Size = new Size(156, 47);
             btnSavePassword.TabIndex = 204;

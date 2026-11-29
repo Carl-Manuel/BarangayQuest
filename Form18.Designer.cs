@@ -40,13 +40,13 @@
             inventorymanagement4 = new Button();
             admindashboard4 = new Button();
             dataGridView1 = new DataGridView();
+            users = new DataGridViewTextBoxColumn();
+            activequest = new DataGridViewTextBoxColumn();
+            role = new DataGridViewTextBoxColumn();
             back = new Button();
             next = new Button();
             update = new Button();
             pictureBox10 = new PictureBox();
-            users = new DataGridViewTextBoxColumn();
-            activequest = new DataGridViewTextBoxColumn();
-            role = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -190,59 +190,6 @@
             dataGridView1.Size = new Size(814, 294);
             dataGridView1.TabIndex = 160;
             // 
-            // back
-            // 
-            back.BackColor = Color.FromArgb(60, 40, 0);
-            back.BackgroundImage = (Image)resources.GetObject("back.BackgroundImage");
-            back.BackgroundImageLayout = ImageLayout.Stretch;
-            back.FlatStyle = FlatStyle.Popup;
-            back.ForeColor = Color.Transparent;
-            back.Location = new Point(150, 436);
-            back.Name = "back";
-            back.Size = new Size(89, 45);
-            back.TabIndex = 200;
-            back.UseVisualStyleBackColor = false;
-            back.Click += back_Click;
-            // 
-            // next
-            // 
-            next.BackColor = Color.FromArgb(60, 40, 0);
-            next.BackgroundImage = (Image)resources.GetObject("next.BackgroundImage");
-            next.BackgroundImageLayout = ImageLayout.Stretch;
-            next.FlatStyle = FlatStyle.Popup;
-            next.ForeColor = Color.Transparent;
-            next.Location = new Point(863, 445);
-            next.Name = "next";
-            next.Size = new Size(88, 32);
-            next.TabIndex = 201;
-            next.UseVisualStyleBackColor = false;
-            next.Click += next_Click;
-            // 
-            // update
-            // 
-            update.BackColor = Color.FromArgb(60, 40, 0);
-            update.BackgroundImage = (Image)resources.GetObject("update.BackgroundImage");
-            update.BackgroundImageLayout = ImageLayout.Stretch;
-            update.FlatStyle = FlatStyle.Popup;
-            update.ForeColor = Color.Transparent;
-            update.Location = new Point(471, 489);
-            update.Name = "update";
-            update.Size = new Size(135, 39);
-            update.TabIndex = 202;
-            update.UseVisualStyleBackColor = false;
-            update.Click += update_Click;
-            // 
-            // pictureBox10
-            // 
-            pictureBox10.BackColor = Color.Transparent;
-            pictureBox10.BackgroundImage = (Image)resources.GetObject("pictureBox10.BackgroundImage");
-            pictureBox10.BackgroundImageLayout = ImageLayout.Stretch;
-            pictureBox10.Location = new Point(29, 523);
-            pictureBox10.Name = "pictureBox10";
-            pictureBox10.Size = new Size(962, 49);
-            pictureBox10.TabIndex = 208;
-            pictureBox10.TabStop = false;
-            // 
             // users
             // 
             users.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
@@ -261,6 +208,59 @@
             role.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             role.HeaderText = "ROLE";
             role.Name = "role";
+            // 
+            // back
+            // 
+            back.BackColor = Color.FromArgb(60, 40, 0);
+            back.BackgroundImage = (Image)resources.GetObject("back.BackgroundImage");
+            back.BackgroundImageLayout = ImageLayout.Stretch;
+            back.FlatStyle = FlatStyle.Flat;
+            back.ForeColor = Color.FromArgb(60, 40, 0);
+            back.Location = new Point(150, 436);
+            back.Name = "back";
+            back.Size = new Size(89, 45);
+            back.TabIndex = 200;
+            back.UseVisualStyleBackColor = false;
+            back.Click += back_Click;
+            // 
+            // next
+            // 
+            next.BackColor = Color.FromArgb(60, 40, 0);
+            next.BackgroundImage = (Image)resources.GetObject("next.BackgroundImage");
+            next.BackgroundImageLayout = ImageLayout.Stretch;
+            next.FlatStyle = FlatStyle.Flat;
+            next.ForeColor = Color.FromArgb(60, 40, 0);
+            next.Location = new Point(863, 445);
+            next.Name = "next";
+            next.Size = new Size(88, 32);
+            next.TabIndex = 201;
+            next.UseVisualStyleBackColor = false;
+            next.Click += next_Click;
+            // 
+            // update
+            // 
+            update.BackColor = Color.Transparent;
+            update.BackgroundImage = (Image)resources.GetObject("update.BackgroundImage");
+            update.BackgroundImageLayout = ImageLayout.Stretch;
+            update.FlatStyle = FlatStyle.Flat;
+            update.ForeColor = Color.FromArgb(60, 40, 0);
+            update.Location = new Point(471, 489);
+            update.Name = "update";
+            update.Size = new Size(135, 39);
+            update.TabIndex = 202;
+            update.UseVisualStyleBackColor = false;
+            update.Click += update_Click;
+            // 
+            // pictureBox10
+            // 
+            pictureBox10.BackColor = Color.Transparent;
+            pictureBox10.BackgroundImage = (Image)resources.GetObject("pictureBox10.BackgroundImage");
+            pictureBox10.BackgroundImageLayout = ImageLayout.Stretch;
+            pictureBox10.Location = new Point(29, 523);
+            pictureBox10.Name = "pictureBox10";
+            pictureBox10.Size = new Size(962, 49);
+            pictureBox10.TabIndex = 208;
+            pictureBox10.TabStop = false;
             // 
             // Form18
             // 

@@ -229,7 +229,7 @@
             label6.BackColor = Color.FromArgb(248, 160, 14);
             label6.Font = new Font("Times New Roman", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label6.ForeColor = Color.Black;
-            label6.Location = new Point(213, 402);
+            label6.Location = new Point(203, 405);
             label6.Name = "label6";
             label6.Size = new Size(118, 28);
             label6.TabIndex = 319;
@@ -242,7 +242,7 @@
             label9.BackColor = Color.FromArgb(248, 160, 14);
             label9.Font = new Font("Times New Roman", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label9.ForeColor = Color.Black;
-            label9.Location = new Point(207, 320);
+            label9.Location = new Point(203, 322);
             label9.Name = "label9";
             label9.Size = new Size(124, 28);
             label9.TabIndex = 318;
@@ -255,7 +255,7 @@
             label10.BackColor = Color.FromArgb(248, 160, 14);
             label10.Font = new Font("Times New Roman", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label10.ForeColor = Color.Black;
-            label10.Location = new Point(221, 249);
+            label10.Location = new Point(205, 247);
             label10.Name = "label10";
             label10.Size = new Size(95, 14);
             label10.TabIndex = 317;
@@ -363,7 +363,7 @@
             label31.BackColor = Color.FromArgb(248, 160, 14);
             label31.Font = new Font("Times New Roman", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label31.ForeColor = Color.Black;
-            label31.Location = new Point(218, 164);
+            label31.Location = new Point(204, 164);
             label31.Name = "label31";
             label31.Size = new Size(104, 14);
             label31.TabIndex = 308;
@@ -814,8 +814,8 @@
             // 
             generatecode.BackColor = Color.FromArgb(61, 37, 0);
             generatecode.BackgroundImageLayout = ImageLayout.Stretch;
-            generatecode.FlatStyle = FlatStyle.Popup;
-            generatecode.ForeColor = SystemColors.ActiveCaptionText;
+            generatecode.FlatStyle = FlatStyle.Flat;
+            generatecode.ForeColor = Color.FromArgb(61, 37, 0);
             generatecode.Image = (Image)resources.GetObject("generatecode.Image");
             generatecode.Location = new Point(590, 384);
             generatecode.Name = "generatecode";
