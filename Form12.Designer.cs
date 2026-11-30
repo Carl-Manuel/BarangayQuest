@@ -97,7 +97,6 @@
             adminid.Size = new Size(67, 15);
             adminid.TabIndex = 69;
             adminid.Text = "ADMIN ID";
-            adminid.Click += adminid_Click;
             // 
             // adminname
             // 
@@ -388,6 +387,7 @@
             Controls.Add(pictureBox1);
             Name = "Form12";
             Text = "Form12";
+            Load += Form12_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox5).EndInit();
