@@ -529,5 +529,9 @@ namespace BarangayQuest
         {
             NavigateTo(new Form29());
         }
+
+        private void Form12_Load(object? sender, EventArgs e)
+        {
+        }
     }
 }
