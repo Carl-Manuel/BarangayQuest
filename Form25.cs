@@ -10,7 +10,7 @@ namespace BarangayQuest
 {
     public partial class Form25 : Form
     {
-        private readonly string _connString ="Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
+        private readonly string _connString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
         private readonly FormResizer _resizer;
 
         private int _targetUserId;
@@ -47,20 +47,32 @@ namespace BarangayQuest
             var allControls = GetAllControls(this).ToList();
             var allLabels = allControls.OfType<Label>().ToList();
 
-            // Locate "REASON OF SUSPENSION" and embed a multiline TextBox inside its dark-maroon container
+            // Locate "REASON OF SUSPENSION" and align the target banner and padded maroon textbox cleanly inside the frame
             var lblReasonHeader = allLabels.FirstOrDefault(l =>
                 l.Text.Trim().Equals("REASON OF SUSPENSION", StringComparison.OrdinalIgnoreCase));
 
             if (lblReasonHeader != null && lblReasonHeader.Parent is Control boxContainer)
             {
+                // Detect the inner dark-maroon container if present, otherwise use boxContainer
+                Control innerBox = boxContainer.Controls
+                    .Cast<Control>()
+                    .FirstOrDefault(c => c != lblReasonHeader && !(c is Button) && !(c is Label) && c.Width > 200 && c.Height > 80)
+                    ?? boxContainer;
+
+                // Keep TARGET banner strictly inside the right edge of the frame with AutoEllipsis
+                int rightEdge = innerBox == boxContainer ? boxContainer.ClientSize.Width - 16 : innerBox.Right;
+                int bannerLeft = lblReasonHeader.Right + 12;
+                int bannerWidth = Math.Max(140, rightEdge - bannerLeft);
+
                 _lblTargetBanner = new Label
                 {
                     AutoSize = false,
                     Top = lblReasonHeader.Top,
-                    Left = lblReasonHeader.Right + 10,
-                    Width = Math.Max(180, boxContainer.Width - lblReasonHeader.Right - 24),
-                    Height = 22,
+                    Left = bannerLeft,
+                    Width = bannerWidth,
+                    Height = lblReasonHeader.Height,
                     TextAlign = ContentAlignment.MiddleRight,
+                    AutoEllipsis = true,
                     ForeColor = Color.Gold,
                     Font = new Font("Segoe UI", 8.5f, FontStyle.Bold),
                     BackColor = Color.Transparent,
@@ -69,30 +81,64 @@ namespace BarangayQuest
                 boxContainer.Controls.Add(_lblTargetBanner);
                 _lblTargetBanner.BringToFront();
 
-                _txtReason = boxContainer.Controls.OfType<TextBox>().FirstOrDefault();
+                // Position the multiline TextBox cleanly inside the dark-maroon region with comfortable top/side padding
+                _txtReason = GetAllControls(boxContainer).OfType<TextBox>().FirstOrDefault();
+
+                int padX = 14;
+                int padY = 12;
+                Color maroonFill = Color.FromArgb(62, 6, 6);
+
                 if (_txtReason == null)
                 {
-                    int reasonTop = lblReasonHeader.Bottom + 8;
-                    _txtReason = new TextBox
+                    if (innerBox != boxContainer)
                     {
-                        Left = lblReasonHeader.Left,
-                        Top = reasonTop,
-                        Width = Math.Max(220, boxContainer.Width - (lblReasonHeader.Left * 2)),
-                        Height = Math.Max(90, boxContainer.Height - reasonTop - 14),
-                        Multiline = true,
-                        ScrollBars = ScrollBars.Vertical,
-                        BackColor = boxContainer.BackColor,
-                        ForeColor = Color.White,
-                        BorderStyle = BorderStyle.None,
-                        Font = new Font("Segoe UI", 10.5f, FontStyle.Regular),
-                        PlaceholderText = "Enter the reason for suspending this account..."
-                    };
-                    boxContainer.Controls.Add(_txtReason);
+                        _txtReason = new TextBox
+                        {
+                            Left = padX,
+                            Top = padY,
+                            Width = Math.Max(200, innerBox.ClientSize.Width - (padX * 2)),
+                            Height = Math.Max(80, innerBox.ClientSize.Height - (padY * 2)),
+                            Multiline = true,
+                            ScrollBars = ScrollBars.Vertical,
+                            BackColor = maroonFill,
+                            ForeColor = Color.White,
+                            BorderStyle = BorderStyle.None,
+                            Font = new Font("Segoe UI", 10.5f, FontStyle.Regular),
+                            PlaceholderText = "Enter the reason for suspending this account..."
+                        };
+                        innerBox.Controls.Add(_txtReason);
+                    }
+                    else
+                    {
+                        int reasonTop = lblReasonHeader.Bottom + 14;
+                        _txtReason = new TextBox
+                        {
+                            Left = lblReasonHeader.Left + 6,
+                            Top = reasonTop,
+                            Width = Math.Max(220, boxContainer.ClientSize.Width - ((lblReasonHeader.Left + 6) * 2)),
+                            Height = Math.Max(80, boxContainer.Height - reasonTop - 56),
+                            Multiline = true,
+                            ScrollBars = ScrollBars.Vertical,
+                            BackColor = maroonFill,
+                            ForeColor = Color.White,
+                            BorderStyle = BorderStyle.None,
+                            Font = new Font("Segoe UI", 10.5f, FontStyle.Regular),
+                            PlaceholderText = "Enter the reason for suspending this account..."
+                        };
+                        boxContainer.Controls.Add(_txtReason);
+                    }
                 }
                 else
                 {
                     _txtReason.Multiline = true;
+                    _txtReason.BorderStyle = BorderStyle.None;
+                    _txtReason.BackColor = maroonFill;
                     _txtReason.ForeColor = Color.White;
+                    _txtReason.Font = new Font("Segoe UI", 10.5f, FontStyle.Regular);
+                    if (_txtReason.Parent == boxContainer && _txtReason.Top < lblReasonHeader.Bottom + 12)
+                    {
+                        _txtReason.Top = lblReasonHeader.Bottom + 14;
+                    }
                 }
 
                 _txtReason.BringToFront();
@@ -196,7 +242,7 @@ namespace BarangayQuest
 
         private void ExtractSelectionFromOpenForm14()
         {
-            var form14 = Application.OpenForms.OfType<Form14>().FirstOrDefault(f => !f.IsDisposed);
+            var form14 = Application.OpenForms.OfType<Form14>().LastOrDefault(f => !f.IsDisposed);
             if (form14 == null) return;
 
             var grids = GetAllControls(form14)
@@ -210,7 +256,7 @@ namespace BarangayQuest
                 DataGridViewRow? row = grid.SelectedRows.Count > 0 ? grid.SelectedRows[0] : grid.CurrentRow;
                 if (row == null || row.IsNewRow) continue;
 
-                // Check if row.Tag holds a UserID or object with UserID
+                // Check if row.Tag holds a UserID
                 if (row.Tag is int tagId && tagId > 0)
                 {
                     _targetUserId = tagId;
@@ -300,7 +346,7 @@ namespace BarangayQuest
             }
         }
 
-        private async void suspendacc_Click(object sender, EventArgs e)
+        private async void suspendacc_Click(object? sender, EventArgs e)
         {
             if (_isSubmitting) return;
 
@@ -349,6 +395,7 @@ namespace BarangayQuest
                     ? UserSession.FullName
                     : (!string.IsNullOrWhiteSpace(DispatcherSession.FullName) ? DispatcherSession.FullName : "Super Admin");
 
+                // 1. Mark user suspended on parent Users table
                 using (var updCmd = new MySqlCommand(
                     "UPDATE Users SET IsSuspended = 1, SuspensionReason = @reason WHERE UserID = @uid;", conn, tx))
                 {
@@ -357,6 +404,15 @@ namespace BarangayQuest
                     await updCmd.ExecuteNonQueryAsync();
                 }
 
+                // 2. Synchronize Citizen_Worker AccountStatus so login checks on both tables block access
+                using (var cwCmd = new MySqlCommand(
+                    "UPDATE Citizen_Worker SET AccountStatus = 'Suspended' WHERE UserID = @uid;", conn, tx))
+                {
+                    cwCmd.Parameters.AddWithValue("@uid", _targetUserId);
+                    await cwCmd.ExecuteNonQueryAsync();
+                }
+
+                // 3. Record audit trail entry in User_Suspensions
                 using (var logCmd = new MySqlCommand(
                     "INSERT INTO User_Suspensions (UserID, Reason, SuspendedBy, Status) VALUES (@uid, @reason, @by, 'Active');", conn, tx))
                 {
@@ -389,7 +445,7 @@ namespace BarangayQuest
 
         private void ReturnToForm14()
         {
-            var form14 = Application.OpenForms.OfType<Form14>().FirstOrDefault(f => !f.IsDisposed);
+            var form14 = Application.OpenForms.OfType<Form14>().LastOrDefault(f => !f.IsDisposed);
             if (form14 != null)
             {
                 form14.Show();
@@ -404,12 +460,12 @@ namespace BarangayQuest
             }
         }
 
-        private void pictureBox2_Click(object sender, EventArgs e)
+        private void pictureBox2_Click(object? sender, EventArgs e)
         {
             suspendacc_Click(sender, e);
         }
 
-        private void pictureBox3_Click(object sender, EventArgs e)
+        private void pictureBox3_Click(object? sender, EventArgs e)
         {
             ReturnToForm14();
         }
@@ -424,12 +480,9 @@ namespace BarangayQuest
             }
         }
 
-        private void backbutton3_Click(object sender, EventArgs e)
+        private void backbutton3_Click(object? sender, EventArgs e)
         {
-            Form14 form14 = new Form14();
-            form14.FormClosed += (s, args) => this.Close();
-            form14.Show();
-            this.Hide();
+            ReturnToForm14();
         }
     }
 }
