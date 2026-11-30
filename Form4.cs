@@ -13,7 +13,7 @@ namespace BarangayQuest
 {
     public partial class Form4 : Form
     {
-        private readonly string connectionString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=091916;";
+        private readonly string connectionString = "Server=localhost;Database=barangayquest_db;User ID=root;Password=Chickensalad123_;";
 
         public Form4()
         {
